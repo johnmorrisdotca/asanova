@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asanova / アサノヴァ — Regular and Bold</title>
+<style>
+@font-face {font-family:Asanova;src:url("fonts/Asanova-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face {font-family:Asanova;src:url("fonts/Asanova-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;background:#f7f4e9;color:#101d29;font:400 1rem/1.35 Asanova,sans-serif;font-synthesis:none;max-width:1460px;padding:4vw}
+header,h2,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:clamp(.8rem,1.6vw,1.35rem);font-weight:400}
+@media(max-width:540px){header{flex-wrap:wrap}}
+header:before{content:"";background:#ef3d21;width:3.5em;height:.75em}
+header span:first-of-type{flex-grow:1}
+h1{color:#e6361a;font-size:min(14vw,196px);margin:.17em 0;line-height:1.15;font-weight:400}
+label{display:block;font:1rem/1.45 system-ui,sans-serif}
+textarea{background:#fffdf5;color:inherit;padding:.6em .85em;margin:10px 0 24px;border:1px solid #77828b;border-radius:4px;font:1.12rem/1.4 system-ui,sans-serif;width:100%;resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid #b52f17;outline-offset:3px}
+section{border-top:2px solid;padding:.9em 0}
+h2{margin:0 0 .8em}
+.preview{font-size:clamp(25px,4.8vw,72px);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.3;margin:0 0 .4em}
+#bold{font-weight:700}
+footer{flex-wrap:wrap}a{color:inherit}footer{border-top:2px solid;padding-top:1.5em;color:#b52f17}
+button{border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:.5em}
+button:hover{background:#101d29;color:#fff}
+
+header,h2{flex-wrap:wrap}
+#status,#count,#grid small,details,button{font:15px/1.5 system-ui,sans-serif}
+#status,#count{display:block;margin:.6em 0}
+input,select{color:inherit;padding:.6em;border:1px solid #77828b;background:#fffdf5;font:inherit;min-width:0;max-width:100%}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(85px,1fr));list-style:none;margin:1rem 0;padding:0;gap:1px;background:#cbc7bb}
+#grid li{background:#fffdf5;padding:1rem 0 .5rem;text-align:center;font:400 38px/1.4 Asanova,sans-serif}
+#grid small{display:block;color:#555d62;font-size:12px}
+details{border-top:2px solid;padding-block:1.1rem}
+summary{font-weight:bold;cursor:pointer}
+.filter{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1rem}
+.filter label{max-width:100%}
+</style>
+<header><span>アサノヴァ</span><span>Latin + Kana &nbsp; 1.0.0</span></header>
+<h1>Asanova</h1>
+<label for="sample">Edit this text to compare both weights. Latin input renders as capitals. Japanese coverage includes hiragana and katakana.<br><span lang="ja">文字を入力すると、標準と太字を並べて比較できます。漢字には代替フォントを使用します。</span></label>
+<textarea id="sample" rows="3" spellcheck="false">ISV KAMINARI　カミナリ
+ISV MIYAMOTO　ミヤモト
+ISV ARIAKE　アリアケ</textarea><output id="status" aria-live="polite"></output>
+<section><h2>Regular <span>400</span></h2>
+<div class="preview" id="regular">ASANOVA　アサノヴァ</div></section>
+<section><h2>Bold <span>700</span></h2>
+<div class="preview" id="bold">ASANOVA　アサノヴァ</div></section>
+<details>
+<summary>Browse 881 characters / 収録文字を検索</summary>
+<div class="filter">
+<label>Character or Unicode / 文字・符号位置<br><input id="search" type="search" placeholder="ヨ, U+30E8" autocomplete="off"></label>
+<label>Weight / 太さ<br><select id="style"><option value="400">Regular</option><option value="700">Bold</option></select></label>
+</div>
+<output id="count"></output><ul id="grid"></ul>
+</details>
+<footer><a href="examples/labels.html">SPX / 使用例</a><button type="button" id="reset">Reset sample</button></footer>
+<script>
+const characters = new Set([..." !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžƉƒǀǁǄǅǆǇǈǉǊǋǌǍǎǏǐǑǒǓǔǢǣǦǧǨǩǪǫǰǱǲǳǴǵǸǹǺǻǼǽǾǿȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏȐȑȒȓȔȕȖȗȘșȚțȞȟȦȧȨȩȮȯȲȳȷˆˇ˘˙˚˛˜˝̧̨̦̀́̂̃̄̆̇̈̊̋̌̏̑̒ΔΩμḂḃḊḋḞḟṀṁṖṗṠṡṪṫẀẁẂẃẄẅẞẼẽỲỳỸỹ ‐‑–—‘’‚“”„†‡•…‰‹›⁄⁴€™←↑→↓∂∆∏∑−√∞∫≈≠≤≥◊　、。々〆〈〉《》「」『』【】〔〕〖〗〘〙〚〛〜〝〟ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖ゙゚゛゜ゝゞゟ゠ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ーヽヾヿㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿﬁﬂ！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ"]);
+const code = c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0");
+const search = document.getElementById("search");
+const style = document.getElementById("style");
+const grid = document.getElementById("grid");
+function list(){
+  const query=search.value.normalize("NFC");
+  const points=[...characters].filter(c=>query==="" || c===query || (query.length>1 && code(c).includes(query.toUpperCase())));
+  const nodes=points.map(c=>{
+    const tile=document.createElement("li"), label=document.createElement("small");
+    tile.style.fontWeight=style.value;
+    label.textContent=code(c);
+    tile.append(c,label);
+    return tile;
+  });
+  grid.replaceChildren(...nodes);
+  document.getElementById("count").textContent=nodes.length+" / "+characters.size;
+}
+document.querySelector("details").addEventListener("toggle",e=>{if(e.target.open)list()});
+search.oninput=style.onchange=list;
+const sample=document.getElementById('sample');
+function refresh(){
+  const misses=[...new Set(sample.value.normalize("NFC"))].filter(c=>!characters.has(c)&&!c.match(/\s/));
+  document.getElementById("status").textContent=misses.length?
+    "Fallback / 代替フォント　"+misses.map(c=>c+" "+code(c)).join(" · "):"";
+  for(const preview of document.querySelectorAll('.preview')) preview.textContent=sample.value;
+}
+sample.addEventListener('input',refresh);
+document.getElementById('reset').addEventListener('click',()=>{
+  sample.value=sample.defaultValue;
+  refresh();
+  sample.focus();
+});
+refresh();
+</script>
+</html>

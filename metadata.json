@@ -1,0 +1,38 @@
+{
+  "family": "Asanova",
+  "version": "1.0.0",
+  "category": "display",
+  "license": "OFL-1.1",
+  "weights": [
+    400,
+    700
+  ],
+  "styles": [
+    "normal"
+  ],
+  "variable": false,
+  "characters": 881,
+  "glyphs": 541,
+  "files": {
+    "400": {
+      "woff2": {
+        "path": "fonts/Asanova-Regular.woff2",
+        "bytes": 32632
+      },
+      "ttf": {
+        "path": "fonts/Asanova-Regular.ttf",
+        "bytes": 109112
+      }
+    },
+    "700": {
+      "woff2": {
+        "path": "fonts/Asanova-Bold.woff2",
+        "bytes": 32624
+      },
+      "ttf": {
+        "path": "fonts/Asanova-Bold.ttf",
+        "bytes": 109572
+      }
+    }
+  }
+}

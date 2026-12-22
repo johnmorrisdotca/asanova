@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Asanova";
+  src: url("./fonts/Asanova-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}

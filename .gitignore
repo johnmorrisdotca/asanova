@@ -1,0 +1,7 @@
+.work/
+.venv/
+__pycache__/
+node_modules/
+dist/
+*.tgz
+.DS_Store

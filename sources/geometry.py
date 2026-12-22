@@ -1,0 +1,75 @@
+"""Sample quadratic contours and test outline validity and pair spacing."""
+
+from pathlib import Path
+from fontTools.pens.basePen import BasePen
+from fontTools.ttLib import TTFont
+from shapely import Polygon, MultiPolygon
+from shapely.affinity import translate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SamplePen(BasePen):
+    def __init__(self):
+        super().__init__(None)
+        self.paths = []
+
+    def _moveTo(self, pt):
+        self.points = [pt]
+
+    def _lineTo(self, pt):
+        self.points.append(pt)
+
+    def _qCurveToOne(self, pt1, pt2):
+        start = self.points[-1]
+        for i in range(1, 25):
+            t = i / 24
+            self.points.append(
+                tuple(
+                    (1 - t) ** 2 * p + 2 * (1 - t) * t * q + t * t * r
+                    for p, q, r in zip(start, pt1, pt2)
+                )
+            )
+
+    def _closePath(self):
+        self.paths.append(Polygon(self.points))
+
+
+def check(path):
+    font = TTFont(path)
+    contours = {}
+    for name, glyph in font.getGlyphSet().items():
+        pen = SamplePen()
+        glyph.draw(pen)
+        if not pen.paths:
+            continue
+        for i, p in enumerate(pen.paths):
+            assert p.area > 12 and p.is_valid, (name, p.area)
+            for q in pen.paths[:i]:
+                assert not p.boundary.intersects(q.boundary), (
+                    name,
+                    "crossing contours",
+                )
+        # Contact between letters is tested with the outer contours filled.
+        contours[name] = MultiPolygon(
+            [
+                p
+                for p in pen.paths
+                if not any(q.contains(p) for q in pen.paths if p != q)
+            ]
+        )
+    min_gap = 1000
+    kern = font["kern"].kernTables[0].kernTable
+    for (a, b), k in kern.items():
+        advance = font["hmtx"][a][0] + k
+        gap = contours[a].distance(translate(contours[b], xoff=advance))
+        assert gap >= 35, (a, b, gap)
+        min_gap = min(min_gap, gap)
+    print(
+        f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units"
+    )
+
+
+if __name__ == "__main__":
+    for style in ("Regular", "Bold"):
+        check(ROOT / f"fonts/Asanova-{style}.ttf")

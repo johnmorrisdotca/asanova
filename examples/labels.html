@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asanova · SPX lettering</title>
+<link rel="stylesheet" href="../index.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4%;max-width:1250px;background:#f7f4e9;color:#111e2b;font:16px/1.5 system-ui,sans-serif}
+header,footer{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+h1,p{font-family:Asanova,sans-serif;font-synthesis:none;margin:0}h1{font-size:clamp(1.35rem,4vw,3rem);color:#dc361a}
+button{border:1px solid;background:none;color:inherit;padding:.65rem 1rem;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#111e2b;color:#f7f4e9}
+main{border-top:3px solid;margin:1.5rem 0}section{padding:1.3rem 0;border-bottom:1px solid #acaaa4}
+p{font-size:clamp(1.25rem,var(--size),5.1rem);line-height:1.35;letter-spacing:.012em;overflow-wrap:anywhere}
+small{display:block;margin-bottom:.5rem;color:#4f6574;font-size:.92rem}a{color:inherit}p span{display:inline-block;color:#bf361d}
+@media(max-width:540px){p span{display:block}}
+</style>
+<header><h1>Asanova / SPX</h1><div><button aria-pressed="true" value="400">Regular</button>
+<button aria-pressed="false" value="700">Bold</button></div></header>
+<main>
+<section><small>Uchusen Rockets · Hull</small><p style="--size:5.6vw">ISV KAMINARI　<span lang="ja">カミナリ</span></p></section>
+<section><small>Wakusei Planets · Planet name</small><p style="--size:6vw">JUPITER　<span lang="ja">もくせい</span></p></section>
+<section><small>Chikyu Earth · Globe label</small><p style="--size:4.4vw">EARTH　<span lang="ja">ちきゅう</span></p></section>
+<section><small>Hoshi Stars · Star name</small><p style="--size:2.8vw">VEGA　<span lang="ja">ベガ</span></p></section>
+<section><small>Space Program X · Mission heading</small><p style="--size:7vw">SPX-207　<span lang="ja">かみなり</span></p></section>
+</main>
+<footer><a href="../demo.html">Type tester / 試し書き</a><a href="../docs/space.md">Integration notes</a></footer>
+<script>
+for(const b of document.querySelectorAll("button")) b.onclick=()=>{
+  document.querySelector("main").style.fontWeight=b.value;
+  for(const s of document.querySelectorAll("button"))s.setAttribute("aria-pressed",String(s===b));
+};
+</script>
+</html>

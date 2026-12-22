@@ -1,0 +1,81 @@
+{
+  "name": "@johnmorrisdotca/asanova",
+  "version": "1.0.0",
+  "description": "Self-host Asanova, a single-case display typeface for Latin, hiragana and katakana. Regular and Bold, WOFF2 and TTF.",
+  "license": "OFL-1.1",
+  "author": "John Morris <john@johnmorris.ca>",
+  "packageManager": "pnpm@10.34.10",
+  "style": "./index.css",
+  "exports": {
+    ".": {
+      "types": "./styles.d.ts",
+      "default": "./index.css"
+    },
+    "./index.css": {
+      "types": "./styles.d.ts",
+      "default": "./index.css"
+    },
+    "./fonts/Asanova-Regular.ttf": "./fonts/Asanova-Regular.ttf",
+    "./fonts/Asanova-Regular.woff2": "./fonts/Asanova-Regular.woff2",
+    "./package.json": "./package.json",
+    "./fonts/Asanova-Bold.ttf": "./fonts/Asanova-Bold.ttf",
+    "./fonts/Asanova-Bold.woff2": "./fonts/Asanova-Bold.woff2",
+    "./400.css": {
+      "types": "./styles.d.ts",
+      "default": "./400.css"
+    },
+    "./700.css": {
+      "types": "./styles.d.ts",
+      "default": "./700.css"
+    },
+    "./metadata.json": "./metadata.json",
+    "./unicode.json": "./unicode.json"
+  },
+  "files": [
+    "fonts/Asanova-Regular.ttf",
+    "fonts/Asanova-Regular.woff2",
+    "fonts/Asanova-Bold.ttf",
+    "fonts/Asanova-Bold.woff2",
+    "400.css",
+    "700.css",
+    "index.css",
+    "styles.d.ts",
+    "metadata.json",
+    "unicode.json",
+    "OFL.txt",
+    "demo.html",
+    "CHANGELOG.md",
+    "docs/space.md",
+    "examples/labels.html"
+  ],
+  "scripts": {
+    "build": "python sources/build.py && python sources/metadata.py",
+    "check": "python sources/check.py && python sources/geometry.py && python sources/metadata.py --check && python sources/package_check.py",
+    "proofs": "python sources/specimen.py && python sources/cards.py"
+  },
+  "keywords": [
+    "asanova",
+    "space",
+    "latin",
+    "japanese",
+    "kana",
+    "hiragana",
+    "katakana",
+    "typeface",
+    "display-font",
+    "webfont",
+    "font",
+    "css",
+    "self-hosted",
+    "woff2",
+    "ttf"
+  ],
+  "main": "./index.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "types": "./styles.d.ts",
+  "publishConfig": {
+    "access": "public"
+  }
+}
