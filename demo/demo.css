@@ -3,8 +3,8 @@ h1 { font-family: Asanova, var(--font); font-weight: 700; letter-spacing: 0; }
 main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .stage { margin-top: 12px; }
 /* The two lines share one fixed height, so showing one weight moves nothing below. */
-.type { --box: clamp(132px, 24vh, 240px); --label: var(--control-height); display: flex; flex-direction: column; gap: 8px; height: calc(2 * (var(--box) + var(--label)) + 8px); --size: 88px; --spacing: 0em; }
-.type-line { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.type { --box: clamp(132px, 24vh, 240px); --label: var(--control-height); display: flex; flex-direction: column; gap: 8px; height: calc(2 * (var(--box) + var(--label)) + 20px); --size: 88px; --spacing: 0em; }
+.type-line { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 .type-head { display: flex; align-items: center; gap: 8px; height: var(--label); }
 .type-head > label { white-space: nowrap; }
 .type-head .save { flex: 1; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; margin: 0; }
