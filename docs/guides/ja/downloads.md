@@ -9,7 +9,7 @@ description: ZIP、4 つのフォントファイル、文字一覧の PDF、npm 
 
 ## ZIP
 
-[Asanova-1.0.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) には、両方の太さの TTF と WOFF2、CSS、ライセンス、そしてオフラインで使える 2 つのページが入っています。`demo.html` では好きな言葉を試せます。`builder.html` では文字を組んで、SVG か PNG で保存できます。
+[Asanova-1.0.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) には、両方の太さの TTF と WOFF2、CSS、ライセンス、そしてオフラインで使える 2 つのページが入っています。`demo.html` では好きな言葉を試せます。`builder.html` では文字を組んで、SVG、PNG、PDF で保存できます。
 
 ## 4 つのフォントファイル
 
