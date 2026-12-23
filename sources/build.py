@@ -121,11 +121,14 @@ def latin():
     register("H", "M75 0 V700 M75 350 H594 M594 0 V700", 53)
     register("I", "M75 0 V700", 60)
     register("J", "M504 0 V384 C504 548 414 625 247 625 H0", (21, 49))
+    # K's leg is R's leg and its arm the mirror of it. They meet in a
+    # curve as round as the tip of A, bedded in the stem.
     register(
         "K",
         trim(
-            stroke(
-                "M75 0 V700 M660 -51 L352 274 Q274 351 183 351 H75 M311 310 L658 754"
+            merge(
+                stroke("M75 0 V700"),
+                stroke("M679 -116 L314 209 Q156 350 314 491 L679 816" if BOLD else "M657 -109 L268 229 Q128 350 268 471 L657 809", 138),
             )
         ),
         (53, 21),
