@@ -1,0 +1,5 @@
+.star-names {
+  --hoshi-label-font: "Asanova", "Noto Sans JP", system-ui, sans-serif;
+  --hoshi-label-weight: 400;
+  --hoshi-label-case: upper;
+}
