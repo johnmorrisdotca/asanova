@@ -13,7 +13,7 @@ Microma JP の姉妹書体で、欧文は大文字のみです。宇宙船の文
   <img alt="TTF and WOFF2" src="https://img.shields.io/badge/fonts-TTF_%2B_WOFF2-3178c6">
 </p>
 
-<p align="center"><a href="demo.html"><strong>Type tester →</strong></a> · <a href="./specimens/Asanova-Regular-Card.png">Regular</a> · <a href="./specimens/Asanova-Bold-Card.png">Bold</a> · <a href="./docs/space.md">Space examples</a> · <a href="./CHANGELOG.md">Changes</a></p>
+<p align="center"><a href="demo.html"><strong>Type tester →</strong></a> · <a href="builder.html"><strong>Builder →</strong></a> · <a href="./specimens/Asanova-Regular-Card.png">Regular</a> · <a href="./specimens/Asanova-Bold-Card.png">Bold</a> · <a href="./docs/space.md">Space examples</a> · <a href="./CHANGELOG.md">Changes</a></p>
 
 Download the ZIP from the [latest release](https://github.com/johnmorrisdotca/asanova/releases/latest), open `demo.html` and type in English or Japanese. Both weights respond together. The [label examples](examples/labels.html) show the same family at five sizes. Everything runs locally.
 
@@ -62,6 +62,12 @@ import "@johnmorrisdotca/asanova";
 The package also has `metadata.json`, `unicode.json`, the four font files and type declarations for the stylesheets. Set `font-synthesis: none` to prevent false italics and weights.
 
 パッケージには `metadata.json`、`unicode.json`、四つのフォントファイル、CSS 用の型定義も入っています。`font-synthesis: none` を指定すると、ブラウザーが斜体や太字を自動で作るのを防げます。
+
+## Builder / 文字組みツール
+
+Open `builder.html`, type your own words and set them. Choose the weight and size, and adjust letter spacing, word spacing, line spacing, kerning, alignment and colours. Save the result as SVG or PNG, and copy the CSS or HTML. You can download the font files here too. The letters in the SVG are outlines, so they look the same without the font installed. The settings stay in the page URL. Everything runs locally.
+
+`builder.html` を開くと、好きな言葉を入力して組めます。太さと大きさを選び、文字の間隔、単語の間隔、行の間隔、カーニング、行揃え、色を調整できます。できあがりは SVG か PNG で保存でき、CSS や HTML もコピーできます。フォントファイルもここからダウンロードできます。SVG の文字は輪郭データなので、フォントが入っていなくても同じ形で表示されます。設定はページの URL に残ります。すべて手元で動きます。
 
 ## Coverage / 収録文字
 

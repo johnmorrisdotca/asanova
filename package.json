@@ -52,6 +52,8 @@
     "unicode.json",
     "OFL.txt",
     "demo.html",
+    "builder.html",
+    "builder-data.js",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
@@ -60,8 +62,8 @@
     "examples/labels.html"
   ],
   "scripts": {
-    "build": "python sources/build.py && python sources/metadata.py",
-    "check": "python sources/check.py && python sources/geometry.py && python sources/metadata.py --check && python sources/package_check.py",
+    "build": "python sources/build.py && python sources/metadata.py && python sources/builder_data.py",
+    "check": "python sources/check.py && python sources/geometry.py && python sources/metadata.py --check && python sources/builder_data.py --check && python sources/package_check.py",
     "proofs": "python sources/specimen.py && python sources/cards.py"
   },
   "keywords": [
