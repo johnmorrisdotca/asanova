@@ -15,7 +15,7 @@
     {"y":700,"label":"baseline"}
   ],
   "preview": "A&8 R&D SALT & PEPPER",
-  "references": "DBC",
+  "references": "69",
   "adapter": {
     "script": "sources/build.py",
     "python": ".venv/bin/python",
