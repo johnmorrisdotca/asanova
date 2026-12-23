@@ -13,6 +13,7 @@ header,footer{display:flex;align-items:center;justify-content:space-between;flex
 header:before{content:"";background:#ef3d21;width:3.5em;height:.75em}
 h1{color:#e6361a;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:400;line-height:1.15;margin:0;flex-grow:1}
 a{color:inherit}
+header .ui,footer [lang=ja]{font-family:system-ui,sans-serif}
 footer{border-top:2px solid;padding-top:.5em;margin-top:8px;color:#b52f17}
 main{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"words preview" "controls preview" "controls save" "controls code";gap:8px 28px;margin-top:8px}
 .words{grid-area:words}.preview{grid-area:preview}.controls{grid-area:controls}.save{grid-area:save}.code{grid-area:code}
@@ -49,10 +50,10 @@ pre{height:10em;overflow:auto;margin:6px 0 0;padding:.6em .8em;font:13px/1.45 ui
 .status{display:inline-block;min-height:1.4em}
 small{color:#4a5258;font-size:13px}
 </style>
-<header><h1>Asanova</h1><span>アサノヴァ</span><span>Builder / 文字組みツール &nbsp; <span id="version"></span></span></header>
+<header><h1>Asanova</h1><span lang="ja">アサノヴァ</span><span>Builder / <span class="ui" lang="ja">文字組みツール</span> &nbsp; <span id="version"></span></span></header>
 <main>
 <div class="words">
-<label for="text">Words / 文字</label>
+<label for="text">Words / <span lang="ja">文字</span></label>
 <textarea id="text" rows="2" spellcheck="false">NASA
 ASANOVA アサノヴァ</textarea>
 <small>Lowercase shows as capitals. Kana is included; kanji is not.<br><span lang="ja">欧文の小文字は大文字の形になります。かなは使えますが、漢字は入っていません。</span></small>
@@ -63,45 +64,45 @@ ASANOVA アサノヴァ</textarea>
 </div>
 <div class="controls">
 <div class="pair">
-<div class="field"><span class="name" id="weight-name">Weight / 太さ</span><div class="row" role="group" aria-labelledby="weight-name" data-key="weight"><button type="button" data-value="400">Regular 400</button><button type="button" data-value="700">Bold 700</button></div></div>
-<div class="field"><span class="name" id="kern-name">Kerning / カーニング</span><div class="row" role="group" aria-labelledby="kern-name" data-key="kern"><button type="button" data-value="on">On / あり</button><button type="button" data-value="off">Off / なし</button></div></div>
+<div class="field"><span class="name" id="weight-name">Weight / <span lang="ja">太さ</span></span><div class="row" role="group" aria-labelledby="weight-name" data-key="weight"><button type="button" data-value="400">Regular 400</button><button type="button" data-value="700">Bold 700</button></div></div>
+<div class="field"><span class="name" id="kern-name">Kerning / <span lang="ja">カーニング</span></span><div class="row" role="group" aria-labelledby="kern-name" data-key="kern"><button type="button" data-value="on">On / <span lang="ja">あり</span></button><button type="button" data-value="off">Off / <span lang="ja">なし</span></button></div></div>
 </div>
-<div class="field"><label for="size">Size (px) / 大きさ</label><div class="row" data-number="size"><input type="range" min="12" max="400" step="1" aria-label="Size slider / 大きさのスライダー"><input type="number" id="size" min="12" max="400" step="1"><button type="button" aria-label="Reset / 元に戻す: size / 大きさ">Reset / 元に戻す</button></div></div>
-<div class="field"><label for="letter">Letter spacing / 字の間隔</label><div class="row" data-number="letter"><input type="range" min="-200" max="500" step="1" aria-label="Letter spacing slider / 字の間隔のスライダー"><input type="number" id="letter" min="-200" max="500" step="1" aria-describedby="unit"><button type="button" aria-label="Reset / 元に戻す: letter spacing / 字の間隔">Reset / 元に戻す</button></div></div>
-<div class="field"><label for="word">Word spacing / 単語の間隔</label><div class="row" data-number="word"><input type="range" min="-200" max="1000" step="1" aria-label="Word spacing slider / 単語の間隔のスライダー"><input type="number" id="word" min="-200" max="1000" step="1" aria-describedby="unit"><button type="button" aria-label="Reset / 元に戻す: word spacing / 単語の間隔">Reset / 元に戻す</button></div><small id="unit">Spacing is in thousandths of an em. / 間隔の単位は 1/1000 em です。</small></div>
-<div class="field"><label for="line">Line spacing / 行の間隔</label><div class="row" data-number="line"><input type="range" min="0.8" max="2.5" step="0.05" aria-label="Line spacing slider / 行の間隔のスライダー"><input type="number" id="line" min="0.8" max="2.5" step="0.05"><button type="button" aria-label="Reset / 元に戻す: line spacing / 行の間隔">Reset / 元に戻す</button></div></div>
-<div class="field"><span class="name" id="align-name">Alignment / 揃え</span><div class="row" role="group" aria-labelledby="align-name" data-key="align"><button type="button" data-value="left">Left / 左</button><button type="button" data-value="center">Centre / 中央</button><button type="button" data-value="right">Right / 右</button></div></div>
+<div class="field"><label for="size">Size (px) / <span lang="ja">大きさ</span></label><div class="row" data-number="size"><input type="range" min="12" max="400" step="1" aria-label="Size slider / 大きさのスライダー"><input type="number" id="size" min="12" max="400" step="1"><button type="button" aria-label="Reset size / 大きさを元に戻す">Reset / <span lang="ja">元に戻す</span></button></div></div>
+<div class="field"><label for="letter">Letter spacing / <span lang="ja">文字の間隔</span></label><div class="row" data-number="letter"><input type="range" min="-200" max="500" step="1" aria-label="Letter spacing slider / 文字の間隔のスライダー"><input type="number" id="letter" min="-200" max="500" step="1" aria-describedby="unit"><button type="button" aria-label="Reset letter spacing / 文字の間隔を元に戻す">Reset / <span lang="ja">元に戻す</span></button></div></div>
+<div class="field"><label for="word">Word spacing / <span lang="ja">単語の間隔</span></label><div class="row" data-number="word"><input type="range" min="-200" max="1000" step="1" aria-label="Word spacing slider / 単語の間隔のスライダー"><input type="number" id="word" min="-200" max="1000" step="1" aria-describedby="unit"><button type="button" aria-label="Reset word spacing / 単語の間隔を元に戻す">Reset / <span lang="ja">元に戻す</span></button></div><small id="unit">Letter and word spacing are in thousandths of an em. / <span lang="ja">文字と単語の間隔は、1/1000 em 単位です。</span></small></div>
+<div class="field"><label for="line">Line spacing / <span lang="ja">行の間隔</span></label><div class="row" data-number="line"><input type="range" min="0.8" max="2.5" step="0.05" aria-label="Line spacing slider / 行の間隔のスライダー"><input type="number" id="line" min="0.8" max="2.5" step="0.05"><button type="button" aria-label="Reset line spacing / 行の間隔を元に戻す">Reset / <span lang="ja">元に戻す</span></button></div></div>
+<div class="field"><span class="name" id="align-name">Alignment / <span lang="ja">行揃え</span></span><div class="row" role="group" aria-labelledby="align-name" data-key="align"><button type="button" data-value="left">Left / <span lang="ja">左</span></button><button type="button" data-value="center">Centre / <span lang="ja">中央</span></button><button type="button" data-value="right">Right / <span lang="ja">右</span></button></div></div>
 <div class="pair">
-<div class="field"><span class="name" id="ink-name">Ink / 文字の色</span><div class="row" role="group" aria-labelledby="ink-name" data-key="ink">
+<div class="field"><span class="name" id="ink-name">Ink / <span lang="ja">文字の色</span></span><div class="row" role="group" aria-labelledby="ink-name" data-key="ink">
 <button type="button" class="swatch" data-value="101d29" style="--c:#101d29" aria-label="Navy / 紺" title="Navy / 紺"></button>
 <button type="button" class="swatch" data-value="e6361a" style="--c:#e6361a" aria-label="Red / 赤" title="Red / 赤"></button>
 <button type="button" class="swatch" data-value="000000" style="--c:#000000" aria-label="Black / 黒" title="Black / 黒"></button>
 <button type="button" class="swatch" data-value="ffffff" style="--c:#ffffff" aria-label="White / 白" title="White / 白"></button>
-<input type="color" data-color="ink" aria-label="Custom ink colour / 好きな文字の色" title="Custom / 好きな色">
+<input type="color" data-color="ink" aria-label="Choose any ink colour / 文字の色を自由に選ぶ" title="Other colour / その他の色">
 </div></div>
-<div class="field"><span class="name" id="paper-name">Background / 背景の色</span><div class="row" role="group" aria-labelledby="paper-name" data-key="paper">
+<div class="field"><span class="name" id="paper-name">Background / <span lang="ja">背景の色</span></span><div class="row" role="group" aria-labelledby="paper-name" data-key="paper">
 <button type="button" class="swatch" data-value="fffdf5" style="--c:#fffdf5" aria-label="Cream / クリーム色" title="Cream / クリーム色"></button>
 <button type="button" class="swatch" data-value="ffffff" style="--c:#ffffff" aria-label="White / 白" title="White / 白"></button>
 <button type="button" class="swatch" data-value="101d29" style="--c:#101d29" aria-label="Navy / 紺" title="Navy / 紺"></button>
 <button type="button" class="swatch" data-value="none" aria-label="No background / 背景なし" title="No background / 背景なし"></button>
-<input type="color" data-color="paper" aria-label="Custom background colour / 好きな背景の色" title="Custom / 好きな色">
+<input type="color" data-color="paper" aria-label="Choose any background colour / 背景の色を自由に選ぶ" title="Other colour / その他の色">
 </div></div>
 </div>
-<button type="button" id="again">Start again / 最初からやり直す</button>
+<button type="button" id="again">Start again / <span lang="ja">最初からやり直す</span></button>
 </div>
 <div class="save">
-<h2>Download / ダウンロード</h2>
-<div class="row"><button type="button" id="svg">Save SVG / SVG を保存</button><button type="button" id="png">Save PNG / PNG を保存</button><span class="name" id="scale-name">PNG size / PNG の倍率</span><span class="row" role="group" aria-labelledby="scale-name" data-key="scale" style="margin:0"><button type="button" data-value="1">1x</button><button type="button" data-value="2">2x</button><button type="button" data-value="4">4x</button></span></div>
+<h2>Download / <span lang="ja">ダウンロード</span></h2>
+<div class="row"><button type="button" id="svg">Save SVG / <span lang="ja">SVG を保存</span></button><button type="button" id="png">Save PNG / <span lang="ja">PNG を保存</span></button><span class="name" id="scale-name">PNG size / <span lang="ja">PNG の倍率</span></span><span class="row" role="group" aria-labelledby="scale-name" data-key="scale" style="margin:0"><button type="button" data-value="1">1x</button><button type="button" data-value="2">2x</button><button type="button" data-value="4">4x</button></span></div>
 <output class="status" id="saved" aria-live="polite"></output>
-<div class="row"><span class="name">Font files / フォントファイル</span><a class="file" href="fonts/Asanova-Regular.ttf" download>Regular TTF</a><a class="file" href="fonts/Asanova-Regular.woff2" download>Regular WOFF2</a><a class="file" href="fonts/Asanova-Bold.ttf" download>Bold TTF</a><a class="file" href="fonts/Asanova-Bold.woff2" download>Bold WOFF2</a></div>
+<div class="row"><span class="name">Font files / <span lang="ja">フォントファイル</span></span><a class="file" href="fonts/Asanova-Regular.ttf" download>Regular TTF</a><a class="file" href="fonts/Asanova-Regular.woff2" download>Regular WOFF2</a><a class="file" href="fonts/Asanova-Bold.ttf" download>Bold TTF</a><a class="file" href="fonts/Asanova-Bold.woff2" download>Bold WOFF2</a></div>
 </div>
 <div class="code">
-<h2>Code / コード</h2>
-<div class="row"><span class="row" role="group" aria-label="Code language / コードの種類" data-key="tab" style="margin:0"><button type="button" data-value="css">CSS</button><button type="button" data-value="html">HTML</button></span><button type="button" id="copy">Copy / コピー</button><output class="status" id="copied" aria-live="polite"></output></div>
+<h2>Code / <span lang="ja">コード</span></h2>
+<div class="row"><span class="row" role="group" aria-label="Code language / コードの種類" data-key="tab" style="margin:0"><button type="button" data-value="css">CSS</button><button type="button" data-value="html">HTML</button></span><button type="button" id="copy">Copy / <span lang="ja">コピー</span></button><output class="status" id="copied" aria-live="polite"></output></div>
 <pre tabindex="0" aria-label="Code / コード"><code id="source"></code></pre>
 </div>
 </main>
-<footer><a href="demo.html">Type tester / 試し打ち</a><span>SIL Open Font License 1.1</span></footer>
+<footer><a href="demo.html">Type tester / <span lang="ja">試し打ち</span></a><span>SIL Open Font License 1.1</span></footer>
 <script src="builder-data.js"></script>
 <script>
 const textBox = document.getElementById("text");
@@ -224,8 +225,9 @@ function show(){
   box.style.backgroundColor = art.paper || "";
   box.firstElementChild?.setAttribute("aria-label", state.text);
   box.firstElementChild?.setAttribute("role", "img");
-  document.getElementById("missing").textContent = art.missing.length ?
-    "Not in this font, so left out / この書体にない文字は省きます： "+art.missing.map(c=>c+" U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" · ") : "";
+  const missing = document.getElementById("missing");
+  missing.innerHTML = art.missing.length ? 'Not in this font, so left out / <span lang="ja">この書体にない文字は省きます：</span><span lang="ja"></span>' : "";
+  if(art.missing.length) missing.lastChild.textContent = art.missing.map(c=>c+" U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" · ");
   document.getElementById("svg").disabled = document.getElementById("png").disabled = !art.placed.length;
   for(const group of document.querySelectorAll("[data-key]"))
     for(const button of group.querySelectorAll("button")) button.setAttribute("aria-pressed", button.dataset.value === state[group.dataset.key]);
@@ -270,7 +272,7 @@ document.getElementById("png").addEventListener("click",()=>{
   canvas.width = Math.ceil(art.width*k);
   canvas.height = Math.ceil(art.height*k);
   const context = canvas.getContext("2d");
-  const fail = ()=>document.getElementById("saved").textContent = "Too large for a PNG. Choose a smaller size. / 大きすぎて PNG にできません。大きさを小さくしてください。";
+  const fail = ()=>document.getElementById("saved").innerHTML = 'Too large for a PNG. Lower the size or the PNG size. / <span lang="ja">大きすぎて PNG にできません。大きさか PNG の倍率を下げてください。</span>';
   if(!context || canvas.width > 16384 || canvas.height > 16384) return fail();
   if(art.paper){ context.fillStyle = art.paper; context.fillRect(0,0,canvas.width,canvas.height); }
   context.fillStyle = art.ink;
@@ -286,10 +288,10 @@ document.getElementById("copy").addEventListener("click",async()=>{
   const status = document.getElementById("copied"), source = document.getElementById("source");
   try {
     await navigator.clipboard.writeText(source.textContent);
-    status.textContent = "Copied / コピーしました";
+    status.innerHTML = 'Copied / <span lang="ja">コピーしました</span>';
   } catch {
     getSelection().selectAllChildren(source);
-    status.textContent = "Selected. Copy it by hand. / 選択しました。手でコピーしてください。";
+    status.innerHTML = 'Selected. Copy it by hand. / <span lang="ja">選択しました。手動でコピーしてください。</span>';
   }
 });
 

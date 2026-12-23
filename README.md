@@ -65,9 +65,9 @@ The package also has `metadata.json`, `unicode.json`, the four font files and ty
 
 ## Builder / 文字組みツール
 
-Open `builder.html` to set your own words. Choose the weight and size, move the letters closer or further apart, adjust word and line spacing, kerning, alignment and colours, then save an SVG or PNG, copy the CSS or HTML, or download the font files. The SVG holds outlines, so it opens without the font installed. The page address keeps your settings. Everything runs locally.
+Open `builder.html`, type your own words and set them. Choose the weight and size, and adjust letter spacing, word spacing, line spacing, kerning, alignment and colours. Save the result as SVG or PNG, and copy the CSS or HTML. You can download the font files here too. The letters in the SVG are outlines, so they look the same without the font installed. The settings stay in the page URL. Everything runs locally.
 
-`builder.html` を開くと、好きな文字を組めます。太さと大きさを選び、字の間隔、単語の間隔、行の間隔、カーニング、揃え、色を調整できます。できたものは SVG か PNG で保存したり、CSS や HTML をコピーしたりできます。フォントファイルもダウンロードできます。SVG は文字を図形にしてあるので、フォントを入れていなくても開けます。設定はページのアドレスに残ります。すべて手元で動きます。
+`builder.html` を開くと、好きな言葉を入力して組めます。太さと大きさを選び、文字の間隔、単語の間隔、行の間隔、カーニング、行揃え、色を調整できます。できあがりは SVG か PNG で保存でき、CSS や HTML もコピーできます。フォントファイルもここからダウンロードできます。SVG の文字は輪郭データなので、フォントが入っていなくても同じ形で表示されます。設定はページの URL に残ります。すべて手元で動きます。
 
 ## Coverage / 収録文字
 

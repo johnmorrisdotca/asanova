@@ -25,6 +25,7 @@ footer{flex-wrap:wrap}a{color:inherit}footer{border-top:2px solid;padding-top:1.
 button{border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:.5em}
 button,label,summary,select{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:hover{background:#101d29;color:#fff}
+footer [lang=ja]{font-family:system-ui,sans-serif}
 
 header,h2{flex-wrap:wrap}
 #status,#count,#grid small,details,button{font:15px/1.5 system-ui,sans-serif}
@@ -56,7 +57,7 @@ ISV ARIAKE　アリアケ</textarea><output id="status" aria-live="polite"></out
 </div>
 <output id="count"></output><ul id="grid"></ul>
 </details>
-<footer><a href="examples/labels.html">SPX / 使用例</a><a href="builder.html">Builder / 文字組みツール</a><button type="button" id="reset">Reset sample / 元に戻す</button></footer>
+<footer><a href="examples/labels.html">SPX / <span lang="ja">使用例</span></a><a href="builder.html">Builder / <span lang="ja">文字組みツール</span></a><button type="button" id="reset">Reset sample / <span lang="ja">元に戻す</span></button></footer>
 <script>
 const characters = new Set([..." !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžƉƒǀǁǄǅǆǇǈǉǊǋǌǍǎǏǐǑǒǓǔǢǣǦǧǨǩǪǫǰǱǲǳǴǵǸǹǺǻǼǽǾǿȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏȐȑȒȓȔȕȖȗȘșȚțȞȟȦȧȨȩȮȯȲȳȷˆˇ˘˙˚˛˜˝̧̨̦̀́̂̃̄̆̇̈̊̋̌̏̑̒ΔΩμḂḃḊḋḞḟṀṁṖṗṠṡṪṫẀẁẂẃẄẅẞẼẽỲỳỸỹ ‐‑–—‘’‚“”„†‡•…‰‹›⁄⁴€™←↑→↓∂∆∏∑−√∞∫≈≠≤≥◊　、。々〆〈〉《》「」『』【】〔〕〖〗〘〙〚〛〜〝〟ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖ゙゚゛゜ゝゞゟ゠ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ーヽヾヿㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿﬁﬂ！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ"]);
 const code = c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0");
