@@ -145,7 +145,7 @@ def latin():
     oval = stroke("M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z")
     register("O", oval, 32)
     register("P", loop, (53, 24))
-    register("Q", merge(oval, stroke("M557 582 L668 718", 138)), 32)
+    register("Q", merge(oval, stroke("M619 500 L743 658", 138)), 32)
     # R's leg leaves from the end of the loop's stroke, at the stem.
     register(
         "R",
@@ -196,11 +196,11 @@ def latin():
     )
     register("1", "M0 75 H100 Q201 75 201 176 V700", (36, 65))
     register(
-        "2", "M36 75 H369 C565 75 598 275 437 340 L181 433 Q75 472 75 573 V625 H574", 34
+        "2", "M36 75 H369 C565 75 598 275 437 340 L181 433 Q75 472 75 573 V625 H619", 34
     )
     register(
         "3",
-        "M18 75 H361 C577 75 577 344 361 344 H153 M361 344 H386 C617 344 617 625 386 625 H11",
+        "M18 75 H361 C577 75 577 344 361 344 H102 M361 344 H386 C617 344 617 625 386 625 H11",
         36,
     )
     register(
@@ -208,7 +208,7 @@ def latin():
         trim(stroke("M262 -52 L97 342 C42 454 94 491 175 491 H515 M515 0 V700" if BOLD else "M284 -52 L97 342 C42 454 94 491 175 491 H473 M473 0 V700")),
         (32, 50),
     )
-    register("5", "M550 75 H92 V322 H357 C634 322 634 625 357 625 H37", 36)
+    register("5", "M550 75 H92 V322 H357 C634 322 634 625 357 625 H10", 36)
     register(
         "6",
         "M532 75 H351 Q75 75 75 330 V414 Q75 625 303 625 H354 C616 625 616 307 354 307 H86",
