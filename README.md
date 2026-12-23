@@ -40,7 +40,7 @@ Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオー�
 
 | | What it does / できること |
 |---|---|
-| [Demo / デモ](https://johnmorrisdotca.github.io/asanova/) | Type your own words and browse every character.<br>好きな言葉を打って試し、すべての収録文字を見られます。 |
+| [Demo / デモ](https://johnmorrisdotca.github.io/asanova/) | Type your own words, save them as PNG, SVG or PDF, and browse every character.<br>好きな言葉を打って PNG、SVG、PDF で保存できます。すべての収録文字も見られます。 |
 | [Builder / 文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html) | Set words, adjust the spacing and save SVG, PNG or PDF.<br>言葉を組んで間隔を調整し、SVG、PNG、PDF で保存できます。 |
 | Downloads / ダウンロード | [ZIP](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) · [Regular TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.ttf) · [Regular WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.woff2) · [Bold TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.ttf) · [Bold WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.woff2) · [PDF](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0-characters.pdf), from the latest release.<br>最新リリースの ZIP、4つのフォントファイル、収録文字の PDF です。 |
 | [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/asanova/embed.html?text=MARS%20ORBITER&paper=fffdf5) | A page made to sit in an iframe.<br>iframe に入れるためのページです。 |
