@@ -13,7 +13,7 @@ Microma JP の姉妹書体で、欧文は大文字のみです。宇宙船の文
   <img alt="TTF and WOFF2" src="https://img.shields.io/badge/fonts-TTF_%2B_WOFF2-3178c6">
 </p>
 
-<p align="center"><a href="demo.html"><strong>Type tester →</strong></a> · <a href="./specimens/Asanova-Regular-Card.png">Regular</a> · <a href="./specimens/Asanova-Bold-Card.png">Bold</a> · <a href="./docs/space.md">Space examples</a> · <a href="./CHANGELOG.md">Changes</a></p>
+<p align="center"><a href="demo.html"><strong>Type tester →</strong></a> · <a href="builder.html"><strong>Builder →</strong></a> · <a href="./specimens/Asanova-Regular-Card.png">Regular</a> · <a href="./specimens/Asanova-Bold-Card.png">Bold</a> · <a href="./docs/space.md">Space examples</a> · <a href="./CHANGELOG.md">Changes</a></p>
 
 Download the ZIP from the [latest release](https://github.com/johnmorrisdotca/asanova/releases/latest), open `demo.html` and type in English or Japanese. Both weights respond together. The [label examples](examples/labels.html) show the same family at five sizes. Everything runs locally.
 
@@ -62,6 +62,12 @@ import "@johnmorrisdotca/asanova";
 The package also has `metadata.json`, `unicode.json`, the four font files and type declarations for the stylesheets. Set `font-synthesis: none` to prevent false italics and weights.
 
 パッケージには `metadata.json`、`unicode.json`、四つのフォントファイル、CSS 用の型定義も入っています。`font-synthesis: none` を指定すると、ブラウザーが斜体や太字を自動で作るのを防げます。
+
+## Builder / 文字組みツール
+
+Open `builder.html` to set your own words. Choose the weight and size, move the letters closer or further apart, adjust word and line spacing, kerning, alignment and colours, then save an SVG or PNG, copy the CSS or HTML, or download the font files. The SVG holds outlines, so it opens without the font installed. The page address keeps your settings. Everything runs locally.
+
+`builder.html` を開くと、好きな文字を組めます。太さと大きさを選び、字の間隔、単語の間隔、行の間隔、カーニング、揃え、色を調整できます。できたものは SVG か PNG で保存したり、CSS や HTML をコピーしたりできます。フォントファイルもダウンロードできます。SVG は文字を図形にしてあるので、フォントを入れていなくても開けます。設定はページのアドレスに残ります。すべて手元で動きます。
 
 ## Coverage / 収録文字
 

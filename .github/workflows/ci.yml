@@ -28,5 +28,5 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: git diff --exit-code -- fonts metadata.json unicode.json
+      - run: git diff --exit-code -- fonts metadata.json unicode.json builder-data.js
       - run: pnpm check
