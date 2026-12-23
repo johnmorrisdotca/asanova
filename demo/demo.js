@@ -157,7 +157,7 @@ byId("copy").addEventListener("click", async () => {
 
 // "Put it in your page": the family's embed panel, filled with the font's own code.
 const panel = byId("panel");
-const embed = { ...START };
+const embed = { ...START, ink: "101d29" };
 const options = element("div", { className: "embed-options" });
 options.slot = "options";
 const words = element("textarea", { className: "fam-field", rows: 2, value: embed.text, id: "embed-text" });
@@ -177,20 +177,32 @@ const seg = (key, values) => {
     const button = element("button", { type: "button" });
     button.dataset.value = value;
     button.dataset.say = say;
-    button.addEventListener("click", () => { embed[key] = value; pressed(node, value); draw(); });
+    button.addEventListener("click", () => {
+      embed[key] = value;
+      pressed(node, value);
+      // Navy ink cannot be read on a navy background, nor white on cream.
+      if (key === "paper" && value === "101d29" && embed.ink === "101d29") setInk("ffffff");
+      if (key === "paper" && value === "fffdf5" && embed.ink === "ffffff") setInk("101d29");
+      draw();
+    });
     node.append(button);
   }
   pressed(node, embed[key]);
   return node;
 };
+const inks = seg("ink", [["101d29", "inkNavy"], ["e6361a", "inkRed"], ["ffffff", "inkWhite"]]);
+function setInk(value) {
+  embed.ink = value;
+  pressed(inks, value);
+}
 options.append(
   row("embedText", words),
   row("weight", seg("weight", [["400", "regular"], ["700", "bold"]])),
-  row("embedInk", seg("ink", [["", "inkNavy"], ["e6361a", "inkRed"], ["ffffff", "inkWhite"]])),
+  row("embedInk", inks),
   row("embedPaper", seg("paper", [["", "paperNone"], ["fffdf5", "paperCream"], ["101d29", "paperNavy"]])),
 );
 panel.append(options);
-const now = () => ({ ...embed, size: panel.size, ink: embed.ink || (embed.paper === "101d29" ? "" : "101d29") });
+const now = () => ({ ...embed, size: panel.size });
 panel.generate = ({ kind, preview }) => embedCode(kind, now(), version, preview);
 panel.preview = ({ kind }) => {
   if (kind === "iframe") return undefined;
@@ -198,12 +210,13 @@ panel.preview = ({ kind }) => {
   const current = now();
   Object.assign(picture.style, {
     font: `${current.weight} ${current.size}px/1.25 Asanova, sans-serif`,
-    color: `#${current.ink || "ffffff"}`,
+    color: `#${current.ink}`,
     background: `#${current.paper || "fffdf5"}`,
     whiteSpace: "pre",
     textAlign: "center",
     padding: "16px",
   });
+  // With no background of its own, white words are shown on navy so they can be seen.
   if (current.paper === "" && current.ink === "ffffff") picture.style.background = "#101d29";
   return picture;
 };
@@ -218,7 +231,6 @@ panel.addEventListener("kazoku-embedchange", ({ detail }) => {
 
 function translate(lang) {
   panel.setAttribute("lang", lang);
-  panel.lede = WORDS[lang].embedLede;
   const lede = panel.querySelector('[slot="lede"]') ?? panel.appendChild(Object.assign(element("p"), { slot: "lede" }));
   lede.textContent = WORDS[lang].embedLede;
   panel.credits = CREDITS[lang];
