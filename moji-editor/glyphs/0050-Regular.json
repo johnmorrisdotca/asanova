@@ -1,0 +1,74 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0050",
+  "char": "P",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M75 700 V75 H346 C596 75 596 350 346 350 H76",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null
+    }
+  ],
+  "sides": [
+    53,
+    24
+  ],
+  "advance": null,
+  "linked": false,
+  "original": [
+    {
+      "d": "M75 700 V75 H400 C650 75 650 407 400 407 H221",
+      "width": 150
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T10:07:23.068Z",
+      "strokes": [
+        {
+          "d": "M75 700 V75 H400 C650 75 650 350 400 350 H76",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        53,
+        24
+      ],
+      "advance": null
+    },
+    {
+      "name": "v2",
+      "at": "2026-12-23T10:18:20.868Z",
+      "strokes": [
+        {
+          "d": "M75 700 V75 H346 C596 75 596 350 346 350 H76",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        53,
+        24
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v2",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T10:18:20.882Z"
+}

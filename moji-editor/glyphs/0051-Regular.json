@@ -1,0 +1,74 @@
+{
+  "format": "fude-glyphs/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0051",
+  "char": "Q",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null
+    },
+    {
+      "d": "M619 500 L743 658",
+      "width": 138,
+      "weight": 138,
+      "gain": null,
+      "trim": null
+    }
+  ],
+  "sides": [
+    32,
+    32
+  ],
+  "advance": null,
+  "linked": true,
+  "original": [
+    {
+      "d": "M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z",
+      "width": 150
+    },
+    {
+      "d": "M557 582 L668 718",
+      "width": 138
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T10:07:20.339Z",
+      "strokes": [
+        {
+          "d": "M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        },
+        {
+          "d": "M619 500 L743 658",
+          "width": 138,
+          "weight": 138,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        32,
+        32
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v1",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T10:07:20.353Z"
+}

@@ -1,0 +1,56 @@
+{
+  "format": "fude-glyphs/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0032",
+  "char": "2",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M36 75 H369 C565 75 598 275 437 340 L181 433 Q75 472 75 573 V625 L619 626",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null
+    }
+  ],
+  "sides": [
+    34,
+    34
+  ],
+  "advance": null,
+  "linked": true,
+  "original": [
+    {
+      "d": "M36 75 H369 C565 75 598 275 437 340 L181 433 Q75 472 75 573 V625 H574",
+      "width": 150
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T10:07:39.869Z",
+      "strokes": [
+        {
+          "d": "M36 75 H369 C565 75 598 275 437 340 L181 433 Q75 472 75 573 V625 L619 626",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        34,
+        34
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v1",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T10:07:39.883Z"
+}

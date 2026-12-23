@@ -1,0 +1,35 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Bold",
+  "codepoint": "0050",
+  "char": "P",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M75 700 V75 H435 C707 75 707 425 435 425 H280",
+      "width": 195,
+      "weight": 150,
+      "gain": 1.3,
+      "trim": null
+    }
+  ],
+  "sides": [
+    53,
+    24
+  ],
+  "advance": null,
+  "linked": false,
+  "original": [
+    {
+      "d": "M75 700 V75 H435 C707 75 707 425 435 425 H280",
+      "width": 195
+    }
+  ],
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T10:18:20.882Z"
+}
