@@ -17,21 +17,21 @@
     "400": {
       "woff2": {
         "path": "fonts/Asanova-Regular.woff2",
-        "bytes": 32568
+        "bytes": 32432
       },
       "ttf": {
         "path": "fonts/Asanova-Regular.ttf",
-        "bytes": 109208
+        "bytes": 109264
       }
     },
     "700": {
       "woff2": {
         "path": "fonts/Asanova-Bold.woff2",
-        "bytes": 32716
+        "bytes": 32504
       },
       "ttf": {
         "path": "fonts/Asanova-Bold.ttf",
-        "bytes": 109668
+        "bytes": 109752
       }
     }
   }

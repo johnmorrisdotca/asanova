@@ -25,11 +25,11 @@ regular_extents = {}
 # The stems of M and N run past the cap height and baseline, because register()
 # scales their taller curves back to the height of the regular master.
 heavy_paths = {
-    "B": "M75 723 V75 H397 C619 75 619 345 397 345 H75 M397 345 H427 C665 345 665 625 427 625 H75",
+    "B": "M-22 75 H397 C619 75 619 350 397 350 H75 V625 H427 C665 625 665 350 427 350",
     "D": "M75 723 V75 H361 C765 75 765 625 361 625 H75",
     "M": "M75 726 V182 C75 28 259 21 307 153 L459 570 C494 665 543 665 578 570 L730 153 C778 21 962 28 962 182 V726",
     "N": "M75 725 V175 C75 48 215 19 276 137 L480 557 C541 675 681 646 681 519 V-31",
-    "P": "M75 723 V75 H397 C619 75 619 345 397 345 H75",
+    "P": "M-22 75 H397 C619 75 619 350 397 350 H75 V723",
     "S": "M633 75 H230 C46 75 8 249 171 300 L482 397 C675 457 642 625 442 625 H10",
     "Z": "M26 75 H523 C666 75 692 181 568 247 L138 454 C13 516 41 625 184 625 H679",
 }
@@ -104,9 +104,10 @@ def alias(ch, src):
 def latin():
     arch = trim(stroke("M15 766 L266 151 C315 30 474 30 523 151 L774 766" if BOLD else "M36 758 L282 151 C327 38 462 38 507 151 L753 758"), -70, 700)
     register("A", arch, 22)
-    # B, P and R share one top loop, and every loop joins its stem.
-    loop = "M75 700 V75 H376 C587 75 587 345 376 345 H75"
-    register("B", loop + " M376 345 H406 C635 345 635 625 406 625 H75", (53, 36))
+    # B, P and R are one stroke: the top bar starts free at the left, rounds
+    # the loop, comes back and turns down into the stem.
+    loop = "M0 75 H376 C587 75 587 350 376 350 H75"
+    register("B", loop + " V625 H406 C635 625 635 350 406 350", (53, 36))
     register("C", "M623 75 H352 C-21 75 -21 625 352 625 H623", (32, 32))
     register("D", "M75 700 V75 H343 C730 75 730 625 343 625 H75", (53, 32))
     register(
@@ -144,15 +145,15 @@ def latin():
     )
     oval = stroke("M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z")
     register("O", oval, 32)
-    register("P", loop, (53, 24))
+    register("P", loop + " V700", (53, 24))
     register("Q", merge(oval, stroke("M619 500 L743 658", 138)), 32)
-    # R's leg leaves from the end of the loop's stroke, at the stem.
+    # R's leg leaves from the stem, where the loop turns down.
     register(
         "R",
         trim(
             merge(
-                stroke(heavy_paths["P"] if BOLD else loop),
-                stroke("M172 345 L775 900" if BOLD else "M150 345 L790 900", 138),
+                stroke(heavy_paths["P"] if BOLD else loop + " V700"),
+                stroke("M172 350 L775 905" if BOLD else "M150 350 L790 905", 138),
             ),
             -50,
             723 if BOLD else 700,
