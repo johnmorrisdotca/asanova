@@ -3,7 +3,7 @@
 from pathlib import Path
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
-from shapely import Polygon, MultiPolygon
+from shapely import Polygon, MultiPolygon, box
 from shapely.affinity import rotate, scale, translate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +73,11 @@ def check(path):
     mirrored = scale(ell, xfact=-1, origin=ell.envelope.centroid)
     mirrored = translate(mirrored, xoff=jay.bounds[0] - mirrored.bounds[0])
     assert mirrored.symmetric_difference(jay).area < ell.area / 200, "J is not L mirrored"
+    tops = []
+    for code in (0x45, 0x46):
+        x0, y0, x1, y1 = contours[cmap[code]].bounds
+        tops.append(translate(contours[cmap[code]].intersection(box(x0, y1 - 250, x1, y1)), xoff=-x0))
+    assert tops[0].symmetric_difference(tops[1]).area < tops[0].area / 200, "E and F do not share their top"
     print(
         f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units"
     )
