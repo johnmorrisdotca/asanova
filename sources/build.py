@@ -10,6 +10,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import newTable
 from fontTools.ttLib.tables._k_e_r_n import KernTable_format_0
 import pathops as sk
+from metadata import package_version
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILY = "Asanova"
@@ -865,10 +866,10 @@ def build(style):
         dict(
             familyName=FAMILY,
             styleName=style,
-            uniqueFontIdentifier=f"1.000;NONE;Asanova-{style}",
+            uniqueFontIdentifier=f"{package_version()};NONE;Asanova-{style}",
             fullName=f"Asanova {style}",
             psName=f"Asanova-{style}",
-            version="Version 1.000",
+            version=f"Version {package_version()}",
             licenseDescription=LICENSE,
             licenseInfoURL="https://openfontlicense.org",
             copyright=COPYRIGHT,
@@ -882,6 +883,9 @@ def build(style):
         usWinDescent=220,
         fsSelection=0xA0 if BOLD else 0xC0,
         version=4,
+        fsType=0,
+        achVendID="NONE",
+        ulCodePageRange1=0x20000093,
         sCapHeight=700,
         sxHeight=700,
         usWeightClass=700 if BOLD else 400,

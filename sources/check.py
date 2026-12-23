@@ -7,6 +7,7 @@ import sys
 import unicodedata as ud
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
+from metadata import package_version
 
 ROOT = Path(__file__).resolve().parents[1]
 coverage = set(
@@ -24,7 +25,12 @@ def check(path, weight, style):
     assert font["name"].getDebugName(1) == "Asanova"
     assert font["name"].getDebugName(2) == style
     assert font["name"].getDebugName(6) == "Asanova-" + style
+    assert font["name"].getDebugName(5) == "Version " + package_version()
     assert font["OS/2"].usWeightClass == weight
+    assert font["OS/2"].fsType == 0, "the licence allows embedding"
+    assert font["OS/2"].achVendID == "NONE"
+    for bit, page in ((0, "cp1252"), (1, "cp1250"), (4, "cp1254"), (7, "cp1257"), (29, "mac_roman")):
+        assert font["OS/2"].ulCodePageRange1 >> bit & 1, page
     assert font["OS/2"].fsSelection == (0xA0 if weight == 700 else 0xC0)
     assert font["head"].macStyle == int(weight == 700)
     assert all(i in cmap for i in range(32, 127))

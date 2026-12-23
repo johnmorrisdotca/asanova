@@ -1,9 +1,11 @@
 """Rebuild one-page alphabet and kana proofs for the two static weights."""
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from functools import lru_cache
 
+if not features.check("raqm"):
+    raise SystemExit("Pillow cannot load Raqm, so kerning would differ. See CONTRIBUTING.md.")
 root = Path(__file__).resolve().parents[1]
 for style in ("Regular","Bold"):
     path = root / "fonts" / f"Asanova-{style}.ttf"

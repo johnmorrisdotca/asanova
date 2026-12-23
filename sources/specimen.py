@@ -2,9 +2,12 @@
 
 from pathlib import Path
 from functools import lru_cache
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 from fontTools.ttLib import TTFont
+from metadata import package_version
 
+if not features.check("raqm"):
+    raise SystemExit("Pillow cannot load Raqm, so kerning would differ. See CONTRIBUTING.md.")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "specimens"
 
@@ -55,7 +58,7 @@ def broadside():
     rule(108, 76, 85, 22, RED)
     text(224, 98, "DISPLAY TYPEFACE", 31)
     text(1220, 98, "LATIN   +   KANA", 31, anchor="m")
-    text(2292, 98, STYLE.upper() + "   /   1.0.0", 31, anchor="r")
+    text(2292, 98, STYLE.upper() + "   /   " + package_version(), 31, anchor="r")
     text(88, 430, "ASANOVA", c=RED, fit=2220)
     rule(108, 487, 2184, 4, INK)
     for i, (name, kana, code) in enumerate(
@@ -144,7 +147,7 @@ def weights():
     select("Regular")
     rule(108, 75, 90, 24, RED)
     text(230, 99, "ASANOVA  /  アサノヴァ", 37)
-    text(2288, 99, "LATIN   +   KANA      1.0.0", 34, anchor="r")
+    text(2288, 99, "LATIN   +   KANA      " + package_version(), 34, anchor="r")
     for i, style in enumerate(("Regular", "Bold")):
         y = 159 + i * 716
         select("Regular")
