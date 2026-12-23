@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Moved the voicing marks ゛ and ゜ of every kana, in Regular and Bold. Each one now sits close to the upper right of its own letter instead of floating above the line, and is a little larger. Many voiced kana are wider than in 1.0.0, so check the line breaks of text you have already set.
+- 濁点（゛）と半濁点（゜）の位置を、標準と太字のすべてのかなで直しました。行の上に離れて付いていた点が、それぞれの文字の右上近くに付くようになり、大きさも少し大きくなりました。1.0.0 より幅が広くなった文字が多いので、すでに組んだ文章は改行の位置を確かめてください。
 - Added a demo site with large editable type, every character with a search, downloads, the builder and an embed page. The builder now starts with MARS ORBITER.
 - デモサイトを追加しました。好きな言葉を大きな文字で打って試せるほか、すべての収録文字の一覧と検索、ダウンロード、文字組みツール、埋め込みページがあります。文字組みツールに最初から入っている文字は、MARS ORBITER にしました。
 - Added guides in English and Japanese: the story of Asanova, downloads, desktop use, setting type, editing the letters and licence questions. Examples for HTML, Vite, webpack, React, Vue, Svelte, Angular, TypeScript and iframes are tested against the package.
