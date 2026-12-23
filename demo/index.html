@@ -21,8 +21,14 @@
             <span class="fam-muted" data-say="free"></span>
           </div>
           <div class="type" id="type">
-            <textarea id="type-bold" class="big" data-weight="700" rows="2" spellcheck="false" data-say-label="typeBold" data-testid="type-bold"></textarea>
-            <textarea id="type-regular" class="big" data-weight="400" rows="2" spellcheck="false" data-say-label="typeRegular" data-testid="type-regular"></textarea>
+            <div class="type-line" data-weight="700">
+              <label class="fam-label" for="type-bold"><span data-say="bold"></span> 700</label>
+              <textarea id="type-bold" class="big" data-weight="700" rows="2" spellcheck="false" data-say-label="typeBold" data-testid="type-bold"></textarea>
+            </div>
+            <div class="type-line" data-weight="400">
+              <label class="fam-label" for="type-regular"><span data-say="regular"></span> 400</label>
+              <textarea id="type-regular" class="big" data-weight="400" rows="2" spellcheck="false" data-say-label="typeRegular" data-testid="type-regular"></textarea>
+            </div>
           </div>
           <p class="fam-fine missing" id="missing" role="status" data-testid="missing"></p>
           <div class="controls">

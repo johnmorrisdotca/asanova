@@ -86,3 +86,15 @@ test("the embed panel writes the font's code for every way a page is made", asyn
     await expect(panel.locator("[part=code]")).toContainText(tab === "iframe" ? "embed.html?text=" : "asanova");
   }
 });
+
+test("each line of type is labelled, and choosing a weight moves nothing below", async ({ page }) => {
+  await open(page, "./", "en");
+  await expect(page.locator("label[for=type-bold]")).toHaveText("Bold 700");
+  await expect(page.locator("label[for=type-regular]")).toHaveText("Regular 400");
+  const top = () => page.locator("#characters").evaluate((node) => node.offsetTop);
+  const before = await top();
+  for (const name of ["Regular", "Bold", "Both"]) {
+    await page.locator("[data-choice=show]").getByRole("button", { name }).click();
+    expect(await top(), name).toBe(before);
+  }
+});

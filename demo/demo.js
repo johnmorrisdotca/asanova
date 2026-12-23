@@ -45,7 +45,7 @@ for (const box of boxes) box.addEventListener("input", () => { touched = true; w
 for (const range of [size, spacing]) range.addEventListener("input", () => { touched = true; settings(); });
 const show = choice("show", (value) => {
   touched = true;
-  for (const box of boxes) box.hidden = value !== "both" && box.dataset.weight !== value;
+  for (const box of boxes) box.parentElement.hidden = value !== "both" && box.dataset.weight !== value;
   settings();
 });
 
@@ -72,7 +72,7 @@ function reset() {
   paper = "";
   touched = false;
   pressed(show, "both");
-  for (const box of boxes) box.hidden = false;
+  for (const box of boxes) box.parentElement.hidden = false;
   write(SAMPLES.sampleSpace);
   drawPaper();
   settings();
