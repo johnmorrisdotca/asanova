@@ -26,6 +26,7 @@ with TemporaryDirectory() as tmp:
         for path in (value.values() if isinstance(value, dict) else [value]):
             assert path.removeprefix("./") in files
     assert files["index.css"] == files["400.css"] + b"\n" + files["700.css"]
+    assert f"&nbsp; {pkg['version']}</span>" in files["demo.html"].decode(), "demo.html names another version"
     for weight, style in ((400,"Regular"),(700,"Bold")):
         sheet = files[str(weight)+".css"].decode()
         assert f"Asanova-{style}.woff2" in sheet and f"font-weight: {weight}" in sheet

@@ -960,6 +960,7 @@ def build(style):
     font.setupMaxp()
     features(font.font)
     font.font["head"].macStyle=int(BOLD)
+    font.font["head"].fontRevision = float(package_version().rpartition(".")[0])
     font.font.recalcTimestamp = False
     font.font["head"].created = font.font["head"].modified = 3850070400
     filename = ROOT / "fonts" / f"Asanova-{style}"
