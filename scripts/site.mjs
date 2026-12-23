@@ -45,12 +45,14 @@ const LINKS = [
 
 // The English is written into the built page, so it reads before any script runs.
 const withWords = (html) => html.replace(/(<(\w+)\b[^>]*\bdata-say="(\w+)"[^>]*>)(<\/\2>)/g, (whole, open, tag, key, close) => (WORDS.en[key] === undefined ? whole : `${open}${WORDS.en[key].replace(/&/g, "&amp;").replace(/</g, "&lt;")}${close}`));
+// A heading is in both languages whichever one the page is in, as the family's READMEs write theirs: English / 日本語.
+const withHeadings = (html) => html.replace(/(<(h[23])\b[^>]*?) data-heading="(\w+)"([^>]*>)(<\/\2>)/g, (_, open, tag, key, rest, close) => `${open}${rest}<span lang="en">${WORDS.en[key]}</span> / <span lang="ja">${WORDS.ja[key]}</span>${close}`);
 
 function page(name, source) {
   const texts = PAGES[name];
   const head = familyHead({ id, title: `${texts.en.name}: ${texts.en.what}`, description: texts.en.description });
   const social = `<meta property="og:image" content="${SITE}thumbnail.png" />`;
-  return withWords(
+  return withHeadings(withWords(
     source
       .replace("<!--family:head-->", () => `${head}\n    ${social}`)
       .replace("<!--family:header-->", () => familyHeader({ id, links: LINKS, current: name }))
@@ -59,7 +61,7 @@ function page(name, source) {
       .replace("<!--family:unreviewed-->", () => familyUnreviewed({ id }))
       .replace("<!--family:footer-->", () => familyFooter({ id }))
       .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`),
-  ).replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
+  )).replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
 }
 
 // The builder: builder.html's own styles, held to its own box, and its own words split so one language shows at a time.

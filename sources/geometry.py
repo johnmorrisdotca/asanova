@@ -1,6 +1,7 @@
 """Sample quadratic contours and test outline validity and pair spacing."""
 
 from pathlib import Path
+import unicodedata as ud
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from shapely import LineString, MultiPolygon, Polygon, box
@@ -80,6 +81,14 @@ def check(path):
         x0, y0, x1, y1 = contours[cmap[code]].bounds
         tops.append(translate(contours[cmap[code]].intersection(box(x0, y1 - 250, x1, y1)), xoff=-x0))
     assert tops[0].symmetric_difference(tops[1]).area < tops[0].area / 200, "E and F do not share their top"
+    # A voicing mark stands clear of its letter, and close to the cap line.
+    for code, name in cmap.items():
+        parts = ud.normalize("NFD", chr(code))
+        if 0x3041 <= code < 0x3100 and len(parts) == 2:
+            base = contours[cmap[ord(parts[0])]]
+            mark = contours[name].difference(base.buffer(1))
+            assert mark.distance(base) >= 26, (chr(code), "mark too near", mark.distance(base))
+            assert mark.bounds[1] < 700 and mark.bounds[3] <= 860, (chr(code), "mark too high", mark.bounds)
     # A digit's openings are read down its middle; none may close to a slit.
     for ch in "235689":
         shape = contours[cmap[ord(ch)]]
