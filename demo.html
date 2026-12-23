@@ -23,6 +23,7 @@ h2{margin:0 0 .8em}
 #bold{font-weight:700}
 footer{flex-wrap:wrap}a{color:inherit}footer{border-top:2px solid;padding-top:1.5em;color:#b52f17}
 button{border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:.5em}
+button,label,summary,select{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:hover{background:#101d29;color:#fff}
 
 header,h2{flex-wrap:wrap}
@@ -39,7 +40,7 @@ summary{font-weight:bold;cursor:pointer}
 </style>
 <header><span>アサノヴァ</span><span>Latin + Kana &nbsp; 1.0.0</span></header>
 <h1>Asanova</h1>
-<label for="sample">Edit this text to compare both weights. Latin input renders as capitals. Japanese coverage includes hiragana and katakana.<br><span lang="ja">文字を入力すると、標準と太字を並べて比較できます。漢字には代替フォントを使用します。</span></label>
+<label for="sample">Edit this text to compare both weights. Latin input renders as capitals. Japanese coverage includes hiragana and katakana.<br><span lang="ja">文字を入力して、標準と太字を見比べられます。欧文は大文字の形で表示します。かなはひらがなとカタカナに対応し、漢字は代替フォントで表示します。</span></label>
 <textarea id="sample" rows="3" spellcheck="false">ISV KAMINARI　カミナリ
 ISV MIYAMOTO　ミヤモト
 ISV ARIAKE　アリアケ</textarea><output id="status" aria-live="polite"></output>
@@ -48,14 +49,14 @@ ISV ARIAKE　アリアケ</textarea><output id="status" aria-live="polite"></out
 <section><h2>Bold <span>700</span></h2>
 <div class="preview" id="bold">ASANOVA　アサノヴァ</div></section>
 <details>
-<summary>Browse 881 characters / 収録文字を検索</summary>
+<summary>Browse 881 characters / 収録文字一覧</summary>
 <div class="filter">
-<label>Character or Unicode / 文字・符号位置<br><input id="search" type="search" placeholder="ヨ, U+30E8" autocomplete="off"></label>
+<label>Character or Unicode / 文字または Unicode<br><input id="search" type="search" placeholder="ヨ, U+30E8" autocomplete="off"></label>
 <label>Weight / 太さ<br><select id="style"><option value="400">Regular</option><option value="700">Bold</option></select></label>
 </div>
 <output id="count"></output><ul id="grid"></ul>
 </details>
-<footer><a href="examples/labels.html">SPX / 使用例</a><button type="button" id="reset">Reset sample</button></footer>
+<footer><a href="examples/labels.html">SPX / 使用例</a><button type="button" id="reset">Reset sample / 元に戻す</button></footer>
 <script>
 const characters = new Set([..." !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžƉƒǀǁǄǅǆǇǈǉǊǋǌǍǎǏǐǑǒǓǔǢǣǦǧǨǩǪǫǰǱǲǳǴǵǸǹǺǻǼǽǾǿȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏȐȑȒȓȔȕȖȗȘșȚțȞȟȦȧȨȩȮȯȲȳȷˆˇ˘˙˚˛˜˝̧̨̦̀́̂̃̄̆̇̈̊̋̌̏̑̒ΔΩμḂḃḊḋḞḟṀṁṖṗṠṡṪṫẀẁẂẃẄẅẞẼẽỲỳỸỹ ‐‑–—‘’‚“”„†‡•…‰‹›⁄⁴€™←↑→↓∂∆∏∑−√∞∫≈≠≤≥◊　、。々〆〈〉《》「」『』【】〔〕〖〗〘〙〚〛〜〝〟ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖ゙゚゛゜ゝゞゟ゠ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ーヽヾヿㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿﬁﬂ！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ"]);
 const code = c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0");

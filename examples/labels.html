@@ -10,6 +10,7 @@
 header,footer{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 h1,p{font-family:Asanova,sans-serif;font-synthesis:none;margin:0}h1{font-size:clamp(1.35rem,4vw,3rem);color:#dc361a}
 button{border:1px solid;background:none;color:inherit;padding:.65rem 1rem;font:inherit;cursor:pointer}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button[aria-pressed=true]{background:#111e2b;color:#f7f4e9}
 main{border-top:3px solid;margin:1.5rem 0}section{padding:1.3rem 0;border-bottom:1px solid #acaaa4}
 p{font-size:clamp(1.25rem,var(--size),5.1rem);line-height:1.35;letter-spacing:.012em;overflow-wrap:anywhere}
@@ -25,7 +26,7 @@ small{display:block;margin-bottom:.5rem;color:#4f6574;font-size:.92rem}a{color:i
 <section><small>Hoshi Stars · Star name</small><p style="--size:2.8vw">VEGA　<span lang="ja">ベガ</span></p></section>
 <section><small>Space Program X · Mission heading</small><p style="--size:7vw">SPX-207　<span lang="ja">かみなり</span></p></section>
 </main>
-<footer><a href="../demo.html">Type tester / 試し書き</a><a href="../docs/space.md">Integration notes</a></footer>
+<footer><a href="../demo.html">Type tester / 試し打ち</a><a href="../docs/space.md">Integration notes</a></footer>
 <script>
 for(const b of document.querySelectorAll("button")) b.onclick=()=>{
   document.querySelector("main").style.fontWeight=b.value;

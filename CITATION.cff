@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use Asanova in your work, please cite it as below."
+title: "Asanova: a single-case display typeface for Latin and kana"
+type: software
+authors:
+  - family-names: Morris
+    given-names: John
+license: OFL-1.1
+repository-code: "https://github.com/johnmorrisdotca/asanova"
+url: "https://github.com/johnmorrisdotca/asanova#readme"
+version: 1.0.0
+date-released: 2026-12-23
+keywords:
+  - asanova
+  - font
+  - typeface
+  - display-font
+  - webfont
+  - desktop-font
+  - self-hosted
+  - ofl
+  - css
+  - css-font-face
+  - unicode-range
+  - woff2
+  - ttf
+  - truetype
+  - opentype
+  - latin
+  - japanese
+  - japanese-font
+  - kana
+  - hiragana
+  - katakana
+  - halfwidth-kana
+  - small-kana
+  - single-case
+  - unicase
+  - bold
+  - space
+  - science-fiction
+  - spacecraft
+  - planets
+  - lettering
+  - logotype
+  - typescript
+  - フォント
+  - 書体
+  - かな
+  - カタカナ
+  - ひらがな
+  - 見出し
+  - 宇宙

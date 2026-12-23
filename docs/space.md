@@ -1,4 +1,4 @@
-# Asanova in Space Program X / 宇宙での使用例
+# Asanova in Space Program X / Space Program X での使用例
 
 [Try the five labels locally](../examples/labels.html). Use Asanova for the title or primary name and keep Microma JP for mixed-case captions, short codes and the rest of the interface. These examples are opt-in. No site or package changes its defaults when this font is installed.
 
@@ -70,4 +70,4 @@ Use Bold for the short mission name. The default page needs no extra font downlo
 
 ## 日本語
 
-惑星や恒星には標準、船名や見出しには太字が向いています。地名や漢字には日本語フォントを併用してください。船体の文字は輪郭から作るため、CSS を変更するだけでは切り替わりません。配布時は OFL.txt を添付してください。
+惑星や恒星には標準、船名や見出しには太字が向いています。地図の地名や操作部分の書体は変えず、漢字には日本語フォントを使ってください。3D の船体の文字は輪郭データから作るため、CSS を変えるだけでは切り替わりません。輪郭データを再配布するときは、OFL.txt を同梱してください。
