@@ -7,7 +7,7 @@ description: Open Asanova in Moji Editor, move its centre lines, and carry a dra
 
 [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) is a small open-source glyph editor that runs on your own computer. You pick a font, see its characters, click one and drag its lines and curves on a large grid. It draws Regular and Bold, shows other glyphs as ghosts for comparison, and keeps named versions of a drawing.
 
-The editor is young. Its code is on the branch `feat/first-editor`, not yet on the main branch.
+The editor is young and still changing.
 
 ## Get Asanova ready
 
@@ -25,7 +25,7 @@ python3.12 -m venv .venv
 You need Node 24 or later and pnpm.
 
 ```sh
-git clone --branch feat/first-editor https://github.com/johnmorrisdotca/moji-editor.git
+git clone https://github.com/johnmorrisdotca/moji-editor.git
 cd moji-editor
 pnpm install
 pnpm start

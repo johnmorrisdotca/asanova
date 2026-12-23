@@ -7,7 +7,7 @@ description: Asanova を Moji Editor で開き、中心線を動かして、ビ�
 
 [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) は、自分のパソコンで動く、小さなオープンソースのグリフエディターです。フォントを選ぶと文字が一覧で表示されます。文字をクリックして、大きな方眼の上で線や曲線をドラッグします。標準と太字を表示し、ほかの文字を薄く重ねて見比べ、形を名前付きのバージョンとして保存できます。
 
-このエディターはまだ開発の初期段階です。コードはまだ main ブランチになく、`feat/first-editor` ブランチにあります。
+このエディターはまだ開発の初期段階で、これからも変わっていきます。
 
 ## Asanova の準備
 
@@ -25,7 +25,7 @@ python3.12 -m venv .venv
 Node 24 以上と pnpm が必要です。
 
 ```sh
-git clone --branch feat/first-editor https://github.com/johnmorrisdotca/moji-editor.git
+git clone https://github.com/johnmorrisdotca/moji-editor.git
 cd moji-editor
 pnpm install
 pnpm start
