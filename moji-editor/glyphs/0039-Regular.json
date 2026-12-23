@@ -1,0 +1,74 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0039",
+  "char": "9",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M118 625 H299 C483 625 583 540 583 370 V286 Q583 75 355 75 H296 C34 75 34 393 296 393 H572",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null,
+      "matrix": [
+        -1,
+        0,
+        0,
+        -1,
+        650,
+        700
+      ],
+      "sourceD": "M532 75 H351 C167 75 67 160 67 330 V414 Q67 625 295 625 H354 C616 625 616 307 354 307 H78"
+    }
+  ],
+  "sides": [
+    37,
+    37
+  ],
+  "advance": null,
+  "linked": true,
+  "original": [
+    {
+      "d": "M118 625 H299 Q575 625 575 370 V286 Q575 75 347 75 H296 C34 75 34 393 296 393 H564",
+      "width": 150
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T12:18:58.149Z",
+      "strokes": [
+        {
+          "d": "M118 625 H299 C483 625 583 540 583 370 V286 Q583 75 355 75 H296 C34 75 34 393 296 393 H572",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null,
+          "matrix": [
+            -1,
+            0,
+            0,
+            -1,
+            650,
+            700
+          ],
+          "sourceD": "M532 75 H351 C167 75 67 160 67 330 V414 Q67 625 295 625 H354 C616 625 616 307 354 307 H78"
+        }
+      ],
+      "sides": [
+        37,
+        37
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v1",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T12:18:58.166Z"
+}

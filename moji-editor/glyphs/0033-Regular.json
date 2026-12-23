@@ -1,5 +1,5 @@
 {
-  "format": "fude-glyphs/1",
+  "format": "moji-editor/1",
   "font": "asanova",
   "weight": "Regular",
   "codepoint": "0033",
@@ -7,7 +7,7 @@
   "mode": "skeleton",
   "strokes": [
     {
-      "d": "M18 75 H361 C577 75 577 344 361 344 L102 345 M361 344 H386 C617 344 617 625 386 625 H11",
+      "d": "M18 75 H391 C607 75 607 344 391 344 L259 345 M391 344 H416 C647 344 647 625 416 625 H11",
       "width": 150,
       "weight": 150,
       "gain": null,
@@ -44,13 +44,67 @@
         36
       ],
       "advance": null
+    },
+    {
+      "name": "v2",
+      "at": "2026-12-23T12:09:15.833Z",
+      "strokes": [
+        {
+          "d": "M18 75 H361 C577 75 577 344 361 344 L281 345 M361 344 H386 C617 344 617 625 386 625 H11",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        36,
+        36
+      ],
+      "advance": null
+    },
+    {
+      "name": "v3",
+      "at": "2026-12-23T12:09:27.442Z",
+      "strokes": [
+        {
+          "d": "M18 75 H361 C577 75 577 344 361 344 L259 345 M361 344 H386 C617 344 617 625 386 625 H11",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        36,
+        36
+      ],
+      "advance": null
+    },
+    {
+      "name": "v4",
+      "at": "2026-12-23T12:18:55.675Z",
+      "strokes": [
+        {
+          "d": "M18 75 H391 C607 75 607 344 391 344 L259 345 M391 344 H416 C647 344 647 625 416 625 H11",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        36,
+        36
+      ],
+      "advance": null
     }
   ],
-  "chosen": "v1",
+  "chosen": "v4",
   "space": {
     "unitsPerEm": 1000,
     "baseline": 700,
     "yDown": true
   },
-  "savedAt": "2026-12-23T10:07:36.392Z"
+  "savedAt": "2026-12-23T12:18:55.697Z"
 }

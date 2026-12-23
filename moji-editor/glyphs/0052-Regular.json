@@ -1,0 +1,86 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0052",
+  "char": "R",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M0 75 H426 C637 75 637 350 426 350 H75 V700",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": [
+        -50,
+        700
+      ]
+    },
+    {
+      "d": "M150 350 L790 905",
+      "width": 138,
+      "weight": 138,
+      "gain": null,
+      "trim": [
+        -50,
+        700
+      ]
+    }
+  ],
+  "sides": [
+    53,
+    21
+  ],
+  "advance": null,
+  "linked": false,
+  "original": [
+    {
+      "d": "M0 75 H376 C587 75 587 350 376 350 H75 V700",
+      "width": 150
+    },
+    {
+      "d": "M150 350 L790 905",
+      "width": 138
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T12:19:18.211Z",
+      "strokes": [
+        {
+          "d": "M0 75 H426 C637 75 637 350 426 350 H75 V700",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": [
+            -50,
+            700
+          ]
+        },
+        {
+          "d": "M150 350 L790 905",
+          "width": 138,
+          "weight": 138,
+          "gain": null,
+          "trim": [
+            -50,
+            700
+          ]
+        }
+      ],
+      "sides": [
+        53,
+        21
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v1",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T12:19:18.230Z"
+}

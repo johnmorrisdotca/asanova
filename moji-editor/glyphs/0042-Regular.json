@@ -1,0 +1,56 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0042",
+  "char": "B",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M0 75 H387 C598 75 598 350 387 350 H75 V625 H417 C646 625 646 350 417 350",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null
+    }
+  ],
+  "sides": [
+    53,
+    36
+  ],
+  "advance": null,
+  "linked": false,
+  "original": [
+    {
+      "d": "M0 75 H376 C587 75 587 350 376 350 H75 V625 H406 C635 625 635 350 406 350",
+      "width": 150
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T12:19:10.290Z",
+      "strokes": [
+        {
+          "d": "M0 75 H387 C598 75 598 350 387 350 H75 V625 H417 C646 625 646 350 417 350",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        53,
+        36
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v1",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T12:19:10.308Z"
+}

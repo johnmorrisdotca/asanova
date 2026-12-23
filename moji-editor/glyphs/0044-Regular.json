@@ -1,0 +1,56 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0044",
+  "char": "D",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M75 700 V75 H294 C681 75 681 625 294 625 H75",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null
+    }
+  ],
+  "sides": [
+    53,
+    32
+  ],
+  "advance": null,
+  "linked": false,
+  "original": [
+    {
+      "d": "M75 700 V75 H343 C730 75 730 625 343 625 H75",
+      "width": 150
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "at": "2026-12-23T12:18:39.037Z",
+      "strokes": [
+        {
+          "d": "M75 700 V75 H294 C681 75 681 625 294 625 H75",
+          "width": 150,
+          "weight": 150,
+          "gain": null,
+          "trim": null
+        }
+      ],
+      "sides": [
+        53,
+        32
+      ],
+      "advance": null
+    }
+  ],
+  "chosen": "v1",
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T12:18:39.057Z"
+}
