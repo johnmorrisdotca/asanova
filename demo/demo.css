@@ -3,13 +3,18 @@ h1 { font-family: Asanova, var(--font); font-weight: 700; letter-spacing: 0; }
 main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .stage { margin-top: 12px; }
 /* The two lines share one fixed height, so showing one weight moves nothing below. */
-.type { --box: clamp(132px, 24vh, 240px); --label: 1.25rem; display: flex; flex-direction: column; gap: 8px; height: calc(2 * (var(--box) + var(--label)) + 8px); --size: 88px; --spacing: 0em; }
+.type { --box: clamp(132px, 24vh, 240px); --label: var(--control-height); display: flex; flex-direction: column; gap: 8px; height: calc(2 * (var(--box) + var(--label)) + 8px); --size: 88px; --spacing: 0em; }
 .type-line { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.type-line > label { height: var(--label); line-height: var(--label); }
+.type-head { display: flex; align-items: center; gap: 8px; height: var(--label); }
+.type-head > label { white-space: nowrap; }
+.type-head .save { flex: 1; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; margin: 0; }
+.type-head .save .fam-button { min-height: var(--label); }
+.saved { flex: 1; min-width: 0; margin: 0; text-align: right; white-space: nowrap; }
 .type .big { display: block; flex: 1; min-height: 0; width: 100%; resize: none; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: #fffdf5; color: #101d29; font-family: Asanova, sans-serif; font-size: var(--size); line-height: 1.2; letter-spacing: var(--spacing); font-synthesis: none; overflow: auto; }
 .type .big[data-weight="700"] { font-weight: 700; }
 .type .big[data-weight="400"] { font-weight: 400; }
 .type[data-paper="dark"] .big { background: #101d29; color: #fffdf5; border-color: #3a4a58; }
+.type[data-paper="none"] .big { background: repeating-conic-gradient(#d8d5ca 0 25%, #fffdf5 0 50%) 0 0 / 16px 16px; }
 .missing { min-height: 1.4em; margin: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
 .range input { width: min(220px, 40vw); min-height: var(--control-height); accent-color: var(--primary); }
@@ -44,7 +49,10 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options textarea { flex: 1 1 12rem; font-family: Asanova, var(--font); }
 
+@media (pointer: coarse) { .type { --label: 44px; } .type-head .save .fam-button { min-width: 44px; } }
+
 @media (max-width: 760px) {
+  .missing { min-height: 2.8em; }
   .chars { grid-template-columns: minmax(0, 1fr); }
   .chosen { order: -1; }
   .chosen-pair { font-size: 4.5rem; height: 7rem; }

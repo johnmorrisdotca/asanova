@@ -22,11 +22,29 @@
           </div>
           <div class="type" id="type">
             <div class="type-line" data-weight="700">
-              <label class="fam-label" for="type-bold"><span data-say="bold"></span> 700</label>
+              <div class="type-head">
+                <label class="fam-label" for="type-bold"><span data-say="bold"></span> 700</label>
+                <div class="fam-row save" role="group" data-say-label="saveBold">
+                  <output class="fam-fine saved" data-testid="saved-bold"></output>
+                  <span class="fam-label" data-say="save"></span>
+                  <button type="button" class="fam-button" data-save="png" disabled>PNG</button>
+                  <button type="button" class="fam-button" data-save="svg" disabled>SVG</button>
+                  <button type="button" class="fam-button" data-save="pdf" disabled>PDF</button>
+                </div>
+              </div>
               <textarea id="type-bold" class="big" data-weight="700" rows="2" spellcheck="false" data-say-label="typeBold" data-testid="type-bold"></textarea>
             </div>
             <div class="type-line" data-weight="400">
-              <label class="fam-label" for="type-regular"><span data-say="regular"></span> 400</label>
+              <div class="type-head">
+                <label class="fam-label" for="type-regular"><span data-say="regular"></span> 400</label>
+                <div class="fam-row save" role="group" data-say-label="saveRegular">
+                  <output class="fam-fine saved" data-testid="saved-regular"></output>
+                  <span class="fam-label" data-say="save"></span>
+                  <button type="button" class="fam-button" data-save="png" disabled>PNG</button>
+                  <button type="button" class="fam-button" data-save="svg" disabled>SVG</button>
+                  <button type="button" class="fam-button" data-save="pdf" disabled>PDF</button>
+                </div>
+              </div>
               <textarea id="type-regular" class="big" data-weight="400" rows="2" spellcheck="false" data-say-label="typeRegular" data-testid="type-regular"></textarea>
             </div>
           </div>
@@ -45,6 +63,7 @@
               <div class="fam-seg" role="group" data-say-label="paper" data-choice="paper">
                 <button type="button" data-value="light" aria-pressed="false" data-say="light"></button>
                 <button type="button" data-value="dark" aria-pressed="false" data-say="dark"></button>
+                <button type="button" data-value="none" aria-pressed="false" data-say="paperNone"></button>
               </div>
             </div>
             <label class="fam-row range"><span class="fam-label" data-say="size"></span><input type="range" id="size" min="24" max="160" step="1" /><output id="size-out"></output></label>
@@ -133,6 +152,7 @@
     </main>
     <script type="application/json" id="characters-data">{{CHARACTERS}}</script>
     <!--family:script-->
+    <script src="type-save.js"></script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="demo.js"></script>
   </body>

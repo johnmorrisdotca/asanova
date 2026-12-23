@@ -35,11 +35,14 @@ function settings() {
   byId("type").style.setProperty("--size", `${size.value}px`);
   byId("type").style.setProperty("--spacing", `${spacing.value / 1000}em`);
   byId("reset").disabled = !touched;
+  for (const status of document.querySelectorAll(".saved")) status.textContent = "";
 }
 function write(text, from) {
   for (const box of boxes) if (box !== from) box.value = text;
   const missing = [...new Set(text.normalize("NFC"))].filter((c) => !known.has(c) && !/\s/.test(c));
   byId("missing").textContent = missing.length === 0 ? "" : `${language.word("missing")} ${missing.join(" ")}`;
+  const empty = ![...text.normalize("NFC")].some((c) => known.has(c) && !/\s/.test(c));
+  for (const button of document.querySelectorAll("[data-save]")) button.disabled = empty;
 }
 for (const box of boxes) box.addEventListener("input", () => { touched = true; write(box.value, box); settings(); });
 for (const range of [size, spacing]) range.addEventListener("input", () => { touched = true; settings(); });
@@ -312,6 +315,7 @@ function translate(lang) {
   panel.credits = CREDITS[lang];
   draw();
   write(boxes[0].value);
+  settings();
 }
 const language = window.familyLanguage({ id: "asanova", words: WORDS, onChange: translate });
 reset();
