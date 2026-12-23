@@ -119,7 +119,7 @@ def latin():
     register("G", "M655 75 H353 C-21 75 -21 625 353 625 H604 V363 H344", (32, 44))
     register("H", "M75 0 V700 M75 350 H594 M594 0 V700", 53)
     register("I", "M75 0 V700", 60)
-    register("J", "M504 0 V384 C504 548 414 625 247 625 H0", (21, 49))
+    register("J", "M488 0 V470 Q488 625 327 625 H0", (21, 50))
     # K's leg is R's leg and its arm the mirror of it. They meet in a
     # curve as round as the tip of A, bedded in the stem.
     register(
@@ -143,10 +143,10 @@ def latin():
         "M75 700 V157 C75 58 183 39 234 133 L461 567 C512 661 620 642 620 543 V0",
         53,
     )
-    oval = stroke("M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z")
+    oval = stroke("M352 68 C-21 68 -21 632 352 632 C725 632 725 68 352 68 Z")
     register("O", oval, 32)
     register("P", loop + " V700", (53, 24))
-    register("Q", merge(oval, stroke("M619 500 L743 658", 138)), 32)
+    register("Q", merge(oval, stroke("M573 500 L697 658", 138)), 32)
     # R's leg leaves from the stem, where the loop turns down.
     register(
         "R",
@@ -191,7 +191,7 @@ def latin():
     register(
         "0",
         stroke(
-            "M331 68 C172 68 74 159 74 350 S172 632 331 632 S588 541 588 350 S490 68 331 68Z"
+            "M319 68 C-8 68 -8 632 319 632 C646 632 646 68 319 68 Z"
         ),
         39,
     )
@@ -718,7 +718,9 @@ def features(font):
     pair("DO", "A", -32)
     pair("DO", "V", -33)
     pair("DO", "W", -44)
-    pair("DO", "TY", -54)
+    pair("D", "TY", -54)
+    pair("O", "T", -51)
+    pair("O", "Y", -50)
     pair("DO", "X", -30)
     pair("F", "A", -68)
     pair("F", "J", -98)
@@ -742,7 +744,8 @@ def features(font):
     pair("S", "VYW", -12)
     pair("T", "A", -65)
     pair("T", "J", -121)
-    pair("T", "CGOQ", -52)
+    pair("T", "CG", -52)
+    pair("T", "OQ", -49)
     pair("T", "S", -8)
     pair("T", "TVWY", 21)
     pair("U", "A", -14)

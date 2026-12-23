@@ -1,0 +1,35 @@
+{
+  "format": "moji-editor/1",
+  "font": "asanova",
+  "weight": "Regular",
+  "codepoint": "0047",
+  "char": "G",
+  "mode": "skeleton",
+  "strokes": [
+    {
+      "d": "M655 75 H353 C-21 75 -21 625 353 625 H604 V363 H344",
+      "width": 150,
+      "weight": 150,
+      "gain": null,
+      "trim": null
+    }
+  ],
+  "sides": [
+    32,
+    44
+  ],
+  "advance": null,
+  "linked": true,
+  "original": [
+    {
+      "d": "M655 75 H353 C-21 75 -21 625 353 625 H604 V363 H344",
+      "width": 150
+    }
+  ],
+  "space": {
+    "unitsPerEm": 1000,
+    "baseline": 700,
+    "yDown": true
+  },
+  "savedAt": "2026-12-23T10:57:35.419Z"
+}

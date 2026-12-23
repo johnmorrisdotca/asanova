@@ -1,0 +1,26 @@
+{
+  "format": "moji-editor/font/1",
+  "name": "Asanova",
+  "weights": {
+    "Regular": "fonts/Asanova-Regular.ttf",
+    "Bold": "fonts/Asanova-Bold.ttf"
+  },
+  "guides": [
+    {"y":0,"label":"cap height"},
+    {"y":68,"label":"round centre 68","line":true},
+    {"y":75,"label":"bar centre 75","line":true},
+    {"y":350,"label":"middle"},
+    {"y":625,"label":"bar centre 625","line":true},
+    {"y":632,"label":"round centre 632","line":true},
+    {"y":700,"label":"baseline"}
+  ],
+  "preview": "A&8 R&D SALT & PEPPER",
+  "references": "8PR",
+  "adapter": {
+    "script": "sources/build.py",
+    "python": ".venv/bin/python",
+    "env": {
+      "DYLD_FALLBACK_LIBRARY_PATH": "/opt/homebrew/lib"
+    }
+  }
+}
