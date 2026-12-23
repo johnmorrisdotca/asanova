@@ -26,7 +26,7 @@ for style in ("Regular","Bold"):
     pen.rectangle((0,300,2400,863),fill=ink)
     for i,row in enumerate(("ABCDEFGHIJKLM","NOPQRSTUVWXYZ","0123456789&!?")):
         for j,ch in enumerate(row):
-            line(171+171*j,475+i*160,ch,137 if ch not in "WM" else 121,paper,"ms")
+            line(171+171*j,475+i*160,ch,137,paper,"ms")
     for j,(name,lo,hi) in enumerate((("Katakana",0x30A1,0x30FF),("Hiragana",0x3041,0x309F))):
         x = 93+1144*j
         line(x,981,name,60,red)
