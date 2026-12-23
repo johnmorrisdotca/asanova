@@ -92,7 +92,7 @@ small{color:#4a5258;font-size:13px}
 </div>
 <div class="save">
 <h2>Download / <span lang="ja">ダウンロード</span></h2>
-<div class="row"><button type="button" id="svg">Save SVG / <span lang="ja">SVG を保存</span></button><button type="button" id="png">Save PNG / <span lang="ja">PNG を保存</span></button><span class="name" id="scale-name">PNG size / <span lang="ja">PNG の倍率</span></span><span class="row" role="group" aria-labelledby="scale-name" data-key="scale" style="margin:0"><button type="button" data-value="1">1x</button><button type="button" data-value="2">2x</button><button type="button" data-value="4">4x</button></span></div>
+<div class="row"><button type="button" id="svg">Save SVG / <span lang="ja">SVG を保存</span></button><button type="button" id="png">Save PNG / <span lang="ja">PNG を保存</span></button><button type="button" id="pdf">Save PDF / <span lang="ja">PDF を保存</span></button><span class="name" id="scale-name">PNG size / <span lang="ja">PNG の倍率</span></span><span class="row" role="group" aria-labelledby="scale-name" data-key="scale" style="margin:0"><button type="button" data-value="1">1x</button><button type="button" data-value="2">2x</button><button type="button" data-value="4">4x</button></span></div>
 <output class="status" id="saved" aria-live="polite"></output>
 <div class="row"><span class="name">Font files / <span lang="ja">フォントファイル</span></span><a class="file" href="fonts/Asanova-Regular.ttf" download>Regular TTF</a><a class="file" href="fonts/Asanova-Regular.woff2" download>Regular WOFF2</a><a class="file" href="fonts/Asanova-Bold.ttf" download>Bold TTF</a><a class="file" href="fonts/Asanova-Bold.woff2" download>Bold WOFF2</a></div>
 </div>
@@ -103,6 +103,7 @@ small{color:#4a5258;font-size:13px}
 </div>
 </main>
 <footer><a href="demo.html">Type tester / <span lang="ja">試し打ち</span></a><span>SIL Open Font License 1.1</span></footer>
+<script src="type-save.js"></script>
 <script src="builder-data.js"></script>
 <script>
 const textBox = document.getElementById("text");
@@ -120,75 +121,6 @@ function clamp(n, value){
   const wanted = Number(value);
   if(value === "" || !Number.isFinite(wanted)) return start[n.key];
   return Math.min(Number(n.number.max), Math.max(Number(n.number.min), Math.round(wanted*100)/100));
-}
-
-// Positions are in font units, the same way a browser sets this font: joined voicing marks,
-// pairs, marks on capitals, and spacing after every letter but the last.
-function lay(line, weight, letter, word, kern){
-  const font = ASANOVA.weights[weight], items = [], missing = [];
-  for(const c of line){
-    const found = ASANOVA.cmap[c.codePointAt(0)] !== undefined ? [c] : [...c.normalize("NFD")];
-    while(found.length > 1){
-      const two = (found[0]+found[1]).normalize("NFC");
-      if(two.length !== 1 || ASANOVA.cmap[two.codePointAt(0)] === undefined) break;
-      found.splice(0,2,two);
-    }
-    if(found.every(p=>ASANOVA.cmap[p.codePointAt(0)] !== undefined)){
-      for(const p of found) items.push({g:ASANOVA.cmap[p.codePointAt(0)], mark:/\p{Mn}/u.test(p), accent:/[\u0300-\u036f]/.test(p), space:p===" "||p==="\u00a0"});
-    } else if(/\s/.test(c)) items.push({g:ASANOVA.cmap[32], space:true});
-    else missing.push(c);
-  }
-  for(let i=0;i+1<items.length;i++){
-    const joined = font.joins[items[i].g+" "+items[i+1].g];
-    if(joined !== undefined) items.splice(i,2,{g:joined});
-  }
-  while(items.length && items[items.length-1].space) items.pop();
-  let x = 0, base, baseX = 0, before;
-  const glyphs = [];
-  items.forEach((item,i)=>{
-    if(kern && before !== undefined) x += font.kern[before+" "+item.g] || 0;
-    const anchor = item.accent && base !== undefined ? font.anchors[base] : undefined;
-    glyphs.push({g:item.g, x:anchor === undefined ? x : baseX+anchor});
-    if(!item.mark){ base = item.g; baseX = x; }
-    x += font.glyphs[item.g][0];
-    if(items[i+1] && !items[i+1].mark) x += letter;
-    if(item.space) x += word;
-    before = item.g;
-  });
-  return {glyphs, width:x, missing};
-}
-
-function compose(){
-  const {unitsPerEm:em, ascent, descent} = ASANOVA;
-  const font = ASANOVA.weights[state.weight];
-  const lines = state.text.normalize("NFC").split(/\r\n|\r|\n/).map(line=>lay(line, state.weight, state.letter, state.word, state.kern === "on"));
-  const widest = Math.max(0, ...lines.map(l=>l.width));
-  const step = state.line*em, pad = .1*em, placed = [];
-  let left = 0, right = widest;
-  lines.forEach((line,row)=>{
-    const shift = (widest-line.width) * {left:0, center:.5, right:1}[state.align];
-    for(const {g,x} of line.glyphs){
-      const [,xMin,xMax,d] = font.glyphs[g];
-      if(!d) continue;
-      placed.push({x:shift+x, y:ascent+row*step, d});
-      left = Math.min(left, shift+x+xMin);
-      right = Math.max(right, shift+x+xMax);
-    }
-  });
-  const scale = state.size/em;
-  const width = (right-left+2*pad)*scale;
-  const height = (ascent+descent+(lines.length-1)*step+2*pad)*scale;
-  for(const p of placed){ p.x = +(p.x-left+pad).toFixed(2); p.y = +(p.y+pad).toFixed(2); }
-  return {placed, scale, width:+width.toFixed(2), height:+height.toFixed(2), ink:"#"+state.ink,
-    paper:state.paper === "none" ? null : "#"+state.paper, missing:[...new Set(lines.flatMap(l=>l.missing))]};
-}
-
-function markup(a){
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${a.width}" height="${a.height}" viewBox="0 0 ${a.width} ${a.height}">`
-    +(a.paper ? `\n<rect width="100%" height="100%" fill="${a.paper}"/>` : "")
-    +`\n<g fill="${a.ink}" transform="scale(${a.scale})">\n`
-    +a.placed.map(p=>`<path transform="translate(${p.x} ${p.y})" d="${p.d}"/>`).join("\n")
-    +"\n</g>\n</svg>\n";
 }
 
 function code(){
@@ -218,7 +150,7 @@ function address(){
 }
 
 function show(){
-  art = compose();
+  art = compose(state);
   box.innerHTML = art.placed.length ? markup(art) : "";
   box.dataset.align = state.align;
   box.classList.toggle("checks", !art.paper);
@@ -228,7 +160,7 @@ function show(){
   const missing = document.getElementById("missing");
   missing.innerHTML = art.missing.length ? 'Not in this font, so left out / <span lang="ja">この書体にない文字は省きます：</span><span lang="ja"></span>' : "";
   if(art.missing.length) missing.lastChild.textContent = art.missing.map(c=>c+" U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" · ");
-  document.getElementById("svg").disabled = document.getElementById("png").disabled = !art.placed.length;
+  for(const id of ["svg","png","pdf"]) document.getElementById(id).disabled = !art.placed.length;
   for(const group of document.querySelectorAll("[data-key]"))
     for(const button of group.querySelectorAll("button")) button.setAttribute("aria-pressed", button.dataset.value === state[group.dataset.key]);
   for(const n of numbers){
@@ -255,33 +187,17 @@ function read(){
   textBox.value = state.text;
 }
 
-function save(blob, name){
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(link.href), 1000);
-}
+const fileName = ()=>saveName(state.weight, state.text);
 
-const fileName = ()=>"asanova-"+(state.weight === "700" ? "bold" : "regular");
+document.getElementById("svg").addEventListener("click",()=>save(new Blob([markup(art, state.text)],{type:"image/svg+xml"}), fileName()+".svg"));
 
-document.getElementById("svg").addEventListener("click",()=>save(new Blob([markup(art)],{type:"image/svg+xml"}), fileName()+".svg"));
+document.getElementById("pdf").addEventListener("click",()=>save(pdf(art, state.text), fileName()+".pdf"));
 
-document.getElementById("png").addEventListener("click",()=>{
-  const k = Number(state.scale), canvas = document.createElement("canvas");
-  canvas.width = Math.ceil(art.width*k);
-  canvas.height = Math.ceil(art.height*k);
-  const context = canvas.getContext("2d");
-  const fail = ()=>document.getElementById("saved").innerHTML = 'Too large for a PNG. Lower the size or the PNG size. / <span lang="ja">大きすぎて PNG にできません。大きさか PNG の倍率を下げてください。</span>';
-  if(!context || canvas.width > 16384 || canvas.height > 16384) return fail();
-  if(art.paper){ context.fillStyle = art.paper; context.fillRect(0,0,canvas.width,canvas.height); }
-  context.fillStyle = art.ink;
-  for(const p of art.placed){
-    context.setTransform(k*art.scale, 0, 0, k*art.scale, k*art.scale*p.x, k*art.scale*p.y);
-    context.fill(new Path2D(p.d));
-  }
-  const name = fileName()+"-"+k+"x.png";
-  canvas.toBlob(blob=>blob ? save(blob, name) : fail());
+document.getElementById("png").addEventListener("click",async()=>{
+  const k = Number(state.scale), name = fileName()+"-"+k+"x.png";
+  const blob = await picture(art, k);
+  if(blob) save(blob, name);
+  else document.getElementById("saved").innerHTML = 'Too large for a PNG. Lower the size or the PNG size. / <span lang="ja">大きすぎて PNG にできません。大きさか PNG の倍率を下げてください。</span>';
 });
 
 document.getElementById("copy").addEventListener("click",async()=>{

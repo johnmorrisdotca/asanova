@@ -18,7 +18,7 @@ const id = "asanova";
 
 rmSync(at("site"), { recursive: true, force: true });
 mkdirSync(at("site"), { recursive: true });
-for (const file of ["fonts", "400.css", "700.css", "OFL.txt", "builder-data.js"]) cpSync(at(file), at("site", file), { recursive: true });
+for (const file of ["fonts", "400.css", "700.css", "OFL.txt", "builder-data.js", "type-save.js"]) cpSync(at(file), at("site", file), { recursive: true });
 for (const file of ["demo.css", "builder.css", "embed.css"]) cpSync(at("demo", file), at("site", file));
 cpSync(at("docs/images/thumbnail.png"), at("site/thumbnail.png"));
 
@@ -84,7 +84,7 @@ const family = (markup) => {
   };
   swap(/<(div|span) class="row"(?=[^>]*data-key="(?:weight|kern|align|scale|tab)")/g, '<$1 class="row fam-seg"');
   swap(/<button type="button" id="(svg)"/, '<button type="button" class="fam-button" data-primary="true" id="$1"');
-  swap(/<button type="button" id="(png|copy|again)"/g, '<button type="button" class="fam-button" id="$1"');
+  swap(/<button type="button" id="(png|pdf|copy|again)"/g, '<button type="button" class="fam-button" id="$1"');
   swap(/<button type="button" id="(\w+-reset)"/g, '<button type="button" class="fam-button bld-reset" id="$1"');
   swap(/<a class="file"/g, '<a class="fam-button"');
   swap(/<textarea id="text"/, '<textarea class="fam-field" id="text"');
@@ -99,7 +99,7 @@ const script = oneLanguage(between('<script src="builder-data.js"></script>\n<sc
 );
 const builder = page("builder", read("demo/builder.html"))
   .replace("<!--builder:main-->", () => `<div class="asa-builder fam-panels"><div class="asa-main">${oneLanguage(family(between("<main>", "</main>")))}</div><p class="fam-fine">Asanova <span id="version"></span></p></div>`)
-  .replace("<!--builder:script-->", () => `<script src="builder-data.js"></script>\n    <script>${script}</script>`);
+  .replace("<!--builder:script-->", () => `<script src="type-save.js"></script>\n    <script src="builder-data.js"></script>\n    <script>${script}</script>`);
 
 writeFileSync(at("site/index.html"), page("index", read("demo/index.html")));
 writeFileSync(at("site/builder.html"), builder);

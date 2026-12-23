@@ -40,8 +40,8 @@ Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオー�
 
 | | What it does / できること |
 |---|---|
-| [Demo / デモ](https://johnmorrisdotca.github.io/asanova/) | Type your own words and browse every character.<br>好きな言葉を打って試し、すべての収録文字を見られます。 |
-| [Builder / 文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html) | Set words, adjust the spacing and save SVG or PNG.<br>言葉を組んで間隔を調整し、SVG か PNG で保存できます。 |
+| [Demo / デモ](https://johnmorrisdotca.github.io/asanova/) | Type your own words, save them as PNG, SVG or PDF, and browse every character.<br>好きな言葉を打って PNG、SVG、PDF で保存できます。すべての収録文字も見られます。 |
+| [Builder / 文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html) | Set words, adjust the spacing and save SVG, PNG or PDF.<br>言葉を組んで間隔を調整し、SVG、PNG、PDF で保存できます。 |
 | Downloads / ダウンロード | [ZIP](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) · [Regular TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.ttf) · [Regular WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.woff2) · [Bold TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.ttf) · [Bold WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.woff2) · [PDF](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0-characters.pdf), from the latest release.<br>最新リリースの ZIP、4つのフォントファイル、収録文字の PDF です。 |
 | [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/asanova/embed.html?text=MARS%20ORBITER&paper=fffdf5) | A page made to sit in an iframe.<br>iframe に入れるためのページです。 |
 | [Docs / ドキュメント](https://johnmorrisdotca.github.io/asanova/docs/) | How to install, load and use the font.<br>入れ方、読み込み方、使い方を説明しています。 |
@@ -50,9 +50,9 @@ Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオー�
 
 ## Try it now, nothing to install / インストールせずに試す
 
-**[Type your own words](https://johnmorrisdotca.github.io/asanova/)** · **[Set a title and save it as SVG or PNG](https://johnmorrisdotca.github.io/asanova/builder.html)** · **[The demo in Japanese](https://johnmorrisdotca.github.io/asanova/?lang=ja)**
+**[Type your own words](https://johnmorrisdotca.github.io/asanova/)** · **[Set a title and save it as SVG, PNG or PDF](https://johnmorrisdotca.github.io/asanova/builder.html)** · **[The demo in Japanese](https://johnmorrisdotca.github.io/asanova/?lang=ja)**
 
-**[好きな言葉を打ってみる](https://johnmorrisdotca.github.io/asanova/?lang=ja)** · **[見出しを組んで SVG か PNG で保存する](https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja)** · **[英語のデモ](https://johnmorrisdotca.github.io/asanova/?lang=en)**
+**[好きな言葉を打ってみる](https://johnmorrisdotca.github.io/asanova/?lang=ja)** · **[見出しを組んで SVG、PNG、PDF で保存する](https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja)** · **[英語のデモ](https://johnmorrisdotca.github.io/asanova/?lang=en)**
 
 It works offline too: download the ZIP from the [latest release](https://github.com/johnmorrisdotca/asanova/releases/latest) and open `demo.html` or `builder.html`. The [label examples](examples/labels.html) show the same family at five sizes.
 
@@ -108,9 +108,9 @@ The package also has `metadata.json`, `unicode.json`, the four font files and ty
 
 ## Builder / 文字組みツール
 
-Open the [builder](https://johnmorrisdotca.github.io/asanova/builder.html), or `builder.html` from the ZIP, type your own words and set them. Choose the weight and size, and adjust letter spacing, word spacing, line spacing, kerning, alignment and colours. Save the result as SVG or PNG, and copy the CSS or HTML. You can download the font files here too. The letters in the SVG are outlines, so they look the same without the font installed. The settings stay in the page URL. Everything runs locally.
+Open the [builder](https://johnmorrisdotca.github.io/asanova/builder.html), or `builder.html` from the ZIP, type your own words and set them. Choose the weight and size, and adjust letter spacing, word spacing, line spacing, kerning, alignment and colours. Save the result as SVG, PNG or PDF, and copy the CSS or HTML. You can download the font files here too. The letters in the SVG and PDF are outlines, so they look the same without the font installed. The settings stay in the page URL. Everything runs locally.
 
-[文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja)か、ZIP の中の `builder.html` を開くと、好きな言葉を入力して組めます。太さと大きさを選び、文字の間隔、単語の間隔、行の間隔、カーニング、行揃え、色を調整できます。できあがりは SVG か PNG で保存でき、CSS や HTML もコピーできます。フォントファイルもここからダウンロードできます。SVG の文字は輪郭データなので、フォントが入っていなくても同じ形で表示されます。設定はページの URL に残ります。すべて手元で動きます。
+[文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja)か、ZIP の中の `builder.html` を開くと、好きな言葉を入力して組めます。太さと大きさを選び、文字の間隔、単語の間隔、行の間隔、カーニング、行揃え、色を調整できます。できあがりは SVG、PNG、PDF で保存でき、CSS や HTML もコピーできます。フォントファイルもここからダウンロードできます。SVG と PDF の文字は輪郭データなので、フォントが入っていなくても同じ形で表示されます。設定はページの URL に残ります。すべて手元で動きます。
 
 ## Coverage / 収録文字
 

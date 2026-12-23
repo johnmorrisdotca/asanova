@@ -9,7 +9,7 @@ Everything here is free. The current release is 1.0.0. The [latest release page]
 
 ## The ZIP
 
-[Asanova-1.0.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) holds both weights as TTF and WOFF2, the stylesheets, the licence, and two pages that work offline: `demo.html` to try your own words and `builder.html` to set them and save them as SVG or PNG.
+[Asanova-1.0.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) holds both weights as TTF and WOFF2, the stylesheets, the licence, and two pages that work offline: `demo.html` to try your own words and `builder.html` to set them and save them as SVG, PNG or PDF.
 
 ## The four font files
 
