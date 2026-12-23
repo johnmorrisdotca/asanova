@@ -164,7 +164,7 @@ Asanova joins Japanese *asa* (朝, morning) with *nova*.
 Asanova is one of forty-seven packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Asanova is under OFL 1.1; the others are MIT unless they say otherwise.
 
-Asanova は、同じサイトのために作られた 47 個のパッケージの一つです。どのパッケージも上の2か所のいずれかにあり、Asanova のライセンスは OFL 1.1 です。ほかは、特に書かれていなければ MIT ライセンスです。
+Asanova は、同じサイトのために作られた 47 個のパッケージの一つです。どのパッケージも上の2か所のいずれかにあります。Asanova のライセンスは OFL 1.1 です。ほかのパッケージは、特に書かれていなければ MIT ライセンスです。
 
 **Games — board / ボードゲーム**
 
