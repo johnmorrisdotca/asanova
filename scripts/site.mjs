@@ -19,7 +19,7 @@ const id = "asanova";
 rmSync(at("site"), { recursive: true, force: true });
 mkdirSync(at("site"), { recursive: true });
 for (const file of ["fonts", "400.css", "700.css", "OFL.txt", "builder-data.js"]) cpSync(at(file), at("site", file), { recursive: true });
-for (const file of ["demo.css", "embed.css"]) cpSync(at("demo", file), at("site", file));
+for (const file of ["demo.css", "builder.css", "embed.css"]) cpSync(at("demo", file), at("site", file));
 cpSync(at("docs/images/thumbnail.png"), at("site/thumbnail.png"));
 
 // The characters are the built font's own, read from the builder's data.
@@ -73,17 +73,21 @@ const oneLanguage = (text) =>
   text
     .replace(/([^<>'"/\n]+?) \/ <span(?: class="ui")? lang="ja">([^<]*)<\/span>/g, '<span data-l="en">$1</span><span data-l="ja" lang="ja">$2</span>')
     .replace(/>([^<>\n]+)<br><span lang="ja">([^<]*)<\/span>/g, '><span data-l="en">$1</span><span data-l="ja" lang="ja">$2</span>');
-const scope = (css) =>
-  css.replace(/(^|\}|\{)([^{}@]+)\{/g, (whole, before, selectors) => {
-    const kept = selectors
-      .split(",")
-      .map((one) => one.trim())
-      .filter((one) => !/^(\*|body|header|footer|h1)(?![\w-])/.test(one))
-      .map((one) => `.asa-builder ${one.replace(/^main(?![\w-])/, ".asa-main")}`);
-    return `${before}${kept.length > 0 ? kept.join(",") : ".asa-dropped"}{`;
-  });
-const style = scope(between("<style>", "</style>").replace(/@font-face \{[^}]*\}\n/g, ""));
-const faces = between("<style>", "</style>").match(/@font-face \{[^}]*\}/g).join("\n");
+// The builder's markup wears the family's buttons, trays and fields here; demo/builder.css lays it out. builder.html keeps its own look.
+const family = (markup) => {
+  const swap = (find, put) => {
+    if (!find.test(markup)) throw new Error(`builder.html has nothing like ${find}`);
+    markup = markup.replace(find, put);
+  };
+  swap(/<(div|span) class="row"(?=[^>]*data-key="(?:weight|kern|align|scale|tab)")/g, '<$1 class="row fam-seg"');
+  swap(/<button type="button" id="(svg)"/, '<button type="button" class="fam-button" data-primary="true" id="$1"');
+  swap(/<button type="button" id="(png|copy|again)"/g, '<button type="button" class="fam-button" id="$1"');
+  swap(/<button type="button" id="(\w+-reset)"/g, '<button type="button" class="fam-button bld-reset" id="$1"');
+  swap(/<a class="file"/g, '<a class="fam-button"');
+  swap(/<textarea id="text"/, '<textarea class="fam-field" id="text"');
+  swap(/<input type="number"/g, '<input class="fam-field" type="number"');
+  return markup;
+};
 const bare = 'const query = new URLSearchParams();';
 if (!offline.includes(bare)) throw new Error("builder.html no longer builds its address the way the site expects");
 const script = oneLanguage(between('<script src="builder-data.js"></script>\n<script>', "</script>")).replace(
@@ -91,8 +95,7 @@ const script = oneLanguage(between('<script src="builder-data.js"></script>\n<sc
   'const query = new URLSearchParams([...new URLSearchParams(location.search)].filter(([key]) => ["lang", "theme", "cloth", "help"].includes(key)));',
 );
 const builder = page("builder", read("demo/builder.html"))
-  .replace("<!--builder:style-->", () => `<style>\n${faces}\n${style}\n</style>`)
-  .replace("<!--builder:main-->", () => `<div class="asa-builder"><div class="asa-main">${oneLanguage(between("<main>", "</main>"))}</div><p class="fam-fine">Asanova <span id="version"></span></p></div>`)
+  .replace("<!--builder:main-->", () => `<div class="asa-builder fam-panels"><div class="asa-main">${oneLanguage(family(between("<main>", "</main>")))}</div><p class="fam-fine">Asanova <span id="version"></span></p></div>`)
   .replace("<!--builder:script-->", () => `<script src="builder-data.js"></script>\n    <script>${script}</script>`);
 
 writeFileSync(at("site/index.html"), page("index", read("demo/index.html")));

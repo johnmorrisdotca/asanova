@@ -2,8 +2,11 @@
 h1 { font-family: Asanova, var(--font); font-weight: 700; letter-spacing: 0; }
 main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .stage { margin-top: 12px; }
-.type { display: grid; gap: 8px; --size: 88px; --spacing: 0em; }
-.type .big { display: block; width: 100%; height: clamp(132px, 24vh, 240px); resize: vertical; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: #fffdf5; color: #101d29; font-family: Asanova, sans-serif; font-size: var(--size); line-height: 1.2; letter-spacing: var(--spacing); font-synthesis: none; overflow: auto; }
+/* The two lines share one fixed height, so showing one weight moves nothing below. */
+.type { --box: clamp(132px, 24vh, 240px); --label: 1.25rem; display: flex; flex-direction: column; gap: 8px; height: calc(2 * (var(--box) + var(--label)) + 8px); --size: 88px; --spacing: 0em; }
+.type-line { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.type-line > label { height: var(--label); line-height: var(--label); }
+.type .big { display: block; flex: 1; min-height: 0; width: 100%; resize: none; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: #fffdf5; color: #101d29; font-family: Asanova, sans-serif; font-size: var(--size); line-height: 1.2; letter-spacing: var(--spacing); font-synthesis: none; overflow: auto; }
 .type .big[data-weight="700"] { font-weight: 700; }
 .type .big[data-weight="400"] { font-weight: 400; }
 .type[data-paper="dark"] .big { background: #101d29; color: #fffdf5; border-color: #3a4a58; }
@@ -29,7 +32,10 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .files a { text-decoration: none; }
 .more h3 { margin: 16px 0 8px; font-size: 1rem; }
 .more a:not(.fam-button) { text-underline-offset: 2px; }
-.comes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin: 0; }
+.comes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
+/* Seven cards: four and three on a desk, pairs and a full row between, one column on a phone. */
+@media (min-width: 620px) { .comes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .comes > div:last-child { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .comes { grid-template-columns: repeat(12, minmax(0, 1fr)); } .comes > div { grid-column: span 3; } .comes > div:nth-child(n + 5), .comes > div:last-child { grid-column: span 4; } }
 .comes > div { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; }
 .comes dt { font-weight: 700; }
 .comes dt a { display: inline-flex; align-items: center; min-height: var(--control-height); }
@@ -45,10 +51,4 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
   .grid-box { height: 340px; }
 }
 
-/* The builder keeps its own paper in both themes. */
 html[lang="en"] [data-l="ja"], html[lang="ja"] [data-l="en"] { display: none; }
-.asa-builder { color-scheme: light; background: #f7f4e9; color: #101d29; border: 1px solid var(--rule); border-radius: 12px; padding: 12px; margin-top: 12px; font: 15px/1.4 system-ui, sans-serif; }
-.asa-builder .name { color: inherit; font-size: inherit; margin: 0; }
-.asa-builder pre, .asa-builder code { margin-bottom: 0; }
-.asa-builder .fam-fine { color: #4a5258; margin-bottom: 0; }
-@media (pointer: coarse) { .asa-builder button, .asa-builder .file, .asa-builder input[type=color] { min-height: 44px; min-width: 44px; } }
