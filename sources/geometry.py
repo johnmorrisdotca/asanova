@@ -4,7 +4,7 @@ from pathlib import Path
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from shapely import Polygon, MultiPolygon
-from shapely.affinity import translate
+from shapely.affinity import rotate, translate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -65,6 +65,10 @@ def check(path):
         gap = contours[a].distance(translate(contours[b], xoff=advance))
         assert gap >= 35, (a, b, gap)
         min_gap = min(min_gap, gap)
+    cmap = font.getBestCmap()
+    six, nine = contours[cmap[0x36]], contours[cmap[0x39]]
+    turned = rotate(six, 180, origin=six.envelope.centroid)
+    assert turned.symmetric_difference(nine).area < six.area / 200, "9 is not 6 turned half a turn"
     print(
         f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units"
     )
