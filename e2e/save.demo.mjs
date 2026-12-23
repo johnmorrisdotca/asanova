@@ -100,6 +100,12 @@ test("dark paper and no paper reach the file, in Japanese, and nothing moves", a
   expect(dark.colours).toContain("255,253,245");
   await expect(page.getByTestId("saved-bold")).toHaveText("保存しました");
   expect(await places()).toEqual(before);
+  const fits = await page.getByTestId("saved-bold").evaluate((status) => {
+    const head = status.closest(".type-head");
+    const box = (node) => node.getBoundingClientRect();
+    return box(status).left >= box(head.querySelector("label")).right && box(status).right <= box(head.querySelector("[data-save]")).left && getComputedStyle(status.nextElementSibling).visibility === "hidden";
+  });
+  expect(fits).toBe(true);
 
   await paper("なし");
   await expect(page.getByTestId("saved-bold")).toHaveText("");

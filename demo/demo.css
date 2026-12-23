@@ -9,7 +9,10 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .type-head > label { white-space: nowrap; }
 .type-head .save { flex: 1; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; margin: 0; }
 .type-head .save .fam-button { min-height: var(--label); }
-.saved { flex: 1; min-width: 0; margin: 0; text-align: right; white-space: nowrap; }
+/* The word and the status share one place, so the status needs no room of its own on a phone. */
+.save-word { flex: 1; display: grid; justify-items: end; min-width: 0; white-space: nowrap; }
+.save-word > * { grid-area: 1 / 1; margin: 0; }
+.saved:not(:empty) + .fam-label { visibility: hidden; }
 .type .big { display: block; flex: 1; min-height: 0; width: 100%; resize: none; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: #fffdf5; color: #101d29; font-family: Asanova, sans-serif; font-size: var(--size); line-height: 1.2; letter-spacing: var(--spacing); font-synthesis: none; overflow: auto; }
 .type .big[data-weight="700"] { font-weight: 700; }
 .type .big[data-weight="400"] { font-weight: 400; }
@@ -49,7 +52,7 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options textarea { flex: 1 1 12rem; font-family: Asanova, var(--font); }
 
-@media (pointer: coarse) { .type { --label: 44px; } .type-head .save .fam-button { min-width: 44px; } }
+@media (pointer: coarse) { .type { --label: 44px; } .type-head .save .fam-button { min-width: 44px; padding-inline: 10px; } }
 
 @media (max-width: 760px) {
   .missing { min-height: 2.8em; }
