@@ -5,7 +5,7 @@
 <p align="center"><strong>A free, open-source display typeface for Latin and kana, inspired by NASA's 1975 lettering.</strong><br>
 Regular and Bold. A single-case companion to Microma JP for spacecraft lettering, planetary names and titles.</p>
 
-<p align="center" lang="ja"><strong>NASA の1975年の文字デザインから着想を得た、欧文とかなの無料のオープンソース書体です。</strong><br>標準と太字があります。欧文は大文字のみの、Microma JP の姉妹書体です。宇宙船の文字や惑星の名前、見出しに向いています。</p>
+<p align="center" lang="ja"><strong>NASA の1975年の文字デザインをヒントにした、欧文とかなの見出し用書体です。無料のオープンソースです。</strong><br>標準と太字があります。欧文は大文字のみの、Microma JP の姉妹書体です。宇宙船の文字や惑星の名前、見出しに向いています。</p>
 
 <p align="center">A typeface for <strong>Space Program X (SPX)</strong> · <a href="https://github.com/johnmorrisdotca/wakusei-planets">Wakusei Planets</a> · <a href="https://github.com/johnmorrisdotca/hoshi-stars">Hoshi Stars</a> · <a href="https://github.com/johnmorrisdotca/chikyu-earth">Chikyu Earth</a> · <a href="https://github.com/johnmorrisdotca/uchusen-rockets">Uchusen Rockets</a></p>
 
@@ -26,17 +26,17 @@ Regular and Bold. A single-case companion to Microma JP for spacecraft lettering
 
 Asanova is inspired by NASA's 1975 logotype, the one people call “the worm”, designed by Richard Danne and Bruce Blackburn. Its letters are drawn as single strokes and its A has no crossbar. NASA retired it in 1992 and brought it back in 2020. Sources on nasa.gov: [the logotype's design](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf) and [its years in use](https://www.nasa.gov/history/symbols-of-nasa/).
 
-Asanova は、NASA が1975年に作ったロゴ（通称「ワーム（worm）」）から着想を得た書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。文字は一筆書きのような線で描かれ、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。nasa.gov の出典（英語）は、[ロゴのデザイン](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf)と[使われていた時期](https://www.nasa.gov/history/symbols-of-nasa/)です。
+Asanova は、NASA の1975年のロゴ（通称「ワーム（worm）」）をヒントにした書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。ロゴの文字は1本の線で描かれていて、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。nasa.gov の出典（英語）は、[ロゴのデザイン](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf)と[使われていた時期](https://www.nasa.gov/history/symbols-of-nasa/)です。
 
 That logotype is four letters. Asanova draws a whole alphabet, figures, symbols, hiragana and katakana in that spirit, in two weights. Every outline is original and nothing is traced. Asanova is not affiliated with or endorsed by NASA.
 
-もとのロゴは4文字だけです。Asanova はその雰囲気で、欧文、数字、記号、ひらがな、カタカナをひととおり描き、2つの太さをそろえました。輪郭はすべて独自に描いたもので、ほかの形をなぞっていません。Asanova は NASA とは関係がなく、NASA の推薦や承認も受けていません。
+もとのロゴは4文字だけです。Asanova は同じ雰囲気で、欧文、数字、記号、ひらがな、カタカナをひととおり描き、2つの太さを用意しました。輪郭はすべて独自に描いたもので、何かをなぞった部分はありません。Asanova は NASA とは関係がなく、NASA の公認も受けていません。
 
 Asanova is open source under the [SIL Open Font License 1.1](OFL.txt). It is free for personal and commercial work, and you may change it and share it under the same licence. The [centre lines](sources/build.py) and the build are in this repository.
 
-Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオープンソースの書体です。個人でも仕事でも無料で使えます。同じライセンスのもとで、変更して配ることもできます。[文字の中心線](sources/build.py)とビルドの仕組みは、このリポジトリにあります。
+Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオープンソースの書体です。個人の利用でも仕事でも、無料で使えます。同じライセンスのもとで、変更して配ることもできます。[文字の中心線](sources/build.py)とビルドの仕組みは、このリポジトリにあります。
 
-## What comes with it / いっしょに使えるもの
+## What comes with it / 用意しているもの
 
 | | What it does / できること |
 |---|---|
@@ -45,7 +45,7 @@ Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオー�
 | Downloads / ダウンロード | [ZIP](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) · [Regular TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.ttf) · [Regular WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.woff2) · [Bold TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.ttf) · [Bold WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.woff2) · [PDF](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0-characters.pdf), from the latest release.<br>最新リリースの ZIP、4つのフォントファイル、収録文字の PDF です。 |
 | [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5) | A page made to sit in an iframe.<br>iframe に入れるためのページです。 |
 | [Docs / ドキュメント](https://johnmorrisdotca.github.io/asanova/docs/) | How to install, load and use the font.<br>入れ方、読み込み方、使い方を説明しています。 |
-| [npm](https://www.npmjs.com/package/@johnmorrisdotca/asanova) | Self-host the font in a web project.<br>ウェブ制作で、自分のサーバーからフォントを配れます。 |
+| [npm](https://www.npmjs.com/package/@johnmorrisdotca/asanova) | Self-host the font in a web project.<br>ウェブサイトでは、フォントを自分のサーバーに置いて使えます。 |
 | [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) | A small open-source editor that opens this repository and edits its centre lines. Asanova's own work is in [moji-editor/](moji-editor).<br>このリポジトリを開いて、文字の中心線を編集できる小さなオープンソースのエディターです。Asanova の作業データは [moji-editor/](moji-editor) にあります。 |
 
 ## Try it now, nothing to install / インストールせずに試す
@@ -92,7 +92,7 @@ import "@johnmorrisdotca/asanova";
 
 The package also has `metadata.json`, `unicode.json`, the four font files and type declarations for the stylesheets. Set `font-synthesis: none` to prevent false italics and weights.
 
-パッケージには `metadata.json`、`unicode.json`、四つのフォントファイル、CSS 用の型定義も入っています。`font-synthesis: none` を指定すると、ブラウザーが斜体や太字を自動で作るのを防げます。
+パッケージには `metadata.json`、`unicode.json`、4つのフォントファイル、CSS 用の型定義も入っています。`font-synthesis: none` を指定すると、ブラウザーが斜体や太字を自動で作るのを防げます。
 
 <p align="center"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/specimens/Asanova-Weights.png" width="900" alt="Asanova in both weights on three SPX ship names"></p>
 

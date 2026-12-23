@@ -85,10 +85,10 @@ export const WORDS = {
     embedNote: "The iframe needs no script of your own. Its address holds the words, weight, size and colours.",
   },
   ja: {
-    pitch: "欧文とかなの見出し用書体です。太さのそろった1本の線と、丸い曲がり角で描いています。",
+    pitch: "欧文とかなの見出し用書体です。太さが均一な1本の線で描き、曲がるところは丸くしています。",
     name: "日本語の「朝（あさ）」と、新星を意味する nova を組み合わせた名前です。",
     nameLink: "名前の由来",
-    foot: "Asanova は無料のオープンソースです。NASA とは関係がなく、NASA の推薦や承認も受けていません。",
+    foot: "Asanova は無料のオープンソースです。NASA とは関係がなく、NASA の公認も受けていません。",
     pageDemo: "デモ",
     pageBuilder: "文字組みツール",
     pageEmbed: "埋め込みページ",
@@ -115,7 +115,7 @@ export const WORDS = {
     sampleLatin: "A から Z",
     sampleKana: "かな",
     reset: "元に戻す",
-    missing: "この書体にない文字は、お使いの端末のフォントで表示します：",
+    missing: "次の文字はこの書体にないので、お使いの端末のフォントで表示しています：",
     characters: "収録文字",
     charactersLede: "文字を選ぶと、2つの太さで大きく表示します。欧文の小文字は大文字の形になります。",
     search: "文字かコードで探す",
@@ -131,24 +131,24 @@ export const WORDS = {
     chosen: "選んだ文字",
     downloads: "ダウンロード",
     downloadsLede: "ZIP には、フォント、ライセンス、ネット接続なしで使える試し打ちページと文字組みツールが入っています。",
-    zip: "まとめて（ZIP）",
+    zip: "一式（ZIP）",
     pdf: "収録文字の一覧（PDF）",
     licenceFile: "ライセンス（OFL.txt）",
     release: "GitHub の最新リリース",
     about: "Asanova について",
-    aboutNasa: "Asanova は、NASA が1975年に作ったロゴ（通称「ワーム（worm）」）から着想を得た書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。文字は一筆書きのような線で描かれ、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。",
-    aboutOurs: "もとのロゴは4文字だけです。Asanova はその雰囲気で、欧文、数字、記号、ひらがな、カタカナをひととおり描き、2つの太さをそろえました。輪郭はすべて独自に描いたもので、ほかの形をなぞっていません。Asanova は NASA とは関係がなく、NASA の推薦や承認も受けていません。",
+    aboutNasa: "Asanova は、NASA の1975年のロゴ（通称「ワーム（worm）」）をヒントにした書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。ロゴの文字は1本の線で描かれていて、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。",
+    aboutOurs: "もとのロゴは4文字だけです。Asanova は同じ雰囲気で、欧文、数字、記号、ひらがな、カタカナをひととおり描き、2つの太さを用意しました。輪郭はすべて独自に描いたもので、何かをなぞった部分はありません。Asanova は NASA とは関係がなく、NASA の公認も受けていません。",
     sources: "nasa.gov の出典（英語）：",
     sourceDesign: "ロゴのデザイン",
     sourceHistory: "使われていた時期",
-    aboutOpen: "Asanova は、SIL Open Font License 1.1 で公開しているオープンソースの書体です。個人でも仕事でも無料で使えます。同じライセンスのもとで、変更して配ることもできます。文字の中心線とビルドの仕組みは、リポジトリにあります。",
-    comes: "いっしょに使えるもの",
+    aboutOpen: "Asanova は、SIL Open Font License 1.1 で公開しているオープンソースの書体です。個人の利用でも仕事でも、無料で使えます。同じライセンスのもとで、変更して配ることもできます。文字の中心線とビルドの仕組みは、リポジトリにあります。",
+    comes: "用意しているもの",
     comesDemo: "好きな言葉を打って試し、すべての収録文字を見られます。",
     comesBuilder: "言葉を組んで間隔を調整し、SVG か PNG で保存できます。",
     comesDownloads: "ZIP、4つのフォントファイル、収録文字の PDF があります。",
     comesEmbed: "iframe に入れるためのページです。",
     comesDocs: "入れ方、読み込み方、使い方を説明しています。",
-    comesNpm: "ウェブ制作で、自分のサーバーからフォントを配れます。",
+    comesNpm: "ウェブサイトでは、フォントを自分のサーバーに置いて使えます。",
     comesEditor: "このリポジトリを開いて、文字の中心線を編集できる小さなオープンソースのエディターです。Asanova の作業データは moji-editor/ にあります。",
     embedLede: "言葉と見た目を選んで、ページの作り方に合ったコードをコピーします。",
     embedText: "言葉",
@@ -168,7 +168,7 @@ export const WORDS = {
 export const PAGES = {
   index: {
     en: { name: "Asanova", what: "A typeface for Latin and kana", description: "Asanova is a free, open-source display typeface for Latin, hiragana and katakana, inspired by NASA's 1975 logotype. Try it, browse it and download it." },
-    ja: { name: "Asanova", what: "欧文とかなの書体", description: "Asanova は、NASA の1975年のロゴから着想を得た、欧文・ひらがな・カタカナの無料のオープンソース書体です。試して、ダウンロードできます。" },
+    ja: { name: "Asanova", what: "欧文とかなの書体", description: "Asanova は、NASA の1975年のロゴをヒントにした、欧文・ひらがな・カタカナの無料のオープンソース見出し用書体です。試し打ち、文字の一覧、ダウンロードができます。" },
   },
   builder: {
     en: { name: "Asanova", what: "Builder", description: "Set words in Asanova, adjust the spacing and colours, and save them as SVG or PNG." },
@@ -178,7 +178,7 @@ export const PAGES = {
 
 export const CREDITS = {
   en: "Asanova © 2026 The Asanova Project Authors, SIL Open Font License 1.1. Not affiliated with or endorsed by NASA.",
-  ja: "Asanova © 2026 The Asanova Project Authors、SIL Open Font License 1.1。NASA とは関係がありません。",
+  ja: "Asanova © 2026 The Asanova Project Authors、SIL Open Font License 1.1。NASA とは関係がなく、公認も受けていません。",
 };
 
 export const SAMPLES = {
