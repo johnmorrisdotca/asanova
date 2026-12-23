@@ -42,6 +42,9 @@ def check(path, weight, style):
         if g.numberOfContours:
             assert g.yMax <= font["hhea"].ascent and g.yMin >= font["hhea"].descent, key
             assert g.xMin == font["hmtx"][key][1], key
+    for c in "HIMN":
+        ys = [y for _, y in font["glyf"][cmap[ord(c)]].coordinates]
+        assert 0 in ys and (c == "M" or 700 in ys), (c, "stems off the baseline or cap height")
     font.flavor = None
     bits = BytesIO()
     font.save(bits)

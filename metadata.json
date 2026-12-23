@@ -27,11 +27,11 @@
     "700": {
       "woff2": {
         "path": "fonts/Asanova-Bold.woff2",
-        "bytes": 32724
+        "bytes": 32796
       },
       "ttf": {
         "path": "fonts/Asanova-Bold.ttf",
-        "bytes": 109572
+        "bytes": 109564
       }
     }
   }

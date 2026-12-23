@@ -22,11 +22,13 @@ KANA = 126
 BOLD = False
 regular_extents = {}
 # Wider bowls and longer returns retain the apertures in the heavier master.
+# The stems of M and N run past the cap height and baseline, because register()
+# scales their taller curves back to the height of the regular master.
 heavy_paths = {
     "B": "M75 723 V75 H441 C663 75 663 345 441 345 H82 M441 345 H471 C709 345 709 625 471 625 H75",
     "D": "M75 723 V75 H361 C765 75 765 625 361 625 H75",
-    "M": "M75 700 V182 C75 28 259 21 307 153 L459 570 C494 665 543 665 578 570 L730 153 C778 21 962 28 962 182 V700",
-    "N": "M75 700 V175 C75 48 215 19 276 137 L480 557 C541 675 681 646 681 519 V0",
+    "M": "M75 726 V182 C75 28 259 21 307 153 L459 570 C494 665 543 665 578 570 L730 153 C778 21 962 28 962 182 V726",
+    "N": "M75 725 V175 C75 48 215 19 276 137 L480 557 C541 675 681 646 681 519 V-31",
     "P": "M75 700 V75 H435 C707 75 707 425 435 425 H280",
     "S": "M633 75 H230 C46 75 8 249 171 300 L482 397 C675 457 642 625 442 625 H10",
     "Z": "M26 75 H523 C666 75 692 181 568 247 L138 454 C13 516 41 625 184 625 H679",
