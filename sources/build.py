@@ -405,7 +405,6 @@ def punctuation():
         "#": "M266 0 L132 700 M568 0 L434 700 M62 211 H676 M5 485 H619",
         "$": "M554 117 H205 C36 117 39 311 205 330 L395 355 C560 376 553 583 394 583 H16 M295 -85 V780",
         "%": "M628 -32 L92 732",
-        "&": "M707 653 L202 278 C76 182 155 49 307 49 Q450 49 450 219 M203 284 C-37 341 8 650 270 650 Q524 650 652 330",
         "'": "M0 0 V251",
         "(": "M316 -53 C-12 54 -12 647 316 753",
         ")": "M58 -53 C386 54 386 647 58 753",
@@ -463,7 +462,7 @@ def punctuation():
         "↑": "M379 693 V7 M107 289 L379 7 L651 289",
     }.items():
         w = 135
-        if ch in "#$€¥&*<>~〈〉《》→←↑↓":
+        if ch in "#$€¥*<>~〈〉《》→←↑↓":
             w = 105
         if ch in "@%『』":
             w = 79
@@ -475,6 +474,20 @@ def punctuation():
         if ch == "%":
             p = merge(p, ellipse(147, 152, 110, w), ellipse(570, 553, 110, w))
         register(ch, p, 62)
+    # The ampersand is one continuous line at letter weight. Only its leg is
+    # cut at the baseline; the bowls keep their round bottom.
+    leg, bowls = (
+        ("M727 800 C694 768 252 347 167 291", "M167 291 C56 173 147 49 260 48 C382 47 460 199 351 292 C316 311 277 333 162 392 C-1 508 125 654 260 654 C391 654 433 570 483 521")
+        if BOLD
+        else ("M607 765 C580 736 218 334 148 264", "M148 264 C57 173 132 77 224 76 C324 75 388 193 299 265 C270 288 238 317 144 391 C10 497 114 629 224 629 C332 629 366 553 407 508")
+    )
+    bowls = stroke(bowls)
+    foot = 700
+    if BOLD:
+        r0, r1 = regular_extents["&"]
+        y0, y1 = bowls.bounds[1], bowls.bounds[3]
+        foot = y0 + (700 - r0) * (y1 - y0) / (r1 - r0)
+    register("&", merge(bowls, trim(stroke(leg), -50, foot)), (40, 30))
     register(".", stroke("M70 548 V700", 153), 63)
     register("。", ellipse(126, 586, 92, 76), 54)
     register("・", ellipse(80, 350, 91), 107)
