@@ -1,6 +1,6 @@
 # Agents: Asanova
 
-- **Ports.** Only 9052 to 9076 (this project's block): 9052 demo, 9053 browser tests, 9054 pictures, 9055 and up for anything else and for worktrees. Every server names its port explicitly.
+- **Ports.** Only 9350 to 9374 (this project's block, inside the font projects' 9300 to 9399): 9350 demo, 9351 browser tests, 9352 pictures, 9353 and up for anything else and for worktrees. Every server names its port explicitly.
 - **Licence.** SIL Open Font License 1.1. Every outline is an original centre line in `sources/build.py`. No outline comes from any other font, Microma JP included.
 - **The fonts are built, never edited by hand.** `pnpm build` writes the four files in `fonts/`, and CI refuses a commit whose fonts differ from the build.
 - **No glyph changes until a person has chosen it from a picture.** Show Regular and Bold on one baseline, beside related kana and in words, with the voiced and halfwidth forms. A drawing that was approved stays as it is unless a change is asked for.
