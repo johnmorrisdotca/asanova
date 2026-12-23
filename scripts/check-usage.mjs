@@ -187,7 +187,7 @@ await step("iframe", async () => {
   const [, source] = /src="([^"]+)"/.exec(read(join(examples, "iframe", "index.html")));
   const address = new URL(source);
   must(address.origin + address.pathname === "https://johnmorrisdotca.github.io/asanova/embed.html", `wrong address: ${source}`);
-  must([...address.searchParams.keys()].join() === "text,weight,size,color,background", `wrong parameters: ${[...address.searchParams.keys()]}`);
+  must([...address.searchParams.keys()].join() === "text,weight,size,spacing,ink,paper", `wrong parameters: ${[...address.searchParams.keys()]}`);
   const site = join(root, "site");
   if (!existsSync(join(site, "embed.html"))) return "address checked only: site/embed.html is not built in this checkout";
   const embed = (route) => {
