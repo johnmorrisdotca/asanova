@@ -25,6 +25,9 @@ regular_extents = {}
 # The stems of M and N run past the cap height and baseline, because register()
 # scales their taller curves back to the height of the regular master.
 heavy_paths = {
+    "2": "M36 75 H402 C598 75 640 262 470 312 L195 382 Q75 412 75 530 V625 H655",
+    "5": "M597 75 H92 V344 H382 C659 344 659 625 382 625 H10",
+    "6": "M577 75 H374 C190 75 75 160 75 330 V414 Q75 625 303 625 H377 C639 625 639 344 377 344 H86",
     "B": "M-22 75 H408 C630 75 630 350 408 350 H75 V625 H438 C676 625 676 350 438 350",
     "D": "M75 723 V75 H312 C716 75 716 625 312 625 H75",
     "F": "M624 75 H228 C130 75 75 128 75 223 V723 M76 362 H571",
@@ -225,7 +228,9 @@ def latin():
     register(
         "9",
         stroke(
-            "M555 75 H374 C190 75 75 160 75 330 V414 Q75 625 303 625 H377 C639 625 639 307 377 307 H86"
+            heavy_paths["6"]
+            if BOLD
+            else "M555 75 H374 C190 75 75 160 75 330 V414 Q75 625 303 625 H377 C639 625 639 307 377 307 H86"
         ).transform(-1, 0, 0, -1, 650, 700),
         37,
     )
@@ -477,7 +482,7 @@ def punctuation():
     # The ampersand is one continuous line at letter weight. Only its leg is
     # cut at the baseline; the bowls keep their round bottom.
     leg, bowls = (
-        ("M727 800 C694 768 252 347 167 291", "M167 291 C56 173 147 49 260 48 C382 47 460 199 351 292 C316 311 277 333 162 392 C-1 508 125 654 260 654 C391 654 433 570 483 521")
+        ("M670 860 C610 792 259 363 167 291", "M167 291 C56 173 147 49 260 48 C382 47 460 199 351 292 C316 311 277 333 162 392 C-1 508 125 654 260 654 C391 654 433 570 483 521")
         if BOLD
         else ("M607 765 C580 736 218 334 148 264", "M148 264 C57 173 132 77 224 76 C324 75 388 193 299 265 C270 288 238 317 144 391 C10 497 114 629 224 629 C332 629 366 553 407 508")
     )

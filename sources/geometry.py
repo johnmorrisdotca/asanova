@@ -3,7 +3,7 @@
 from pathlib import Path
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
-from shapely import Polygon, MultiPolygon, box
+from shapely import LineString, MultiPolygon, Polygon, box
 from shapely.affinity import rotate, scale, translate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,7 @@ class SamplePen(BasePen):
 def check(path):
     font = TTFont(path)
     contours = {}
+    holes = {}
     for name, glyph in font.getGlyphSet().items():
         pen = SamplePen()
         glyph.draw(pen)
@@ -50,6 +51,7 @@ def check(path):
                     name,
                     "crossing contours",
                 )
+        holes[name] = [p for p in pen.paths if any(q.contains(p) for q in pen.paths if p != q)]
         # Contact between letters is tested with the outer contours filled.
         contours[name] = MultiPolygon(
             [
@@ -78,6 +80,16 @@ def check(path):
         x0, y0, x1, y1 = contours[cmap[code]].bounds
         tops.append(translate(contours[cmap[code]].intersection(box(x0, y1 - 250, x1, y1)), xoff=-x0))
     assert tops[0].symmetric_difference(tops[1]).area < tops[0].area / 200, "E and F do not share their top"
+    # A digit's openings are read down its middle; none may close to a slit.
+    for ch in "235689":
+        shape = contours[cmap[ord(ch)]]
+        for hole in holes[cmap[ord(ch)]]:
+            shape = shape.difference(hole)
+        x0, y0, x1, y1 = shape.bounds
+        ink = LineString([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)]).intersection(shape)
+        strokes = sorted((part.bounds[1], part.bounds[3]) for part in ink.geoms)
+        openings = [upper[0] - lower[1] for lower, upper in zip(strokes, strokes[1:])]
+        assert len(openings) == 2 and min(openings) >= 60, (ch, openings)
     print(
         f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units"
     )
