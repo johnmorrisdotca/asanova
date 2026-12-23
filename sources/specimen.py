@@ -94,11 +94,13 @@ def chart(title, rows):
     render(1950, 270 + 176 * len(rows))
     text(73, 161, "ASANOVA", 125, RED)
     text(1877, 161, STYLE + "   /   " + title, 47, anchor="r")
+    # One size for the whole sheet, so a wide letter does not look short.
+    widest = max(font(100).getlength(ch) for row in rows for ch in row)
+    size = min(128, int(152 * S * 100 / widest))
     for i, row in enumerate(rows):
         y = 228 + i * 176
         rule(78, y, 1794, 2, GRAY)
         for j, ch in enumerate(row):
-            size = min(128, int(152 * S * 100 / max(1, font(100).getlength(ch))))
             text(166 + 179 * j, y + 136, ch, size, INK, "m")
     save("Asanova-" + STYLE + "-" + title.title() + ".png")
 
@@ -182,8 +184,26 @@ def weights():
     save("Asanova-Weights.png")
 
 
+def thumbnails():
+    for name, paper, ink, red in (
+        ("thumbnail", "#f8f5eb", "#0d1b2a", "#d13714"),
+        ("thumbnail-dark", "#0d1b27", "#f8f5eb", "#ff805c"),
+    ):
+        render(1200, 306, paper)
+        select("Regular")
+        text(54, 50, "SPX  /  TYPE", 24, red)
+        text(955, 50, "REGULAR  400", 24, ink, "r")
+        select("Bold")
+        text(1140, 50, "BOLD  700", 24, ink, "r")
+        rule(55, 78, 1087, 2, ink)
+        text(50, 236, "ASANOVA", 116, red)
+        text(1142, 230, "アサノヴァ", 76, ink, "r")
+        page.resize((1200, 306), Image.Resampling.LANCZOS).save(ROOT / "docs/images" / f"{name}.png")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    thumbnails()
     weights()
     for style in ("Regular", "Bold"):
         select(style)
