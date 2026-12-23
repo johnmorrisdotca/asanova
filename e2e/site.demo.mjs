@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { SAMPLE } from "../demo/words.mjs";
 
-const PAGES = { home: "./", builder: "builder.html", embed: "embed.html?text=NASA%20MARS&paper=fffdf5&ink=101d29" };
+const PAGES = { home: "./", builder: "builder.html", embed: `embed.html?text=${encodeURIComponent(SAMPLE.latin)}&paper=fffdf5&ink=101d29` };
 
 const watch = (page) => {
   const problems = [];
@@ -69,9 +70,9 @@ test("the builder draws the words, in one language at a time, and keeps the lang
 });
 
 test("the embed page draws what its address says", async ({ page }) => {
-  await page.goto("embed.html?text=NASA%20MARS&weight=400&size=64&ink=e6361a&paper=101d29");
+  await page.goto(`embed.html?text=${encodeURIComponent(SAMPLE.latin)}&weight=400&size=64&ink=e6361a&paper=101d29`);
   const words = page.getByTestId("words");
-  await expect(words).toHaveText("NASA MARS");
+  await expect(words).toHaveText(SAMPLE.latin);
   await expect(words).toHaveCSS("font-size", "64px");
   await expect(words).toHaveCSS("font-weight", "400");
   await expect(words).toHaveCSS("color", "rgb(230, 54, 26)");

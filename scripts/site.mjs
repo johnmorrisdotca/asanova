@@ -8,7 +8,7 @@ import { buildFamilyParts } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
-import { CREDITS, EDITOR, NASA_DESIGN, NASA_HISTORY, PAGES, REPO, SITE, WORDS } from "../demo/words.mjs";
+import { CREDITS, EDITOR, NASA_DESIGN, NASA_HISTORY, PAGES, REPO, SAMPLE, SITE, WORDS } from "../demo/words.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const at = (...parts) => join(root, ...parts);
@@ -32,12 +32,13 @@ const kind = (point) => {
 const characters = Object.keys(data.cmap).map(Number).sort((a, b) => a - b).map((point) => [point, kind(point)]);
 
 const release = `${REPO}/releases/download/v${pkg.version}`;
-const values = { ZIP: `${release}/Asanova-${pkg.version}.zip`, PDF: `${release}/Asanova-${pkg.version}-characters.pdf`, RELEASE: `${REPO}/releases/latest`, CHARACTERS: JSON.stringify(characters), NASA_DESIGN, NASA_HISTORY, EDITOR };
+const embedPage = `embed.html?text=${encodeURIComponent(SAMPLE.latin)}&paper=fffdf5`;
+const values = { EMBED: embedPage.replaceAll("&", "&amp;"), ZIP: `${release}/Asanova-${pkg.version}.zip`, PDF: `${release}/Asanova-${pkg.version}-characters.pdf`, RELEASE: `${REPO}/releases/latest`, CHARACTERS: JSON.stringify(characters), NASA_DESIGN, NASA_HISTORY, EDITOR };
 
 const LINKS = [
   { href: "./", say: "pageDemo", also: ["index"] },
   { href: "builder.html", say: "pageBuilder", also: ["builder"] },
-  { href: "embed.html?text=NASA%20MARS&paper=fffdf5", say: "pageEmbed", group: "resources" },
+  { href: embedPage, say: "pageEmbed", group: "resources" },
   { href: "docs/", say: "pageDocs", group: "resources" },
   { href: EDITOR, say: "pageEditor", group: "resources" },
 ];

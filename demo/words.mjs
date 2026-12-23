@@ -181,8 +181,11 @@ export const CREDITS = {
   ja: "Asanova © 2026 The Asanova Project Authors、SIL Open Font License 1.1。NASA とは関係がなく、公認も受けていません。",
 };
 
+// The words the site sets in the font to show it off. Change them here; README.md and builder.html write them out.
+export const SAMPLE = { latin: "NASA MARS", kana: "アサノヴァ", more: "カセイ" };
+
 export const SAMPLES = {
-  sampleSpace: "NASA MARS\nアサノヴァ カセイ",
+  sampleSpace: `${SAMPLE.latin}\n${SAMPLE.kana} ${SAMPLE.more}`,
   sampleShip: "ISV KAMINARI カミナリ\nISV ARIAKE アリアケ",
   sampleLatin: "ABCDEFGHIJKLM\nNOPQRSTUVWXYZ 0123456789",
   sampleKana: "いろはにほへと ちりぬるを\nアイウエオ カキクケコ",

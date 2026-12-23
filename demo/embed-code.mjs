@@ -1,7 +1,7 @@
 // The words the embed page draws and the code the embed panel writes, from one choice: text, weight, size, spacing and two colours.
-import { SITE } from "./words.mjs";
+import { SAMPLE, SITE } from "./words.mjs";
 
-export const START = { text: "NASA MARS\nアサノヴァ", weight: "700", size: 48, spacing: 0, ink: "", paper: "" };
+export const START = { text: `${SAMPLE.latin}\n${SAMPLE.kana}`, weight: "700", size: 48, spacing: 0, ink: "", paper: "" };
 
 const colour = (value) => (/^[0-9a-f]{6}$/i.test(value ?? "") ? value : "");
 const whole = (value, low, high, start) => {
