@@ -1,0 +1,5 @@
+{
+  "fonts": [
+    { "id": "asanova", "path": "~/asanova", "runAdapter": true }
+  ]
+}

@@ -136,7 +136,7 @@ export const WORDS = {
     licenceFile: "ライセンス（OFL.txt）",
     release: "GitHub の最新リリース",
     about: "Asanova について",
-    aboutNasa: "Asanova は、NASA の1975年のロゴ（通称「ワーム（worm）」）をヒントにした書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。ロゴの文字は1本の線で描かれていて、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。",
+    aboutNasa: "Asanova は、NASA の1975年のロゴ（通称「ワーム（worm）」）をヒントにした書体です。このロゴをデザインしたのは、Richard Danne と Bruce Blackburn です。ロゴの文字は1本の線で描かれていて、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。",
     aboutOurs: "もとのロゴは4文字だけです。Asanova は同じ雰囲気で、欧文、数字、記号、ひらがな、カタカナをひととおり描き、2つの太さを用意しました。輪郭はすべて独自に描いたもので、何かをなぞった部分はありません。Asanova は NASA とは関係がなく、NASA の公認も受けていません。",
     sources: "nasa.gov の出典（英語）：",
     sourceDesign: "ロゴのデザイン",

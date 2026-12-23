@@ -26,7 +26,7 @@ Regular and Bold. A single-case companion to Microma JP for spacecraft lettering
 
 Asanova is inspired by NASA's 1975 logotype, the one people call “the worm”, designed by Richard Danne and Bruce Blackburn. Its letters are drawn as single strokes and its A has no crossbar. NASA retired it in 1992 and brought it back in 2020. Sources on nasa.gov: [the logotype's design](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf) and [its years in use](https://www.nasa.gov/history/symbols-of-nasa/).
 
-Asanova は、NASA の1975年のロゴ（通称「ワーム（worm）」）をヒントにした書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。ロゴの文字は1本の線で描かれていて、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。nasa.gov の出典（英語）は、[ロゴのデザイン](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf)と[使われていた時期](https://www.nasa.gov/history/symbols-of-nasa/)です。
+Asanova は、NASA の1975年のロゴ（通称「ワーム（worm）」）をヒントにした書体です。このロゴをデザインしたのは、Richard Danne と Bruce Blackburn です。ロゴの文字は1本の線で描かれていて、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。nasa.gov の出典（英語）は、[ロゴのデザイン](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf)と[使われていた時期](https://www.nasa.gov/history/symbols-of-nasa/)です。
 
 That logotype is four letters. Asanova draws a whole alphabet, figures, symbols, hiragana and katakana in that spirit, in two weights. Every outline is original and nothing is traced. Asanova is not affiliated with or endorsed by NASA.
 
