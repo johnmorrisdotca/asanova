@@ -15,12 +15,13 @@
     {"y":700,"label":"baseline"}
   ],
   "preview": "A&8 R&D SALT & PEPPER",
-  "references": "8PR",
+  "references": "DBC",
   "adapter": {
     "script": "sources/build.py",
     "python": ".venv/bin/python",
     "env": {
       "DYLD_FALLBACK_LIBRARY_PATH": "/opt/homebrew/lib"
     }
-  }
+  },
+  "ghostInk": "left"
 }
