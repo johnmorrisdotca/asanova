@@ -147,7 +147,7 @@ def latin():
     oval = stroke("M376 68 C-26 68 -26 632 376 632 C778 632 778 68 376 68 Z")
     register("O", oval, 32)
     register("P", "M75 700 V75 H400 C650 75 650 407 400 407 H221", (53, 24))
-    register("Q", merge(oval, stroke("M418 411 L668 718", 138)), 32)
+    register("Q", merge(oval, stroke("M557 582 L668 718", 138)), 32)
     register(
         "R",
         trim(stroke("M75 700 V75 H440 C699 75 699 398 440 398 H280 M423 397 L692 766" if BOLD else "M75 700 V75 H401 C639 75 639 381 401 381 H219 M394 382 L652 755"),-50,700),
@@ -199,7 +199,7 @@ def latin():
     )
     register(
         "4",
-        trim(stroke("M262 -52 L97 342 C42 454 94 491 175 491 H708 M515 0 V700" if BOLD else "M284 -52 L97 342 C42 454 94 491 175 491 H665 M473 0 V700")),
+        trim(stroke("M262 -52 L97 342 C42 454 94 491 175 491 H515 M515 0 V700" if BOLD else "M284 -52 L97 342 C42 454 94 491 175 491 H473 M473 0 V700")),
         (32, 50),
     )
     register("5", "M550 75 H92 V322 H357 C634 322 634 625 357 625 H37", 36)
