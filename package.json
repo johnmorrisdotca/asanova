@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/johnmorrisdotca/asanova.git"
   },
-  "homepage": "https://github.com/johnmorrisdotca/asanova#readme",
+  "homepage": "https://johnmorrisdotca.github.io/asanova/",
   "bugs": {
     "url": "https://github.com/johnmorrisdotca/asanova/issues"
   },
@@ -64,7 +64,14 @@
   "scripts": {
     "build": "python sources/build.py && python sources/metadata.py && python sources/builder_data.py",
     "check": "python sources/check.py && python sources/geometry.py && python sources/metadata.py --check && python sources/builder_data.py --check && python sources/package_check.py",
-    "proofs": "python sources/specimen.py && python sources/cards.py"
+    "proofs": "python sources/specimen.py && python sources/cards.py",
+    "site": "node scripts/site.mjs && kazoku-family-css site",
+    "dev": "pnpm site && node scripts/serve.mjs 9350",
+    "test": "node --test test/*.test.mjs",
+    "test:demo": "pnpm site && playwright test",
+    "screenshots": "pnpm site && node scripts/readme-pictures.mjs",
+    "check:standard": "node scripts/check-standard.mjs",
+    "family:readme": "kazoku-family-readme"
   },
   "keywords": [
     "asanova",
@@ -115,5 +122,11 @@
   "types": "./styles.d.ts",
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@johnmorrisdotca/kazoku-ui": "^1.10.3",
+    "@playwright/test": "1.64.0",
+    "esbuild": "^0.28.0"
   }
 }

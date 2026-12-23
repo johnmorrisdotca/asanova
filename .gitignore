@@ -5,3 +5,5 @@ node_modules/
 dist/
 *.tgz
 .DS_Store
+site/
+test-results/
