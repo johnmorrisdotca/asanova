@@ -4,7 +4,7 @@ from pathlib import Path
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from shapely import Polygon, MultiPolygon
-from shapely.affinity import rotate, translate
+from shapely.affinity import rotate, scale, translate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,6 +69,10 @@ def check(path):
     six, nine = contours[cmap[0x36]], contours[cmap[0x39]]
     turned = rotate(six, 180, origin=six.envelope.centroid)
     assert turned.symmetric_difference(nine).area < six.area / 200, "9 is not 6 turned half a turn"
+    ell, jay = contours[cmap[0x4C]], contours[cmap[0x4A]]
+    mirrored = scale(ell, xfact=-1, origin=ell.envelope.centroid)
+    mirrored = translate(mirrored, xoff=jay.bounds[0] - mirrored.bounds[0])
+    assert mirrored.symmetric_difference(jay).area < ell.area / 200, "J is not L mirrored"
     print(
         f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units"
     )
