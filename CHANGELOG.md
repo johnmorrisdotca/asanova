@@ -2,8 +2,8 @@
 
 ## [Unreleased]
 
-- Added a demo site with large editable type, every character with a search, downloads, the builder and an embed page. The builder's starting text now keeps NASA beside another word.
-- デモサイトを追加しました。大きな文字を打って試せるほか、収録文字の検索、ダウンロード、文字組みツール、埋め込みページがあります。文字組みツールに最初から入っている文字は、NASA がほかの言葉と並ぶようにしました。
+- Added a demo site with large editable type, every character with a search, downloads, the builder and an embed page. The builder now starts with MARS ORBITER.
+- デモサイトを追加しました。好きな言葉を大きな文字で打って試せるほか、すべての収録文字の一覧と検索、ダウンロード、文字組みツール、埋め込みページがあります。文字組みツールに最初から入っている文字は、MARS ORBITER にしました。
 - Added guides in English and Japanese: the story of Asanova, downloads, desktop use, setting type, editing the letters and licence questions. Examples for HTML, Vite, webpack, React, Vue, Svelte, Angular, TypeScript and iframes are tested against the package.
 - 英語と日本語のガイドを追加しました。Asanova ができるまで、ダウンロード、パソコンでの使い方、文字の組み方、文字の編集、ライセンスの質問を説明しています。HTML、Vite、webpack、React、Vue、Svelte、Angular、TypeScript、iframe の使用例は、実際のパッケージで動作を確認しています。
 

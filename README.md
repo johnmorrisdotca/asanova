@@ -16,9 +16,9 @@ Regular and Bold. A single-case companion to Microma JP for spacecraft lettering
   <img alt="TTF and WOFF2" src="https://img.shields.io/badge/fonts-TTF_%2B_WOFF2-3178c6">
 </p>
 
-<p align="center"><a href="https://johnmorrisdotca.github.io/asanova/"><strong>Open the demo →</strong></a> · <a href="https://johnmorrisdotca.github.io/asanova/builder.html">Builder</a> · <a href="https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5">Embed page</a> · <a href="https://johnmorrisdotca.github.io/asanova/docs/">Docs</a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/asanova/"><strong>Open the demo →</strong></a> · <a href="https://johnmorrisdotca.github.io/asanova/builder.html">Builder</a> · <a href="https://johnmorrisdotca.github.io/asanova/embed.html?text=MARS%20ORBITER&paper=fffdf5">Embed page</a> · <a href="https://johnmorrisdotca.github.io/asanova/docs/">Docs</a></p>
 
-<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/asanova/?lang=ja"><strong>デモを開く →</strong></a> · <a href="https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja">文字組みツール</a> · <a href="https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5">埋め込みページ</a> · <a href="https://johnmorrisdotca.github.io/asanova/docs/">ドキュメント</a></p>
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/asanova/?lang=ja"><strong>デモを開く →</strong></a> · <a href="https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja">文字組みツール</a> · <a href="https://johnmorrisdotca.github.io/asanova/embed.html?text=MARS%20ORBITER&paper=fffdf5">埋め込みページ</a> · <a href="https://johnmorrisdotca.github.io/asanova/docs/">ドキュメント</a></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-desk-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-desk.png" alt="The demo on a desk: a Download button above large editable lines of Asanova in Bold and Regular, with controls for weight, size and letter spacing" width="620"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-phone-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-phone.png" alt="The demo on a phone: the header, the Download button and large words in Asanova" width="200"></picture></p>
 
@@ -43,7 +43,7 @@ Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオー�
 | [Demo / デモ](https://johnmorrisdotca.github.io/asanova/) | Type your own words and browse every character.<br>好きな言葉を打って試し、すべての収録文字を見られます。 |
 | [Builder / 文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html) | Set words, adjust the spacing and save SVG or PNG.<br>言葉を組んで間隔を調整し、SVG か PNG で保存できます。 |
 | Downloads / ダウンロード | [ZIP](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) · [Regular TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.ttf) · [Regular WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.woff2) · [Bold TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.ttf) · [Bold WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.woff2) · [PDF](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0-characters.pdf), from the latest release.<br>最新リリースの ZIP、4つのフォントファイル、収録文字の PDF です。 |
-| [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5) | A page made to sit in an iframe.<br>iframe に入れるためのページです。 |
+| [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/asanova/embed.html?text=MARS%20ORBITER&paper=fffdf5) | A page made to sit in an iframe.<br>iframe に入れるためのページです。 |
 | [Docs / ドキュメント](https://johnmorrisdotca.github.io/asanova/docs/) | How to install, load and use the font.<br>入れ方、読み込み方、使い方を説明しています。 |
 | [npm](https://www.npmjs.com/package/@johnmorrisdotca/asanova) | Self-host the font in a web project.<br>ウェブサイトでは、フォントを自分のサーバーに置いて使えます。 |
 | [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) | A small open-source editor that opens this repository and edits its centre lines. Asanova's own work is in [moji-editor/](moji-editor).<br>このリポジトリを開いて、文字の中心線を編集できる小さなオープンソースのエディターです。Asanova の作業データは [moji-editor/](moji-editor) にあります。 |
@@ -66,7 +66,7 @@ It works offline too: download the ZIP from the [latest release](https://github.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/asanova@1/index.css">
-<h1 style="font: 700 3rem Asanova, sans-serif; font-synthesis: none">NASA MARS　アサノヴァ</h1>
+<h1 style="font: 700 3rem Asanova, sans-serif; font-synthesis: none">MARS ORBITER　アサノヴァ</h1>
 ```
 
 **npm.** Install the package and choose one import.

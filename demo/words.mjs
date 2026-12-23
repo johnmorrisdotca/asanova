@@ -182,7 +182,7 @@ export const CREDITS = {
 };
 
 // The words the site sets in the font to show it off. Change them here; README.md and builder.html write them out.
-export const SAMPLE = { latin: "NASA MARS", kana: "アサノヴァ", more: "カセイ" };
+export const SAMPLE = { latin: "MARS ORBITER", kana: "アサノヴァ", more: "カセイ" };
 
 export const SAMPLES = {
   sampleSpace: `${SAMPLE.latin}\n${SAMPLE.kana} ${SAMPLE.more}`,
