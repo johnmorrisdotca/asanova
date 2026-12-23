@@ -1,49 +1,72 @@
-<p align="center"><a href="demo.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/asanova/v1.0.0/docs/images/thumbnail-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/v1.0.0/docs/images/thumbnail.png" alt="Asanova in Latin letters and kana" width="1200"></picture></a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/asanova/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/thumbnail-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/thumbnail.png" alt="Asanova in Latin letters and kana, in Regular and Bold" width="1200"></picture></a></p>
 
 <h1 align="center">Asanova <sub>アサノヴァ</sub></h1>
 
-<p align="center"><strong>A single-case companion to Microma JP for spacecraft lettering, planetary names and titles.</strong><br>
-Microma JP の姉妹書体で、欧文は大文字のみです。宇宙船の文字や惑星の名前、見出しに向いています。</p>
+<p align="center"><strong>A free, open-source display typeface for Latin and kana, inspired by NASA's 1975 lettering.</strong><br>
+Regular and Bold. A single-case companion to Microma JP for spacecraft lettering, planetary names and titles.</p>
+
+<p align="center" lang="ja"><strong>NASA の1975年の文字デザインから着想を得た、欧文とかなの無料のオープンソース書体です。</strong><br>標準と太字があります。欧文は大文字のみの、Microma JP の姉妹書体です。宇宙船の文字や惑星の名前、見出しに向いています。</p>
 
 <p align="center">A typeface for <strong>Space Program X (SPX)</strong> · <a href="https://github.com/johnmorrisdotca/wakusei-planets">Wakusei Planets</a> · <a href="https://github.com/johnmorrisdotca/hoshi-stars">Hoshi Stars</a> · <a href="https://github.com/johnmorrisdotca/chikyu-earth">Chikyu Earth</a> · <a href="https://github.com/johnmorrisdotca/uchusen-rockets">Uchusen Rockets</a></p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/asanova/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/asanova/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.npmjs.com/package/@johnmorrisdotca/asanova"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/asanova?color=2f5d4a"></a>
   <a href="./OFL.txt"><img alt="SIL Open Font License 1.1" src="https://img.shields.io/badge/licence-OFL_1.1-2f5d4a"></a>
   <img alt="TTF and WOFF2" src="https://img.shields.io/badge/fonts-TTF_%2B_WOFF2-3178c6">
 </p>
 
-<p align="center"><a href="demo.html"><strong>Type tester →</strong></a> · <a href="builder.html"><strong>Builder →</strong></a> · <a href="./specimens/Asanova-Regular-Card.png">Regular</a> · <a href="./specimens/Asanova-Bold-Card.png">Bold</a> · <a href="./docs/space.md">Space examples</a> · <a href="./CHANGELOG.md">Changes</a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/asanova/"><strong>Open the demo →</strong></a> · <a href="https://johnmorrisdotca.github.io/asanova/builder.html">Builder</a> · <a href="https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5">Embed page</a> · <a href="https://johnmorrisdotca.github.io/asanova/docs/">Docs</a></p>
 
-Download the ZIP from the [latest release](https://github.com/johnmorrisdotca/asanova/releases/latest), open `demo.html` and type in English or Japanese. Both weights respond together. The [label examples](examples/labels.html) show the same family at five sizes. Everything runs locally.
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/asanova/?lang=ja"><strong>デモを開く →</strong></a> · <a href="https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja">文字組みツール</a> · <a href="https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5">埋め込みページ</a> · <a href="https://johnmorrisdotca.github.io/asanova/docs/">ドキュメント</a></p>
 
-[最新リリース](https://github.com/johnmorrisdotca/asanova/releases/latest)の ZIP を展開して `demo.html` を開くと、英語や日本語を入力して試せます。入力した文字は、標準と太字の両方に反映されます。[ラベルの表示例](examples/labels.html)では、同じ書体を 5 種類の大きさで確認できます。すべて手元で動くので、ネット接続は要りません。
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-desk-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-desk.png" alt="The demo on a desk: a Download button above large editable lines of Asanova in Bold and Regular, with controls for weight, size and letter spacing" width="620"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-phone-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/docs/images/demo-phone.png" alt="The demo on a phone: the header, the Download button and large words in Asanova" width="200"></picture></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/v1.0.0/specimens/Asanova-Weights.png" width="900" alt="Asanova in both weights on three SPX ship names"></p>
+## About Asanova / Asanova について
 
-## Who it is for / こんな方に
+Asanova is inspired by NASA's 1975 logotype, the one people call “the worm”, designed by Richard Danne and Bruce Blackburn. Its letters are drawn as single strokes and its A has no crossbar. NASA retired it in 1992 and brought it back in 2020. Sources on nasa.gov: [the logotype's design](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf) and [its years in use](https://www.nasa.gov/history/symbols-of-nasa/).
 
-- **Designers** can compare the open A and the bends of ヨ in [Regular 400](specimens/Asanova-Regular-Card.png) and [Bold 700](specimens/Asanova-Bold-Card.png).
-- **Developers** can use either weight with a single CSS import. The package has no runtime dependencies.
-- **Type designers** can edit the centre lines and reproduce the desktop fonts, web fonts and proofs.
+Asanova は、NASA が1975年に作ったロゴ（通称「ワーム（worm）」）から着想を得た書体です。このロゴをデザインしたのは、リチャード・ダンとブルース・ブラックバーンです。文字は一筆書きのような線で描かれ、A には横棒がありません。NASA は1992年にこのロゴの使用をやめ、2020年にまた使い始めました。nasa.gov の出典（英語）は、[ロゴのデザイン](https://www.nasa.gov/wp-content/uploads/2025/09/appel-nasas-iconic-logotype-began-with-%E2%80%98shock-and-surprise-1.pdf)と[使われていた時期](https://www.nasa.gov/history/symbols-of-nasa/)です。
 
-- **デザイナーの方**は、横棒のない A やヨの曲がり方を[標準 400](specimens/Asanova-Regular-Card.png) と[太字 700](specimens/Asanova-Bold-Card.png) で見比べられます。
-- **開発者の方**は、CSS を 1 行読み込むだけで、どちらの太さも使えます。実行時に必要なほかのパッケージはありません。
-- **書体デザイナーの方**は、文字の中心線を編集して、デスクトップ用フォント、Web フォント、見本を作り直せます。
+That logotype is four letters. Asanova draws a whole alphabet, figures, symbols, hiragana and katakana in that spirit, in two weights. Every outline is original and nothing is traced. Asanova is not affiliated with or endorsed by NASA.
+
+もとのロゴは4文字だけです。Asanova はその雰囲気で、欧文、数字、記号、ひらがな、カタカナをひととおり描き、2つの太さをそろえました。輪郭はすべて独自に描いたもので、ほかの形をなぞっていません。Asanova は NASA とは関係がなく、NASA の推薦や承認も受けていません。
+
+Asanova is open source under the [SIL Open Font License 1.1](OFL.txt). It is free for personal and commercial work, and you may change it and share it under the same licence. The [centre lines](sources/build.py) and the build are in this repository.
+
+Asanova は、[SIL Open Font License 1.1](OFL.txt) で公開しているオープンソースの書体です。個人でも仕事でも無料で使えます。同じライセンスのもとで、変更して配ることもできます。[文字の中心線](sources/build.py)とビルドの仕組みは、このリポジトリにあります。
+
+## What comes with it / いっしょに使えるもの
+
+| | What it does / できること |
+|---|---|
+| [Demo / デモ](https://johnmorrisdotca.github.io/asanova/) | Type your own words and browse every character.<br>好きな言葉を打って試し、すべての収録文字を見られます。 |
+| [Builder / 文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html) | Set words, adjust the spacing and save SVG or PNG.<br>言葉を組んで間隔を調整し、SVG か PNG で保存できます。 |
+| Downloads / ダウンロード | [ZIP](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0.zip) · [Regular TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.ttf) · [Regular WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Regular.woff2) · [Bold TTF](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.ttf) · [Bold WOFF2](https://johnmorrisdotca.github.io/asanova/fonts/Asanova-Bold.woff2) · [PDF](https://github.com/johnmorrisdotca/asanova/releases/download/v1.0.0/Asanova-1.0.0-characters.pdf), from the latest release.<br>最新リリースの ZIP、4つのフォントファイル、収録文字の PDF です。 |
+| [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/asanova/embed.html?text=NASA%20MARS&paper=fffdf5) | A page made to sit in an iframe.<br>iframe に入れるためのページです。 |
+| [Docs / ドキュメント](https://johnmorrisdotca.github.io/asanova/docs/) | How to install, load and use the font.<br>入れ方、読み込み方、使い方を説明しています。 |
+| [npm](https://www.npmjs.com/package/@johnmorrisdotca/asanova) | Self-host the font in a web project.<br>ウェブ制作で、自分のサーバーからフォントを配れます。 |
+| [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) | A small open-source editor that opens this repository and edits its centre lines. Asanova's own work is in [moji-editor/](moji-editor).<br>このリポジトリを開いて、文字の中心線を編集できる小さなオープンソースのエディターです。Asanova の作業データは [moji-editor/](moji-editor) にあります。 |
+
+## Try it now, nothing to install / インストールせずに試す
+
+**[Type your own words](https://johnmorrisdotca.github.io/asanova/)** · **[Set a title and save it as SVG or PNG](https://johnmorrisdotca.github.io/asanova/builder.html)** · **[The demo in Japanese](https://johnmorrisdotca.github.io/asanova/?lang=ja)**
+
+**[好きな言葉を打ってみる](https://johnmorrisdotca.github.io/asanova/?lang=ja)** · **[見出しを組んで SVG か PNG で保存する](https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja)** · **[英語のデモ](https://johnmorrisdotca.github.io/asanova/?lang=en)**
+
+It works offline too: download the ZIP from the [latest release](https://github.com/johnmorrisdotca/asanova/releases/latest) and open `demo.html` or `builder.html`. The [label examples](examples/labels.html) show the same family at five sizes.
+
+ネット接続がなくても使えます。[最新リリース](https://github.com/johnmorrisdotca/asanova/releases/latest)の ZIP を展開して、`demo.html` か `builder.html` を開いてください。[ラベルの表示例](examples/labels.html)では、同じ書体を5種類の大きさで確認できます。
 
 ## Install / インストール
 
-**Desktop.** Install [Regular](fonts/Asanova-Regular.ttf) and [Bold](fonts/Asanova-Bold.ttf) together and select **Asanova**.
+**A web page, from a CDN.** One line, then use the family name.
 
-**パソコンで使う場合**は、[標準](fonts/Asanova-Regular.ttf)と[太字](fonts/Asanova-Bold.ttf)を両方インストールし、アプリのフォント一覧で **Asanova** を選びます。
-
-**Web page.** Copy `fonts/`, `index.css` and `OFL.txt` together.
-
-**ウェブページで使う場合**は、`fonts/`、`index.css`、`OFL.txt` を同じ場所に置きます。
+**ウェブページで CDN から使う場合**は、次の1行を入れて、フォント名を指定します。
 
 ```html
-<link rel="stylesheet" href="./index.css">
-<h1 style="font: 700 3rem Asanova, sans-serif">ASANOVA　アサノヴァ</h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/asanova@1/index.css">
+<h1 style="font: 700 3rem Asanova, sans-serif; font-synthesis: none">NASA MARS　アサノヴァ</h1>
 ```
 
 **npm.** Install the package and choose one import.
@@ -59,15 +82,35 @@ import "@johnmorrisdotca/asanova";
 // Or use only "@johnmorrisdotca/asanova/400.css" or "@johnmorrisdotca/asanova/700.css".
 ```
 
+**Your own server.** Copy `fonts/`, `index.css` and `OFL.txt` together.
+
+**自分のサーバーから配る場合**は、`fonts/`、`index.css`、`OFL.txt` を同じ場所に置きます。
+
+**Desktop.** Install [Regular](fonts/Asanova-Regular.ttf) and [Bold](fonts/Asanova-Bold.ttf) together and select **Asanova**.
+
+**パソコンで使う場合**は、[標準](fonts/Asanova-Regular.ttf)と[太字](fonts/Asanova-Bold.ttf)を両方インストールし、アプリのフォント一覧で **Asanova** を選びます。
+
 The package also has `metadata.json`, `unicode.json`, the four font files and type declarations for the stylesheets. Set `font-synthesis: none` to prevent false italics and weights.
 
 パッケージには `metadata.json`、`unicode.json`、四つのフォントファイル、CSS 用の型定義も入っています。`font-synthesis: none` を指定すると、ブラウザーが斜体や太字を自動で作るのを防げます。
 
+<p align="center"><img src="https://raw.githubusercontent.com/johnmorrisdotca/asanova/main/specimens/Asanova-Weights.png" width="900" alt="Asanova in both weights on three SPX ship names"></p>
+
+## Who it is for / こんな方に
+
+- **Designers** can compare the open A and the bends of ヨ in [Regular 400](specimens/Asanova-Regular-Card.png) and [Bold 700](specimens/Asanova-Bold-Card.png).
+- **Developers** can use either weight with a single CSS import. The package has no runtime dependencies.
+- **Type designers** can edit the centre lines and reproduce the desktop fonts, web fonts and proofs.
+
+- **デザイナーの方**は、横棒のない A やヨの曲がり方を[標準 400](specimens/Asanova-Regular-Card.png) と[太字 700](specimens/Asanova-Bold-Card.png) で見比べられます。
+- **開発者の方**は、CSS を 1 行読み込むだけで、どちらの太さも使えます。実行時に必要なほかのパッケージはありません。
+- **書体デザイナーの方**は、文字の中心線を編集して、デスクトップ用フォント、Web フォント、見本を作り直せます。
+
 ## Builder / 文字組みツール
 
-Open `builder.html`, type your own words and set them. Choose the weight and size, and adjust letter spacing, word spacing, line spacing, kerning, alignment and colours. Save the result as SVG or PNG, and copy the CSS or HTML. You can download the font files here too. The letters in the SVG are outlines, so they look the same without the font installed. The settings stay in the page URL. Everything runs locally.
+Open the [builder](https://johnmorrisdotca.github.io/asanova/builder.html), or `builder.html` from the ZIP, type your own words and set them. Choose the weight and size, and adjust letter spacing, word spacing, line spacing, kerning, alignment and colours. Save the result as SVG or PNG, and copy the CSS or HTML. You can download the font files here too. The letters in the SVG are outlines, so they look the same without the font installed. The settings stay in the page URL. Everything runs locally.
 
-`builder.html` を開くと、好きな言葉を入力して組めます。太さと大きさを選び、文字の間隔、単語の間隔、行の間隔、カーニング、行揃え、色を調整できます。できあがりは SVG か PNG で保存でき、CSS や HTML もコピーできます。フォントファイルもここからダウンロードできます。SVG の文字は輪郭データなので、フォントが入っていなくても同じ形で表示されます。設定はページの URL に残ります。すべて手元で動きます。
+[文字組みツール](https://johnmorrisdotca.github.io/asanova/builder.html?lang=ja)か、ZIP の中の `builder.html` を開くと、好きな言葉を入力して組めます。太さと大きさを選び、文字の間隔、単語の間隔、行の間隔、カーニング、行揃え、色を調整できます。できあがりは SVG か PNG で保存でき、CSS や HTML もコピーできます。フォントファイルもここからダウンロードできます。SVG の文字は輪郭データなので、フォントが入っていなくても同じ形で表示されます。設定はページの URL に残ります。すべて手元で動きます。
 
 ## Coverage / 収録文字
 
@@ -101,14 +144,157 @@ Copyright 2026 The Asanova Project Authors. The fonts and their source are under
 
 フォントとソースのライセンスは SIL Open Font License 1.1 です。フォントを配るときは [OFL.txt](OFL.txt) を一緒に入れてください。予約フォント名はありません。
 
+<a id="the-name"></a>
+
 ## The name / 名前
 
 Asanova joins Japanese *asa* (朝, morning) with *nova*.
 
 日本語の「朝（あさ）」と、新星を意味する nova を組み合わせた名前です。日本語では「アサノヴァ」と書きます。
 
-## The family / 仲間のパッケージ
+## Sister font / 姉妹書体
 
 [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) is the sister font, with capitals, lowercase letters and kana. Use Microma JP for mixed-case labels and Asanova for short titles. See the [Space Program X examples](docs/space.md) for choosing, loading and fallback.
 
 [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) は、大文字・小文字・かながそろった姉妹書体です。小文字も使うラベルには Microma JP、短い見出しには Asanova が向いています。選び方と読み込み方は[Space Program X での使用例](docs/space.md)にあります。
+
+## The family / ファミリー
+
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Asanova is one of forty-seven packages, each made for the same site, each at
+[github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Asanova is under OFL 1.1; the others are MIT unless they say otherwise.
+
+Asanova は、同じサイトのために作られた 47 個のパッケージの一つです。どのパッケージも上の2か所のいずれかにあり、Asanova のライセンスは OFL 1.1 です。ほかは、特に書かれていなければ MIT ライセンスです。
+
+**Games — board / ボードゲーム**
+
+- [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
+  ドミノと Mexican Train。
+- [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
+  駒の階級を隠して遊ぶ戦略ゲーム。
+- [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games, one engine.
+  アブストラクトなボードゲームを一つのエンジンで。
+- [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
+  バックギャモンとその派生ルール。
+- [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): world conquest on a real map.
+  実際の地図で世界を征服。
+
+**Games — cards & tiles / カードと牌のゲーム**
+
+- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札), [demo](https://johnmorrisdotca.github.io/fuda-cards/): collectible card frames.
+  コレクション用のカード枠。
+- [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) (一つ), [demo](https://johnmorrisdotca.github.io/hitotsu/): a colour-card shedding game.
+  色つきのカードを出し切るゲーム。
+- [Jarajara](https://github.com/johnmorrisdotca/jarajara) (ジャラジャラ), [demo](https://johnmorrisdotca.github.io/jarajara/): mahjong tiles as SVG.
+  SVG の麻雀牌。
+- [Kumimoji](https://github.com/johnmorrisdotca/kumimoji) (組み文字), [demo](https://johnmorrisdotca.github.io/kumimoji/): a crossword tile race.
+  文字タイルをクロスワードのように並べて速さを競うゲーム。
+- [Toranpu](https://github.com/johnmorrisdotca/toranpu) (トランプ), [demo](https://johnmorrisdotca.github.io/toranpu/): playing cards and solitaires.
+  トランプとソリティア。
+
+**Games — puzzles / パズルゲーム**
+
+- [Houseki](https://github.com/johnmorrisdotca/houseki) (宝石), [demo](https://johnmorrisdotca.github.io/houseki/): gem matching puzzles.
+  宝石をそろえるパズル。
+- [Jirai](https://github.com/johnmorrisdotca/jirai) (地雷), [demo](https://johnmorrisdotca.github.io/jirai/): minesweeper with no guessing.
+  当てずっぽうに頼らず解けるマインスイーパー。
+- [Karakuri](https://github.com/johnmorrisdotca/karakuri) (からくり), [demo](https://johnmorrisdotca.github.io/karakuri/): eight hyper-casual puzzles.
+  手軽に遊べる8種類のパズル。
+- [Kazu](https://github.com/johnmorrisdotca/kazu) (数), [demo](https://johnmorrisdotca.github.io/kazu/): Sudoku and other number puzzles.
+  数独などの数字パズル。
+- [Kyuubu](https://github.com/johnmorrisdotca/kyuubu) (キューブ), [demo](https://johnmorrisdotca.github.io/kyuubu/): a turning cube, 2×2 to 7×7.
+  回して遊ぶキューブ（2×2〜7×7）。
+- [Meikyuu](https://github.com/johnmorrisdotca/meikyuu) (迷宮), [demo](https://johnmorrisdotca.github.io/meikyuu/): mazes on many grids.
+  さまざまな形のマスで作る迷路。
+- [Suido](https://github.com/johnmorrisdotca/suido) (水道), [demo](https://johnmorrisdotca.github.io/suido/): a pipe puzzle.
+  パイプをつなぐパズル。
+- [Tobiishi](https://github.com/johnmorrisdotca/tobiishi) (飛び石), [demo](https://johnmorrisdotca.github.io/tobiishi/): peg solitaire.
+  ペグ・ソリティア。
+- [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) (繋ぎ), [demo](https://johnmorrisdotca.github.io/tsunagi/): a line-joining logic puzzle.
+  線をつなぐ論理パズル。
+
+**Games — dice & random / ダイスと乱数**
+
+- [Korokoro](https://github.com/johnmorrisdotca/korokoro) (コロコロ), [demo](https://johnmorrisdotca.github.io/korokoro/): dice and their odds.
+  ダイスと出目の確率。
+- [Tane](https://github.com/johnmorrisdotca/tane) (種), [demo](https://johnmorrisdotca.github.io/tane/): seeded random numbers.
+  シード値で再現できる乱数。
+
+**Language / ことばと文字**
+
+- [Bushu](https://github.com/johnmorrisdotca/bushu) (部首), [demo](https://johnmorrisdotca.github.io/bushu/): find a kanji by its parts.
+  漢字を部分から探す。
+- [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し), [demo](https://johnmorrisdotca.github.io/hikidashi/): small Japanese text tools.
+  日本語の文章に使える小さなツール。
+- [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
+  日本語の単語と漢字。
+- [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
+  単語リストとことば遊びのルール。
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り), [demo](https://johnmorrisdotca.github.io/nanori/): Japanese names for test data.
+  テストデータ用の日本人の名前。
+
+**Space Program X**
+
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
+  線画の地球儀。
+- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星), [demo](https://johnmorrisdotca.github.io/hoshi-stars/): stars, constellations and sky maps.
+  恒星、星座、星図。
+- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船), [demo](https://johnmorrisdotca.github.io/uchusen-rockets/): rockets as drawings and 3D.
+  ロケットの図と3D表示。
+- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星), [demo](https://johnmorrisdotca.github.io/wakusei-planets/): the Sun, planets and moons.
+  太陽、惑星、衛星。
+
+**Geography & data / 地理とデータ**
+
+- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): addresses in seven countries.
+  7か国の住所。
+- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
+  世界と各地域の地図。
+- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computers, phones and consoles, drawn.
+  コンピューター、携帯電話、ゲーム機の図。
+- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+  SVG の旗。
+- [Kinshu](https://github.com/johnmorrisdotca/kinshu) (金種), [demo](https://johnmorrisdotca.github.io/kinshu/): currencies, cash and exchange rates.
+  通貨、現金、為替レート。
+- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and months as SVG.
+  SVG のカレンダーアイコンと月間カレンダー。
+- [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
+  国とその地域。
+
+**Sports / スポーツ**
+
+- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
+  SVG のスポーツのエンブレムと用具。
+- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
+  縮尺どおりに描いたスポーツ会場。
+- [Meigen Sports](https://github.com/johnmorrisdotca/meigen-sports) (名言), [demo](https://johnmorrisdotca.github.io/meigen-sports/): sports quotations and history.
+  スポーツの名言と歴史。
+- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
+  スポーツのジャージーとユニフォーム一式を SVG で。
+- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
+  SVG のトーナメント表。
+
+**Emblems & heraldry / 紋章と図案**
+
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋), [demo](https://johnmorrisdotca.github.io/kamon-crests/): Japanese family crests as SVG.
+  日本の家紋を SVG で。
+
+**Fonts / フォント**
+
+- [Asanova](https://github.com/johnmorrisdotca/asanova) (アサノヴァ), [demo](https://johnmorrisdotca.github.io/asanova/): a single-case Latin and kana display font.
+  欧文大文字とかなの見出し用書体。
+- [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ): a wide Latin and kana display font.
+  横長の欧文・かな書体。
+
+**Developer tools / 開発ツール**
+
+- [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ), [demo](https://spxis.github.io/rest-in-pieces/): seeded test data and REST APIs.
+  シード値で再現できるテストデータと REST API。
+- [SumiLabu Client](https://github.com/johnmorrisdotca/sumilabu-client) (スミラブ・クライアント), [demo](https://johnmorrisdotca.github.io/sumilabu-client/): ticket and telemetry client.
+  チケットとテレメトリーのクライアント。
+
+
+**This package is Asanova.** The demos of all forty-seven share one header and footer, so each links the rest.
+
+**このパッケージは Asanova です。** 47 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
+<!-- family:end -->

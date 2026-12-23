@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Added a demo site with large editable type, every character with a search, downloads, the builder and an embed page. The builder's starting text now keeps NASA beside another word.
+- デモサイトを追加しました。大きな文字を打って試せるほか、収録文字の検索、ダウンロード、文字組みツール、埋め込みページがあります。文字組みツールの最初の文字は、NASA がほかの言葉と並ぶ形にしました。
+
 ## [1.0.0] - 2026-12-23
 
 - Prepared Asanova Regular and Bold for desktop and web use. Both weights cover Latin, kana and 881 Unicode code points in total. The package includes a local type tester and individual weight stylesheets.
