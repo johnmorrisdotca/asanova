@@ -79,13 +79,89 @@ function reset() {
 }
 byId("reset").addEventListener("click", reset);
 
+// Saving a line: the words as the box breaks them, in its weight, size, spacing and colours.
+function screenLines(box) {
+  const style = getComputedStyle(box);
+  const mirror = element("div", { textContent: box.value });
+  for (const name of ["font", "letterSpacing", "fontKerning", "textRendering"]) mirror.style[name] = style[name];
+  Object.assign(mirror.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre-wrap", overflowWrap: "break-word", width: `${box.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight)}px` });
+  box.after(mirror);
+  const range = document.createRange();
+  let lines = "";
+  let at = 0;
+  let top;
+  for (const c of box.value) {
+    range.setStart(mirror.firstChild, at);
+    at += c.length;
+    range.setEnd(mirror.firstChild, at);
+    const rect = c === "\n" ? undefined : [...range.getClientRects()].at(-1);
+    if (rect && top !== undefined && rect.top > top + rect.height / 2) lines += "\n";
+    top = c === "\n" ? undefined : (rect?.top ?? top);
+    lines += c;
+  }
+  mirror.remove();
+  return lines;
+}
+// The outlines are large, so they are fetched at the first save and kept.
+let outlines;
+const fetchOutlines = () =>
+  (outlines ??= new Promise((done, fail) => {
+    const script = element("script", { src: "builder-data.js" });
+    script.onload = done;
+    script.onerror = () => {
+      script.remove();
+      outlines = undefined;
+      fail();
+    };
+    document.head.append(script);
+  }));
+async function saveLine(box, kind, status) {
+  const words = box.value;
+  const paperNow = byId("type").dataset.paper;
+  const look = {
+    text: screenLines(box),
+    weight: box.dataset.weight,
+    size: Number(size.value),
+    letter: Number(spacing.value),
+    word: 0,
+    line: 1.2,
+    kern: "on",
+    align: "left",
+    ink: paperNow === "dark" ? "fffdf5" : "101d29",
+    paper: { light: "fffdf5", dark: "101d29", none: "none" }[paperNow],
+  };
+  status.textContent = "";
+  write(boxes[0].value);
+  try {
+    await fetchOutlines();
+  } catch {
+    byId("missing").textContent = language.word("saveFailed");
+    return;
+  }
+  const art = compose(look);
+  const blob = kind === "svg" ? new Blob([markup(art, words)], { type: "image/svg+xml" }) : kind === "pdf" ? pdf(art, words) : await picture(art, 2);
+  if (blob === null) {
+    byId("missing").textContent = language.word("tooLarge");
+    return;
+  }
+  save(blob, `${saveName(look.weight, words)}.${kind}`);
+  status.textContent = language.word("saved");
+}
+for (const button of document.querySelectorAll("[data-save]")) {
+  button.addEventListener("click", () => {
+    const line = button.closest(".type-line");
+    saveLine(line.querySelector("textarea"), button.dataset.save, line.querySelector(".saved"));
+  });
+}
+
 // The characters: a grid with a search, and the chosen one large in both weights.
 const grid = byId("grid");
 const search = byId("search");
 const code = (point) => `U+${point.toString(16).toUpperCase().padStart(4, "0")}`;
 const shown = (point) => {
   const text = String.fromCodePoint(point);
-  return /\p{M}/u.test(text) ? `◌${text}` : /\s/u.test(text) ? "␣" : text;
+  // A combining mark stands on a blank of its own script: the font has no dotted circle.
+  return /\p{M}/u.test(text) ? `${point === 0x3099 || point === 0x309a ? "\u3000" : "\u00a0"}${text}` : /\s/u.test(text) ? "␣" : text;
 };
 let group = "all";
 let chosen = 65;
