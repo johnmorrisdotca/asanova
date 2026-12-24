@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
 - Moved the voicing marks ゛ and ゜ of every kana, in Regular and Bold. Each one now sits close to the upper right of its own letter instead of floating above the line, and is a little larger. Many voiced kana are wider than in 1.0.0, so check the line breaks of text you have already set.
 - 標準と太字の両方で、すべてのかなの濁点（゛）と半濁点（゜）の位置を直しました。これまで行より上に浮いていた濁点と半濁点は、それぞれの文字の右上近くに付くようになり、少し大きくもなりました。濁点・半濁点付きのかなは、1.0.0 より幅が広くなったものが多いので、すでに組んだ文章は改行の位置を確かめてください。
 - Added a demo site with large editable type, every character with a search, downloads, the builder and an embed page. The builder now starts with MARS ORBITER.

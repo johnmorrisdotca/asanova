@@ -1,6 +1,6 @@
 {
   "family": "Asanova",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "display",
   "license": "OFL-1.1",
   "weights": [
@@ -17,7 +17,7 @@
     "400": {
       "woff2": {
         "path": "fonts/Asanova-Regular.woff2",
-        "bytes": 32892
+        "bytes": 32872
       },
       "ttf": {
         "path": "fonts/Asanova-Regular.ttf",
@@ -27,7 +27,7 @@
     "700": {
       "woff2": {
         "path": "fonts/Asanova-Bold.woff2",
-        "bytes": 33092
+        "bytes": 33048
       },
       "ttf": {
         "path": "fonts/Asanova-Bold.ttf",

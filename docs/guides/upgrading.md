@@ -5,7 +5,7 @@ order: 1
 description: What a version number tells you, and how to move to a new one.
 ---
 
-The first release is 1.0.0, so there is nothing to move from yet. Each later change is listed in the [changelog](../../CHANGELOG.md).
+From 1.0.0 to 1.1.0, the voicing marks ゛ and ゜ have moved and many voiced kana are wider, so check the line breaks of text you have already set. Nothing else needs changing. Every change is listed in the [changelog](../../CHANGELOG.md).
 
 ## What the number means
 
