@@ -5,11 +5,11 @@ order: 1
 description: ZIP、4 つのフォントファイル、文字一覧の PDF、npm パッケージ、CDN のアドレス。
 ---
 
-すべて無料です。現在のバージョンは 1.1.0 です。[最新リリースのページ](https://github.com/johnmorrisdotca/asanova/releases/latest)に、すべてのファイルがあります。
+すべて無料です。現在のバージョンは 1.2.0 です。[最新リリースのページ](https://github.com/johnmorrisdotca/asanova/releases/latest)に、すべてのファイルがあります。
 
 ## ZIP
 
-[Asanova-1.1.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.1.0/Asanova-1.1.0.zip) には、両方の太さの TTF と WOFF2、CSS、ライセンス、そしてオフラインで使える 2 つのページが入っています。`demo.html` では好きな言葉を試せます。`builder.html` では文字を組んで、SVG、PNG、PDF で保存できます。
+[Asanova-1.2.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.2.0/Asanova-1.2.0.zip) には、両方の太さの TTF と WOFF2、CSS、ライセンス、そしてオフラインで使える 2 つのページが入っています。`demo.html` では好きな言葉を試せます。`builder.html` では文字を組んで、SVG、PNG、PDF で保存できます。
 
 ## 4 つのフォントファイル
 
@@ -24,7 +24,7 @@ description: ZIP、4 つのフォントファイル、文字一覧の PDF、npm 
 
 ## 文字の一覧
 
-[Asanova-1.1.0-characters.pdf](https://github.com/johnmorrisdotca/asanova/releases/download/v1.1.0/Asanova-1.1.0-characters.pdf) で、文字の形を確認できます。
+[Asanova-1.2.0-characters.pdf](https://github.com/johnmorrisdotca/asanova/releases/download/v1.2.0/Asanova-1.2.0-characters.pdf) で、文字の形を確認できます。
 
 ## npm
 

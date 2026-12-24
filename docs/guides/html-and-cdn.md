@@ -23,7 +23,7 @@ description: Load Asanova with a link tag from jsDelivr, or serve the files your
 </html>
 ```
 
-`@1` follows every 1.x release. Write `@1.1.0` to stay on one version.
+`@1` follows every 1.x release. Write `@1.2.0` to stay on one version.
 
 ## From your own server
 

@@ -5,7 +5,7 @@ order: 1
 description: What a version number tells you, and how to move to a new one.
 ---
 
-From 1.0.0 to 1.1.0, the voicing marks ゛ and ゜ have moved and many voiced kana are wider, so check the line breaks of text you have already set. Nothing else needs changing. Every change is listed in the [changelog](../../CHANGELOG.md).
+From 1.1.0 to 1.2.0, the kana are as thick as the Roman letters and most are wider, so check the line breaks of text you have already set. From 1.0.0 to 1.1.0, the voicing marks ゛ and ゜ moved and many voiced kana became wider. Nothing else needs changing. Every change is listed in the [changelog](../../CHANGELOG.md).
 
 ## What the number means
 
