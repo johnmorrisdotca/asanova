@@ -698,13 +698,13 @@ def extra_kana():
             path = stroke(kata()[base], SMALL.get(ch, 170)).transform(0.76, 0, 0, 0.76, 0, 167)
         register(ch, path, 50)
     # The historic digraphs pair two narrow forms in one em.
-    for c, seq in [("ヿ", "コト"), ("ゟ", "より")]:
+    for c, seq, across in [("ヿ", "コト", 487 if BOLD else 473), ("ゟ", "より", 473)]:
         p, q = [drawings[chars[ch]][0] for ch in seq]
         register(
             c,
             merge(
                 p.transform(0.62, 0, 0, -1, 0, 700),
-                q.transform(0.62, 0, 0, -1, 487 if BOLD else 473, 700),
+                q.transform(0.62, 0, 0, -1, across, 700),
             ),
             49,
             1000,
