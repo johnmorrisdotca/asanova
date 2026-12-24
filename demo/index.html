@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="400.css" />
+    <link rel="stylesheet" href="700.css" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header--><!--frame:header-->
+
+      <section class="fam-panels stage" id="stage" aria-labelledby="stage-h">
+        <div class="fam-panel">
+          <h2 id="stage-h" class="fam-sr" data-say="stage"></h2>
+          <div class="fam-actions">
+            <a class="fam-button" data-primary="true" href="{{ZIP}}" data-say="download" data-testid="download"></a>
+            <a class="fam-button" href="#downloads" data-say="allFiles"></a>
+            <span class="fam-muted" data-say="free"></span>
+          </div>
+          <div class="type" id="type">
+            <div class="type-line" data-weight="700">
+              <div class="type-head">
+                <label class="fam-label" for="type-bold"><span data-say="bold"></span> 700</label>
+                <div class="fam-row save" role="group" data-say-label="saveBold">
+                  <span class="save-word">
+                    <output class="fam-fine saved" data-testid="saved-bold"></output>
+                    <span class="fam-label" data-say="save"></span>
+                  </span>
+                  <button type="button" class="fam-button" data-save="png" disabled>PNG</button>
+                  <button type="button" class="fam-button" data-save="svg" disabled>SVG</button>
+                  <button type="button" class="fam-button" data-save="pdf" disabled>PDF</button>
+                </div>
+              </div>
+              <textarea id="type-bold" class="big" data-weight="700" rows="2" spellcheck="false" data-say-label="typeBold" data-testid="type-bold"></textarea>
+            </div>
+            <div class="type-line" data-weight="400">
+              <div class="type-head">
+                <label class="fam-label" for="type-regular"><span data-say="regular"></span> 400</label>
+                <div class="fam-row save" role="group" data-say-label="saveRegular">
+                  <span class="save-word">
+                    <output class="fam-fine saved" data-testid="saved-regular"></output>
+                    <span class="fam-label" data-say="save"></span>
+                  </span>
+                  <button type="button" class="fam-button" data-save="png" disabled>PNG</button>
+                  <button type="button" class="fam-button" data-save="svg" disabled>SVG</button>
+                  <button type="button" class="fam-button" data-save="pdf" disabled>PDF</button>
+                </div>
+              </div>
+              <textarea id="type-regular" class="big" data-weight="400" rows="2" spellcheck="false" data-say-label="typeRegular" data-testid="type-regular"></textarea>
+            </div>
+          </div>
+          <p class="fam-fine missing" id="missing" role="status" data-testid="missing"></p>
+          <div class="controls">
+            <div class="fam-row">
+              <span class="fam-label" data-say="weight"></span>
+              <div class="fam-seg" role="group" data-say-label="weight" data-choice="show">
+                <button type="button" data-value="both" aria-pressed="true" data-say="both"></button>
+                <button type="button" data-value="400" aria-pressed="false" data-say="regular"></button>
+                <button type="button" data-value="700" aria-pressed="false" data-say="bold"></button>
+              </div>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" data-say="paper"></span>
+              <div class="fam-seg" role="group" data-say-label="paper" data-choice="paper">
+                <button type="button" data-value="light" aria-pressed="false" data-say="light"></button>
+                <button type="button" data-value="dark" aria-pressed="false" data-say="dark"></button>
+                <button type="button" data-value="none" aria-pressed="false" data-say="paperNone"></button>
+              </div>
+            </div>
+            <label class="fam-row range"><span class="fam-label" data-say="size"></span><input type="range" id="size" min="24" max="160" step="1" /><output id="size-out"></output></label>
+            <label class="fam-row range"><span class="fam-label" data-say="spacing"></span><input type="range" id="spacing" min="-50" max="300" step="5" /><output id="spacing-out"></output></label>
+            <div class="fam-row">
+              <span class="fam-label" data-say="samples"></span>
+              <div class="fam-actions" id="samples" role="group" data-say-label="samples"></div>
+              <button type="button" class="fam-button" id="reset" data-say="reset" disabled></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="characters" aria-labelledby="characters-h">
+        <h2 id="characters-h" data-heading="characters"></h2>
+        <p data-say="charactersLede"></p>
+        <div class="chars">
+          <div class="chars-list">
+            <div class="fam-row">
+              <input type="search" class="fam-field" id="search" autocomplete="off" spellcheck="false" data-say-label="search" data-say-placeholder="searchHint" />
+              <div class="fam-seg" role="group" data-say-label="characters" data-choice="group">
+                <button type="button" data-value="all" aria-pressed="true" data-say="groupAll"></button>
+                <button type="button" data-value="latin" aria-pressed="false" data-say="groupLatin"></button>
+                <button type="button" data-value="signs" aria-pressed="false" data-say="groupSigns"></button>
+                <button type="button" data-value="hiragana" aria-pressed="false" data-say="groupHiragana"></button>
+                <button type="button" data-value="katakana" aria-pressed="false" data-say="groupKatakana"></button>
+              </div>
+              <output id="count" class="fam-muted" data-testid="count"></output>
+            </div>
+            <div class="grid-box">
+              <div class="grid" id="grid" data-testid="grid"></div>
+              <p class="fam-empty" id="none" data-say="none" hidden></p>
+            </div>
+          </div>
+          <div class="chosen fam-panels" role="group" data-say-label="chosen" data-testid="chosen">
+            <div class="fam-panel">
+              <div class="chosen-pair" aria-hidden="true"><span id="chosen-400"></span><span id="chosen-700"></span></div>
+              <p class="chosen-name"><span id="chosen-char" data-testid="chosen-char"></span> <code id="chosen-code" data-testid="chosen-code"></code></p>
+              <div class="fam-actions"><button type="button" class="fam-button" id="copy" data-say="copy"></button><output id="copied"></output></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="downloads" aria-labelledby="downloads-h">
+        <h2 id="downloads-h" data-heading="downloads"></h2>
+        <p data-say="downloadsLede"></p>
+        <div class="fam-actions files">
+          <a class="fam-button" data-primary="true" href="{{ZIP}}" data-say="zip"></a>
+          <a class="fam-button" href="fonts/Asanova-Regular.ttf" download>Regular TTF</a>
+          <a class="fam-button" href="fonts/Asanova-Regular.woff2" download>Regular WOFF2</a>
+          <a class="fam-button" href="fonts/Asanova-Bold.ttf" download>Bold TTF</a>
+          <a class="fam-button" href="fonts/Asanova-Bold.woff2" download>Bold WOFF2</a>
+          <a class="fam-button" href="{{PDF}}" data-say="pdf"></a>
+          <a class="fam-button" href="OFL.txt" data-say="licenceFile"></a>
+          <a class="fam-button" href="{{RELEASE}}" data-say="release"></a>
+        </div>
+      </section>
+
+      <section class="more" id="about" aria-labelledby="about-h">
+        <h2 id="about-h" data-heading="about"></h2>
+        <p data-say="aboutNasa"></p>
+        <p data-say="aboutOurs"></p>
+        <p class="fam-fine"><span data-say="sources"></span> <a href="{{NASA_DESIGN}}" data-say="sourceDesign"></a> · <a href="{{NASA_HISTORY}}" data-say="sourceHistory"></a></p>
+        <p data-say="aboutOpen"></p>
+        <h3 data-heading="comes"></h3>
+        <dl class="comes">
+          <div><dt><a href="./" data-say="pageDemo"></a></dt><dd data-say="comesDemo"></dd></div>
+          <div><dt><a href="builder.html" data-say="pageBuilder"></a></dt><dd data-say="comesBuilder"></dd></div>
+          <div><dt><a href="#downloads" data-say="downloads"></a></dt><dd data-say="comesDownloads"></dd></div>
+          <div><dt><a href="{{EMBED}}" data-say="pageEmbed"></a></dt><dd data-say="comesEmbed"></dd></div>
+          <div><dt><a href="docs/" data-say="pageDocs"></a></dt><dd data-say="comesDocs"></dd></div>
+          <div><dt><a href="https://www.npmjs.com/package/@johnmorrisdotca/asanova">npm</a></dt><dd data-say="comesNpm"></dd></div>
+          <div><dt><a href="{{EDITOR}}" data-say="pageEditor"></a></dt><dd data-say="comesEditor"></dd></div>
+        </dl>
+      </section>
+
+      <section class="more" id="embed" aria-labelledby="embed-h">
+        <h2 id="embed-h" class="fam-sr" data-say="pageEmbed"></h2>
+        <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" docs-href="docs/" sizes="32 48 72 96" size="48" aspect="0.6"></kazoku-embed-panel>
+      </section>
+
+      <!--frame:credits-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
+    </main>
+    <script type="application/json" id="characters-data">{{CHARACTERS}}</script>
+    <!--family:script-->
+    <script src="type-save.js"></script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

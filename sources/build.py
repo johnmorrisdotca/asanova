@@ -327,26 +327,50 @@ def kana():
             if BOLD:
                 path=path.transform(1.055,0,0,1)
             register(small, path.transform(0.76, 0, 0, 0.76, 0, 165), 57)
-    # Voicing marks occupy the narrow strip above the cap line.
-    daku = stroke("M-224 -145 L-187 -42 M-93 -145 L-56 -42" if BOLD else "M-198 -145 L-161 -42 M-88 -145 L-51 -42", 71)
-    handa = ellipse(-97, -103, 69, 54)
+    voiced()
+
+
+# Where the voicing mark of each kana sits, the same in both weights: how far
+# its right edge passes the right edge of the letter, and its top below the
+# cap line. Each is as low and as near as its letter lets it be.
+VOICING = {
+    "か": (168, -45), "き": (204, -15), "く": (262, -40), "け": (168, -105), "こ": (232, -55),
+    "さ": (-30, -145), "し": (-24, 0), "す": (52, -155), "せ": (156, -115), "そ": (200, -40),
+    "た": (-24, 0), "ち": (220, -40), "つ": (40, -85), "て": (262, -65), "と": (-24, -115),
+    "は": (232, -30), "ひ": (132, -60), "ふ": (12, -5), "へ": (-20, 0), "ほ": (232, 0),
+    "う": (144, -35), "ゝ": (44, -35),
+    "カ": (-24, -110), "キ": (-24, -105), "ク": (200, -115), "ケ": (-24, -120), "コ": (184, -100),
+    "サ": (184, -100), "シ": (-24, -45), "ス": (152, -25), "セ": (-24, -125), "ソ": (266, -110),
+    "タ": (200, -115), "チ": (188, -20), "ツ": (258, -100), "テ": (236, -40), "ト": (-24, 0),
+    "ハ": (84, -20), "ヒ": (200, -60), "フ": (248, -65), "ヘ": (-8, 0), "ホ": (216, -25),
+    "ウ": (92, -122), "ワ": (176, -120), "ヰ": (216, -75), "ヱ": (212, -95), "ヲ": (215, -80), "ヽ": (36, -30),
+}
+
+
+def voiced():
+    # Both marks are drawn with their right edge at 0 and their top at 0.
+    second = 136 if BOLD else 128
+    daku = stroke(f"M0 0 L46 140 M{second} 0 L{second + 46} 140", 74)
+    handa = ellipse(0, 0, 82 if BOLD else 76, 60 if BOLD else 58)
+    daku, handa = [m.transform(1, 0, 0, 1, -m.bounds[2], -m.bounds[1]) for m in (daku, handa)]
     for cp in range(0x3041, 0x3100):
         c = chr(cp)
         dec = ud.normalize("NFD", c)
         if len(dec) == 2 and dec[0] in chars and dec[1] in "゙゚":
             base, width = drawings[chars[dec[0]]]
             base = base.transform(1, 0, 0, -1, 0, CAP)
-            mark = daku if dec[1] == "゙" else handa
-            left = base.bounds[0]
-            mark = mark.transform(1, 0, 0, 1, width - 5, -42)
-            register(c, merge(base, mark), round(left), width)
+            left, _, right, _ = base.bounds
+            past, top = VOICING[dec[0]]
+            mark = (daku if dec[1] == "゙" else handa).transform(1, 0, 0, 1, right + past, top)
+            register(c, merge(base, mark), round(left), max(width, round(right + past + 36)))
+    # A mark on its own stands at the cap line. The combining forms wait above
+    # it, clear of any letter that has no drawing of its own with the mark.
     for ch, mark in [("゙", daku), ("゚", handa), ("゛", daku), ("゜", handa)]:
         if ud.combining(ch):
-            register(
-                ch, mark.transform(1, 0, 0, 1, 0, -42), round(mark.bounds[0]) - 5, 0
-            )
+            mark = mark.transform(1, 0, 0, 1, -5, -42 - mark.bounds[3])
+            register(ch, mark, round(mark.bounds[0]), 0)
         else:
-            register(ch, mark.transform(1, 0, 0, 1, 0, 196), 44)
+            register(ch, mark, 44)
 
 
 def hira():
@@ -936,6 +960,7 @@ def build(style):
     font.setupMaxp()
     features(font.font)
     font.font["head"].macStyle=int(BOLD)
+    font.font["head"].fontRevision = float(package_version().rpartition(".")[0])
     font.font.recalcTimestamp = False
     font.font["head"].created = font.font["head"].modified = 3850070400
     filename = ROOT / "fonts" / f"Asanova-{style}"

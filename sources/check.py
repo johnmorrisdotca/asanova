@@ -26,6 +26,7 @@ def check(path, weight, style):
     assert font["name"].getDebugName(2) == style
     assert font["name"].getDebugName(6) == "Asanova-" + style
     assert font["name"].getDebugName(5) == "Version " + package_version()
+    assert abs(font["head"].fontRevision - float(package_version().rpartition(".")[0])) < 1 / 65536
     assert font["OS/2"].usWeightClass == weight
     assert font["OS/2"].fsType == 0, "the licence allows embedding"
     assert font["OS/2"].achVendID == "NONE"

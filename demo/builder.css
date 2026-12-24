@@ -1,0 +1,32 @@
+/* The builder's layout inside the family's page. Its controls take their look from family.css; builder.html keeps its own for offline use. */
+.asa-builder { margin-top: 12px; padding: 14px; }
+.asa-main { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "words preview" "controls preview" "controls save" "controls code"; gap: 10px 28px; }
+.asa-main > * { min-width: 0; }
+.words { grid-area: words; } .preview { grid-area: preview; } .controls { grid-area: controls; } .save { grid-area: save; } .code { grid-area: code; }
+@media (max-width: 820px) { .asa-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "words" "preview" "controls" "save" "code"; } }
+.asa-builder h2 { margin: 0 0 8px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 1rem; }
+.asa-builder label, .asa-builder .name { display: block; margin: 0 0 4px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.asa-builder small { display: block; color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.asa-builder textarea { width: 100%; }
+.asa-builder .field { margin-bottom: 10px; }
+.asa-builder .pair { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.asa-builder .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.asa-builder .row.fam-seg { display: inline-flex; gap: 2px; }
+.asa-builder input[type="number"] { width: 6.5em; }
+.asa-builder input[type="range"] { flex: 1; min-width: 0; min-height: var(--control-height); accent-color: var(--primary); }
+.asa-builder .bld-reset { min-height: 30px; }
+.asa-builder input[type="color"], .asa-builder .swatch { width: var(--control-height); height: var(--control-height); padding: 3px; border: 1px solid var(--control-line); border-radius: var(--control-radius); background: var(--control); cursor: pointer; }
+.asa-builder .swatch { padding: 0; background: var(--c); }
+.asa-builder .swatch[data-value="none"], .asa-builder .checks { background: repeating-conic-gradient(#d8d5ca 0 25%, #fffdf5 0 50%) 0 0 / 16px 16px; }
+.asa-builder .swatch[aria-pressed="true"] { outline: 3px solid var(--on); outline-offset: 1px; }
+.asa-builder #again { align-self: start; }
+#box { height: clamp(220px, 36vh, 460px); overflow: auto; border: 1px solid var(--rule); border-radius: 12px; display: flex; }
+#box svg { margin: auto; flex: none; display: block; }
+#box[data-align="left"] svg { margin-left: 0; }
+#box[data-align="right"] svg { margin-right: 0; }
+#missing { height: 2.8em; overflow: auto; color: var(--bad); margin: 4px 0 0; font-size: .85rem; }
+.asa-builder pre { height: 10em; overflow: auto; margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--control-radius); background: var(--page); font: 13px/1.45 var(--mono); }
+.asa-builder .status { display: inline-block; min-height: 1.4em; }
+.asa-builder a.fam-button { text-decoration: none; }
+.asa-builder > .fam-fine { margin: 8px 0 0; }
+@media (pointer: coarse) { .asa-builder .bld-reset { min-height: 36px; } }

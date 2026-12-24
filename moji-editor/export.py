@@ -112,7 +112,7 @@ def export(out):
         width = round(item["width"] * abs(a * d) ** 0.5, 1)
         return dict(d=pen.getCommands(), weight=width, gain=None, width=width, trim=t, m=[round(v, 6) for v in m])
 
-    result = {"source": str(src), "weights": {}}
+    result = {"source": src.relative_to(src.parents[1]).as_posix(), "weights": {}}
     current = {}
 
     def register(ch, path, sides=44, advance=None):

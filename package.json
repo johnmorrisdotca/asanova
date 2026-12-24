@@ -1,14 +1,14 @@
 {
   "name": "@johnmorrisdotca/asanova",
-  "version": "1.0.0",
-  "description": "Self-host Asanova, a single-case display typeface for Latin, hiragana and katakana. Regular and Bold, WOFF2 and TTF.",
+  "version": "1.1.0",
+  "description": "Self-host Asanova, an open-source (OFL) display typeface for Latin, hiragana and katakana, inspired by NASA's 1975 lettering. Regular and Bold, WOFF2 and TTF.",
   "license": "OFL-1.1",
   "author": "John Morris <john@johnmorris.ca>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/johnmorrisdotca/asanova.git"
   },
-  "homepage": "https://github.com/johnmorrisdotca/asanova#readme",
+  "homepage": "https://johnmorrisdotca.github.io/asanova/",
   "bugs": {
     "url": "https://github.com/johnmorrisdotca/asanova/issues"
   },
@@ -54,6 +54,7 @@
     "demo.html",
     "builder.html",
     "builder-data.js",
+    "type-save.js",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
@@ -64,7 +65,17 @@
   "scripts": {
     "build": "python sources/build.py && python sources/metadata.py && python sources/builder_data.py",
     "check": "python sources/check.py && python sources/geometry.py && python sources/metadata.py --check && python sources/builder_data.py --check && python sources/package_check.py",
-    "proofs": "python sources/specimen.py && python sources/cards.py"
+    "proofs": "python sources/specimen.py && python sources/cards.py && python sources/guide_pictures.py",
+    "site": "node scripts/site.mjs && kazoku-family-css site",
+    "dev": "pnpm site && node scripts/serve.mjs 9350",
+    "test": "node --test test/*.test.mjs",
+    "test:demo": "pnpm site && playwright test",
+    "screenshots": "pnpm site && node scripts/readme-pictures.mjs",
+    "check:standard": "node scripts/check-standard.mjs",
+    "family:readme": "kazoku-family-readme",
+    "docs:site": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && kazoku-docs-site build && node scripts/docs-fix.mjs",
+    "docs:check": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && kazoku-docs-site check",
+    "test:usage": "node scripts/check-usage.mjs"
   },
   "keywords": [
     "asanova",
@@ -115,5 +126,29 @@
   "types": "./styles.d.ts",
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@axe-core/playwright": "4.14.1",
+    "@johnmorrisdotca/kazoku-ui": "^1.13.0",
+    "@playwright/test": "1.64.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "css-loader": "^7.1.5",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.2",
+    "pagefind": "^1.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "style-loader": "^4.0.0",
+    "svelte": "^5.61.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vue": "^3.5.47",
+    "webpack": "^5.113.0"
   }
 }

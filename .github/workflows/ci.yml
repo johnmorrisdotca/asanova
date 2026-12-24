@@ -30,3 +30,36 @@ jobs:
       - run: pnpm build
       - run: git diff --exit-code -- fonts metadata.json unicode.json builder-data.js
       - run: pnpm check
+      - run: pnpm docs:check
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm site
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test
+  usage:
+    runs-on: ubuntu-latest
+    # The Playwright image at the lockfile's @playwright/test version, which has the browser and its system libraries.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Every way to use the fonts, from the package as npm packs it
+        run: pnpm test:usage
