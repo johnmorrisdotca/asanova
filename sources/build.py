@@ -251,7 +251,8 @@ def kana():
     for ch, d in outlines.items():
         if BOLD:
             d = heavy_paths.get(ch, d)
-        register(ch, stroke(d, THIN.get(ch, KANA)[BOLD], 1).transform(wider, 0, 0, 1), 53)
+        path = stroke(d, THIN.get(ch, KANA)[BOLD], 1)
+        register(ch, path.transform(wider, 0, 0, 1) if BOLD else path, 53)
     for small, base in zip(
         "ァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖ",
         "アイウエオツヤユヨワカケあいうえおつやゆよわかけ",
