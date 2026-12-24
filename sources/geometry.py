@@ -8,6 +8,23 @@ from shapely import LineString, MultiPolygon, Polygon, box
 from shapely.affinity import rotate, scale, translate
 
 ROOT = Path(__file__).resolve().parents[1]
+# The parts and holes of each kana and kana sign, the same in both weights.
+KANA_SHAPES = {
+    (1, 0): "イウエオカキクケコサスセチトナヌネノヒフヘマムメモヤユヨレワヱヲくしせそちつてとひへもやれろわをん、ーヽゝ々・",
+    (1, 1): "タロヰすねのまみよる〆。",
+    (1, 2): "あめゆゐゑ",
+    (1, 4): "ぬ",
+    (2, 0): "アソテニハラリルンいうえかきけこさらり゠ヿ",
+    (2, 1): "おはほむ",
+    (3, 0): "シツホミたにふ",
+    (3, 1): "なゟ",
+}
+SMALL_KANA = dict(
+    zip(
+        "ァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ",
+        "アイウエオツヤユヨワカケあいうえおつやゆよわかけクシストヌハヒフヘホムラリルレロ",
+    )
+)
 
 
 class SamplePen(BasePen):
@@ -34,6 +51,12 @@ class SamplePen(BasePen):
 
     def _closePath(self):
         self.paths.append(Polygon(self.points))
+
+
+def counters(shape):
+    """The parts of a shape and their holes. A hole smaller than a speck is not one."""
+    parts = list(shape.geoms) if shape.geom_type == "MultiPolygon" else [shape]
+    return parts, [Polygon(ring) for part in parts for ring in part.interiors if Polygon(ring).area >= 300]
 
 
 def check(path):
@@ -87,8 +110,30 @@ def check(path):
         if 0x3041 <= code < 0x3100 and len(parts) == 2:
             base = contours[cmap[ord(parts[0])]]
             mark = contours[name].difference(base.buffer(1))
-            assert mark.distance(base) >= 26, (chr(code), "mark too near", mark.distance(base))
+            assert mark.distance(base) >= 38, (chr(code), "mark too near", mark.distance(base))
             assert mark.bounds[1] < 700 and mark.bounds[3] <= 860, (chr(code), "mark too high", mark.bounds)
+    # No hole or gap of a kana may close. Each has the parts and holes of its
+    # form, and a round pen as wide as the floor passes through every gap
+    # without joining two parts, filling a hole or shutting an opening.
+    floor, small_floor = (40, 30) if font["OS/2"].usWeightClass == 700 else (50, 38)
+    forms = {ch: form for form, row in KANA_SHAPES.items() for ch in row}
+    forms.update({small: forms[full] for small, full in SMALL_KANA.items()})
+    for code, name in cmap.items():
+        letter, *marks = ud.normalize("NFD", chr(code))
+        if not 0x3000 < code < 0x3200 or letter not in forms:
+            continue
+        parts, openings = forms[letter]
+        if marks:
+            parts, openings = (parts + 2, openings) if marks == ["\u3099"] else (parts + 1, openings + 1)
+        shape = contours[name]
+        for hole in holes[name]:
+            shape = shape.difference(hole)
+        pieces, inner = counters(shape)
+        assert (len(pieces), len(inner)) == (parts, openings), (chr(code), "parts and holes", len(pieces), len(inner))
+        width = small_floor if marks or letter in SMALL_KANA else floor
+        grown, left = counters(shape.buffer(width / 2))
+        assert len(grown) == parts, (chr(code), "a gap is under", width)
+        assert len(left) == openings and all(any(a.intersects(b) for b in left) for a in inner), (chr(code), "a hole or opening is under", width)
     # A digit's openings are read down its middle; none may close to a slit.
     for ch in "235689":
         shape = contours[cmap[ord(ch)]]
@@ -100,7 +145,8 @@ def check(path):
         openings = [upper[0] - lower[1] for lower, upper in zip(strokes, strokes[1:])]
         assert len(openings) == 2 and min(openings) >= 60, (ch, openings)
     print(
-        f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units"
+        f"{path.name} • {len(contours)} outline glyphs, {len(kern)} kerning pairs, minimum kerned gap {min_gap:.1f} units, "
+        f"kana gaps {floor} units or more ({small_floor} in small and voiced kana)"
     )
 
 

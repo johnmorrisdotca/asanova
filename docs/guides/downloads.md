@@ -5,11 +5,11 @@ order: 1
 description: The ZIP, the four font files, the character PDF, the npm package and the CDN address.
 ---
 
-Everything here is free. The current release is 1.1.0. The [latest release page](https://github.com/johnmorrisdotca/asanova/releases/latest) lists all the files.
+Everything here is free. The current release is 1.2.0. The [latest release page](https://github.com/johnmorrisdotca/asanova/releases/latest) lists all the files.
 
 ## The ZIP
 
-[Asanova-1.1.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.1.0/Asanova-1.1.0.zip) holds both weights as TTF and WOFF2, the stylesheets, the licence, and two pages that work offline: `demo.html` to try your own words and `builder.html` to set them and save them as SVG, PNG or PDF.
+[Asanova-1.2.0.zip](https://github.com/johnmorrisdotca/asanova/releases/download/v1.2.0/Asanova-1.2.0.zip) holds both weights as TTF and WOFF2, the stylesheets, the licence, and two pages that work offline: `demo.html` to try your own words and `builder.html` to set them and save them as SVG, PNG or PDF.
 
 ## The four font files
 
@@ -24,7 +24,7 @@ Share [OFL.txt](https://github.com/johnmorrisdotca/asanova/releases/latest/downl
 
 ## The character list
 
-[Asanova-1.1.0-characters.pdf](https://github.com/johnmorrisdotca/asanova/releases/download/v1.1.0/Asanova-1.1.0-characters.pdf) shows the characters.
+[Asanova-1.2.0-characters.pdf](https://github.com/johnmorrisdotca/asanova/releases/download/v1.2.0/Asanova-1.2.0-characters.pdf) shows the characters.
 
 ## npm
 

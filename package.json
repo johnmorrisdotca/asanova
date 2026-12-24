@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/asanova",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Self-host Asanova, an open-source (OFL) display typeface for Latin, hiragana and katakana, inspired by NASA's 1975 lettering. Regular and Bold, WOFF2 and TTF.",
   "license": "OFL-1.1",
   "author": "John Morris <john@johnmorris.ca>",

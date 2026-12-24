@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-24
+
+- Redrew the kana of the Regular at the thickness of the Roman letters. Until now they were thinner (most hiragana 112 units and most katakana 126, against 150) and looked light beside them. Small kana, the voicing marks ゛ and ゜, ー and the other kana signs are thicker too. Ten crowded hiragana (あ ぬ ね ほ ま め る ゐ ゑ を) stay a little thinner, and ゑ more so, so that their holes stay open.
+- 標準では、かなを欧文と同じ太さに描き直しました。これまでは欧文より細く（欧文の 150 ユニットに対して、ひらがなは主に 112、カタカナは主に 126 ユニット）、並べると軽く見えていました。小書きのかな、濁点（゛）と半濁点（゜）、「ー」などの記号も太くしました。線の込み入ったひらがな 10 文字（あ ぬ ね ほ ま め る ゐ ゑ を）は、穴がつぶれないように少し細くしてあります（「ゑ」はさらに細めです）。
+- Made the Bold kana heavier too. Every Bold kana is now heavier than the Regular one, by about 17 to 24 per cent where there is room and by less in the crowded ones.
+- 太字のかなも太くしました。太字のかなは、どの文字も標準より太くなり、その差は余裕のある文字で約 17〜24% です。線の込み入った文字では、差はそれより小さめです。
+- Opened the holes and gaps that were nearly shut, such as the dot of か, the loops of ね, る and ゑ and the inner stroke of タ. Every gap in a kana is now 50 units or more in Regular and 40 or more in Bold (38 and 30 in small and voiced kana). In 1.1.0 the smallest gap was 2 units in Regular and 4 in Bold. A new check in the build keeps them open.
+- つぶれかけていた穴やすき間を広げました。たとえば「か」の点のまわり、「ね」「る」「ゑ」の輪、「タ」の内側の線のまわりです。かなのすき間は、どれも標準で 50 ユニット以上、太字で 40 ユニット以上になりました（小書きのかなと濁点・半濁点付きのかなは、標準で 38 ユニット以上、太字で 30 ユニット以上）。1.1.0 では、いちばん狭いすき間が標準で 2 ユニット、太字で 4 ユニットでした。ビルド時のチェックを追加して、今後もつぶれないようにしています。
+- A few forms changed with this. The inner stroke of タ now joins both of its neighbours, the top stroke of ふ joins the middle one, ゑ is one continuous stroke, and the short stroke of 〆 ends inside the loop instead of crossing it. ヱ and ゆ are now built the same way in both weights.
+- これに合わせて、いくつかの字形が変わりました。「タ」の内側の線は両側の線につながり、「ふ」のいちばん上の線は中央の線につながりました。「ゑ」はひと続きの線になり、「〆」の短い線は、輪を横切らずに輪の中で止まるようになりました。「ヱ」と「ゆ」は、標準と太字で同じ作りになりました。
+- Opened the gap between the two lines of 『 』 and 〘 〙 to 40 units or more in both weights.
+- 『 』と〘 〙の 2 本の線のあいだを、標準と太字の両方で 40 ユニット以上に広げました。
+- Most kana are wider than in 1.1.0, by about 22 units in 1000 on average and by up to 93, so check the line breaks of text you have already set. Roman letters, figures and all kerning are unchanged.
+- 多くのかなは 1.1.0 より幅が広くなりました。広がった幅は、平均でおよそ 22 ユニット、最大で 93 ユニットです（1 em は 1000 ユニット）。すでに組んだ文章は、改行の位置を確かめてください。欧文、数字、カーニングはすべて変わっていません。
+
 ## [1.1.0] - 2026-12-24
 
 - Moved the voicing marks ゛ and ゜ of every kana, in Regular and Bold. Each one now sits close to the upper right of its own letter instead of floating above the line, and is a little larger. Many voiced kana are wider than in 1.0.0, so check the line breaks of text you have already set.

@@ -16,7 +16,11 @@
   ],
   "bold": {
     "fitTallerThan": 350,
-    "gains": [[138,1.3],[104,1.235],[0,1.17]]
+    "gains": [
+      [138,1.3],
+      [104,1.235],
+      [0,1.17]
+    ]
   },
   "preview": "A&8 R&D SALT & PEPPER",
   "references": "69",
@@ -28,5 +32,14 @@
       "DYLD_FALLBACK_LIBRARY_PATH": "/opt/homebrew/lib"
     }
   },
-  "ghostInk": "left"
+  "ghostInk": "left",
+  "view": {
+    "ghosts": "beside",
+    "other": "beside",
+    "rulers": true,
+    "shape": true,
+    "built": false,
+    "guides": true,
+    "raw": false
+  }
 }
