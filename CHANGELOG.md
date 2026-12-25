@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- On the demo page, characters are found by their sound (`ka`, `shi` or `si`), their name (`arrow`, `small tsu`) or what they are called in Japanese (`kyuu` for 9, `yajirushi` for the arrows), as well as by the character or its code. After a slip the search offers the nearest words: `arow` gives `arrow`.
+- The demo page's character map has a size control, compares any two characters side by side in either weight, and opens on the full screen, as the type tester does.
+- The demo page and the guide say how to install the font on macOS, Windows and Linux.
+- デモのページで、読み（`ka`、`shi`、`si`）、英語の名前（`arrow`、`small tsu`）、日本語の呼び名（9 は `kyuu`、矢印は `yajirushi`）でも文字を探せるようになりました。打ち間違えると、近い言葉を候補に出します（`arow` なら `arrow`）。
+- デモのページの文字一覧で、文字の大きさを変えたり、好きな2文字を標準か太字で並べて比べたりできるようになりました。一覧も試し打ちも、全画面で見られます。
+- macOS、Windows、Linux へのインストールのしかたを、デモのページとガイドに載せました。
 - Opened up 105 kana, small and voiced ones included, whose strokes touched or almost touched, above all in Bold. The top strokes of う and え and the hook of ヱ now stand clear, the inner stroke of タ is short and meets the long stroke squarely, as the tail of Q meets its ring, and the loops of す, む, ゆ, る, ゐ and ゑ are open. In nearly every full-size kana, separate strokes are now 60 units or more apart in both weights (す and ち are a little tighter), and 45 or more in the small kana. In 1.2.0 some touched.
 - 線どうしが触れていたり、触れそうになっていたりしたかな 105 文字を、すき間が見えるように描き直しました（小書きのかなと、濁点・半濁点付きのかなを含みます）。とくに太字で目立っていました。「う」「え」のいちばん上の線と「ヱ」のかぎは、となりの線から離れました。「タ」の内側の線は短くなり、Q のしっぽのように、長い線に直角に付きます。「す」「む」「ゆ」「る」「ゐ」「ゑ」の輪も広げました。離れている線のすき間は、ふつうの大きさのかなでは標準も太字もほぼすべて 60 ユニット以上（「す」と「ち」は少し狭めです）、小書きのかなでは 45 ユニット以上です。
 - The widths of about 75 kana changed, most by 10 units or less, from 12 narrower (ヤ) to 39 wider (ね), so check the line breaks of text you have already set. Roman letters other than Z, figures and signs are unchanged.
