@@ -26,7 +26,8 @@ export function finder(characters) {
 
   /** What was typed gives { ranks: Map of codepoint to rank (0 is closest), near: words to offer instead }. */
   return (typed) => {
-    const query = typed.trim().normalize("NFC").toLowerCase();
+    const exact = typed.trim().normalize("NFC");
+    const query = exact.toLowerCase();
     if (query === "") return { ranks: new Map(all.map(({ point }) => [point, 0])), near: [] };
     const hex = /^(?:u\+)?([0-9a-f]{4,5})$/.exec(query)?.[1];
     const coded = hex && all.find(({ point }) => point === Number.parseInt(hex, 16));
@@ -40,7 +41,9 @@ export function finder(characters) {
     const key = latin ? romajiKey(query) : undefined;
     const spelled = latin ? fromRomaji(query) : isKana(query) ? kanaOf(query) : null;
     const asked = query.split(/\s+/);
-    add(0, ({ text }) => text.toLowerCase() === query);
+    // A capital or a small letter, whichever was typed, comes before the other.
+    add(0, ({ text }) => text === exact);
+    add(0.5, ({ text }) => text.toLowerCase() === query);
     add(1, ({ letter, small, keys, readings }) => letter && !small && (keys.includes(key) || readings[0] === spelled));
     // A sign's first word is the one it is best known by, so 5 comes before # for "go".
     for (let nth = 0; nth < 12; nth += 1) add(2 + nth / 100, ({ letter, keys, words, readings }) => !letter && ((key !== undefined && keys[nth] === key) || words[nth] === query || (spelled !== null && readings[nth] === spelled)));

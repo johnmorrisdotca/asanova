@@ -295,6 +295,7 @@ for (const button of document.querySelectorAll("[data-full]")) {
     byId("full-body").append(opened.part);
     size.max = "400";
     full.showModal();
+    byId("full-body").scrollTop = 0;
   });
 }
 byId("full-close").addEventListener("click", () => full.close());

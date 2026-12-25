@@ -36,6 +36,7 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 .chosen .fam-seg { width: 100%; }
 .chosen .fam-seg button { flex: 1; }
 .chosen-about { height: 88px; overflow: hidden; }
+@media (pointer: coarse) { .chosen-about { height: 108px; } }
 .chosen-about:not([hidden]) { display: grid; gap: 6px; align-content: start; }
 .sides [id^="side-"] { font-family: Asanova, sans-serif; }
 .chosen-name { margin: 0; text-align: center; }

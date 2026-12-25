@@ -44,6 +44,17 @@ test("a slip is answered with the nearest words, and choosing one searches for i
   }
 });
 
+test("the compare buttons are whole, and full screen opens at its top", async ({ page }) => {
+  await open(page);
+  await page.locator("[data-choice=mode] [data-value=two]").click();
+  expect(await page.locator("#about-two").evaluate((box) => box.scrollHeight - box.clientHeight)).toBeLessThanOrEqual(0);
+  await page.getByTestId("full-characters").click();
+  await page.locator("#full-body").evaluate((body) => { body.scrollTop = 400; });
+  await page.locator("#full-close").click();
+  await page.getByTestId("full-type").click();
+  expect(await page.locator("#full-body").evaluate((body) => body.scrollTop)).toBe(0);
+});
+
 test("the map's characters grow with its size", async ({ page }) => {
   await open(page);
   const cell = page.locator("#grid button").nth(40);
