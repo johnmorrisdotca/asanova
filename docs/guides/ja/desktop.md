@@ -19,7 +19,7 @@ description: macOS、Windows、Linux に Asanova をインストールして、�
 
 ## Linux
 
-2 つのファイルがあるフォルダーでターミナルを開き、次のように入力します。
+2つのファイルがあるフォルダーでターミナルを開き、次のように入力します。
 
 ```sh
 mkdir -p ~/.local/share/fonts
@@ -27,7 +27,7 @@ cp Asanova-*.ttf ~/.local/share/fonts/
 fc-cache -f
 ```
 
-`fc-list | grep Asanova` を実行して 2 つのファイルが表示されれば、インストールできています。
+`fc-list | grep Asanova` を実行して2つのファイルが表示されれば、インストールできています。
 
 ## デザインソフトで使う
 
