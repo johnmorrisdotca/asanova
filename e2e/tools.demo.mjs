@@ -9,7 +9,7 @@ const shown = (page) => page.locator("#grid button:not([hidden])").allTextConten
 
 test("a character is found by its sound, its name or a common word for it", async ({ page }) => {
   await open(page);
-  const cases = { shi: "しシｼㇱ", si: "しシｼㇱ", "small tsu": "っッｯ", arrow: "←↑→↓", yen: "¥", ji: "じぢジヂ", ヨ: "ヨ", abc: "abc" };
+  const cases = { shi: "しシｼㇱ", si: "しシｼㇱ", "small tsu": "っッｯ", arrow: "←↑→↓", yen: "¥", ji: "じぢジヂ", ヨ: "ヨ", abc: "abc", hah: "はハﾊah", kaki: "かカｶきキｷaik", kyo: "きキｷょョｮkoy" };
   for (const [query, found] of Object.entries(cases)) {
     await page.locator("#search").fill(query);
     expect((await shown(page)).join(""), query).toBe(found);
