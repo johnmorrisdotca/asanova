@@ -156,7 +156,7 @@ export const WORDS = {
     groupKatakana: "カタカナ",
     none: "見つかりません。",
     near: "もしかして",
-    wordsFrom: "検索に使う記号の日本語名：",
+    wordsFrom: "検索で使う記号の日本語名の出典：",
     copy: "文字をコピー",
     copied: "コピーしました",
     chosen: "選んだ文字",
