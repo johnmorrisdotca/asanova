@@ -2,10 +2,10 @@
 
 ## [Unreleased]
 
-- On the demo page, characters are found by their sound (`ka`, `shi` or `si`) or their name (`arrow`, `small tsu`), as well as by the character or its code.
+- On the demo page, characters are found by their sound (`ka`, `shi` or `si`), their name (`arrow`, `small tsu`) or what they are called in Japanese (`kyuu` for 9, `yajirushi` for the arrows), as well as by the character or its code. After a slip the search offers the nearest words: `arow` gives `arrow`.
 - The demo page's character map has a size control, compares any two characters side by side in either weight, and opens on the full screen, as the type tester does.
 - The demo page and the guide say how to install the font on macOS, Windows and Linux.
-- デモのページで、文字を読み（`ka`、`shi`、`si`）や英語の名前（`arrow`、`small tsu`）でも探せるようになりました。
+- デモのページで、文字を読み（`ka`、`shi`、`si`）、英語の名前（`arrow`、`small tsu`）、日本語の呼び名（9 は `kyuu`、矢印は `yajirushi`）でも探せるようになりました。打ち間違えると、近い言葉を候補に出します（`arow` なら `arrow`）。
 - デモのページの文字一覧で、文字の大きさを変えたり、好きな2文字を並べて比べたり（標準でも太字でも）できます。一覧も試し打ちも、全画面で見られます。
 - macOS、Windows、Linux へのインストールのしかたを、デモのページとガイドに載せました。
 

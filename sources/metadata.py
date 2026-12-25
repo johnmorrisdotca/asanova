@@ -2,7 +2,6 @@
 import argparse
 from itertools import groupby
 import json
-import unicodedata as ud
 
 from fontTools.ttLib import TTFont
 
@@ -47,8 +46,6 @@ def generate():
         "variable": False, "characters": len(points), "glyphs": glyphs, "files": files,
     }
     yield "unicode.json", {"all": unicode_ranges(points)}
-    # The page's search reads these: "a", "small tsu" and "arrow" find their characters by name.
-    yield "demo/names.json", {f"{point:04X}": ud.name(chr(point)).lower() for point in sorted(points)}
 
 
 if __name__ == "__main__":

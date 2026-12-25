@@ -174,7 +174,7 @@ let side = "right";
 let compareWeight = "400";
 const sides = { left: 65, right: 0x3042 };
 const rank = finder(characters);
-const says = new Map(characters.map(([point, , name]) => [point, name]));
+const says = new Map(characters.map(([point, , names]) => [point, names[0]]));
 const cells = characters.map(([point, kind]) => {
   const button = element("button", { type: "button", textContent: shown(point), tabIndex: -1 });
   button.dataset.point = String(point);
@@ -214,7 +214,7 @@ function roving() {
 }
 function filter() {
   const query = search.value.trim();
-  const ranks = rank(query);
+  const { ranks, near } = rank(query);
   let count = 0;
   for (const cell of cells) {
     cell.hidden = !(ranks.has(Number(cell.dataset.point)) && (group === "all" || cell.dataset.group === group));
@@ -226,10 +226,22 @@ function filter() {
   grid.append(...cells);
   byId("count").textContent = `${count} / ${cells.length}`;
   byId("none").hidden = count > 0;
+  drawNear(near);
   const first = cells.find((cell) => !cell.hidden);
   if (query !== "" && first) choose(Number(first.dataset.point));
   else roving();
 }
+function drawNear(words) {
+  byId("near").hidden = words.length === 0;
+  byId("near").replaceChildren(language.word("near"), ...words.map((word) => element("button", { type: "button", className: "fam-button", textContent: word })));
+}
+byId("near").addEventListener("click", (event) => {
+  const word = event.target.closest("button")?.textContent;
+  if (word === undefined) return;
+  search.value = word;
+  filter();
+  search.focus();
+});
 search.addEventListener("input", filter);
 choice("group", (value) => { group = value; filter(); });
 const cellSize = byId("cell-size");
@@ -384,6 +396,7 @@ function translate(lang) {
   draw();
   write(boxes[0].value);
   settings();
+  if (!byId("near").hidden) byId("near").firstChild.data = language.word("near");
 }
 const language = window.familyLanguage({ id: "asanova", words: WORDS, onChange: translate });
 reset();

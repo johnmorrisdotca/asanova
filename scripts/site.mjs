@@ -8,6 +8,7 @@ import { buildFamilyParts } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
+import { signWords } from "../demo/sign-words.mjs";
 import { CREDITS, EDITOR, NASA_DESIGN, NASA_HISTORY, PAGES, REPO, SAMPLE, SITE, WORDS } from "../demo/words.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -30,7 +31,11 @@ const kind = (point) => {
   return /\p{Script=Latin}/u.test(String.fromCodePoint(point)) ? "latin" : "signs";
 };
 const names = JSON.parse(read("demo/names.json"));
-const characters = Object.keys(data.cmap).map(Number).sort((a, b) => a - b).map((point) => [point, kind(point), names[point.toString(16).toUpperCase().padStart(4, "0")]]);
+const characters = await Promise.all(Object.keys(data.cmap).map(Number).sort((a, b) => a - b).map(async (point) => {
+  const named = names[point.toString(16).toUpperCase().padStart(4, "0")];
+  const character = String.fromCodePoint(point);
+  return [point, kind(point), named, /[\p{L}\p{M}]/u.test(character) ? [] : await signWords(character, named)];
+}));
 
 const release = `${REPO}/releases/download/v${pkg.version}`;
 const embedPage = `embed.html?text=${encodeURIComponent(SAMPLE.latin)}&paper=fffdf5`;

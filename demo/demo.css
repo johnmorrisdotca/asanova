@@ -28,6 +28,7 @@ main h2, main h3, .chosen-pair, .chars .grid button { font-synthesis: none; }
 #search { width: 12rem; }
 #count { min-width: 6rem; font-variant-numeric: tabular-nums; }
 .grid-box { height: 420px; overflow: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 6px; }
+.near:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 4px 8px; }
 .chars .grid { --cell: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(48px, calc(var(--cell) * 1.6)), 1fr)); gap: 4px; }
 .chars .grid button { height: max(52px, calc(var(--cell) * 1.7)); padding: 0; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--ink); font: 400 var(--cell)/1 Asanova, sans-serif; overflow: hidden; }
 .chars .grid button[aria-pressed="true"] { border-color: var(--on); border-width: 3px; }

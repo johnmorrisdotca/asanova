@@ -7,17 +7,41 @@ const open = async (page, lang = "en") => {
 };
 const shown = (page) => page.locator("#grid button:not([hidden])").allTextContents();
 
-test("a character is found by its sound, its name or a common word for it", async ({ page }) => {
+test("a character is found by its sound, its name, its meaning or a common word for it", async ({ page }) => {
   await open(page);
-  const cases = { shi: "しシｼㇱ", si: "しシｼㇱ", "small tsu": "っッｯ", arrow: "←↑→↓", yen: "¥", ji: "じぢジヂ", ヨ: "ヨ", abc: "abc", hah: "はハﾊah", kaki: "かカｶきキｷaik", kyo: "きキｷょョｮkoy" };
+  const cases = { "small tsu": "っッｯ", arrow: "←↑→↓", yajirushi: "←↑→↓", yen: "¥", hash: "#", abc: "abc", hah: "はハﾊah", 九: "9９" };
   for (const [query, found] of Object.entries(cases)) {
     await page.locator("#search").fill(query);
-    expect((await shown(page)).join(""), query).toBe(found);
+    expect((await shown(page)).join(""), query).toMatch(new RegExp(`^${found}`));
+  }
+  // The closest come first, and one sound may be spelled in several ways.
+  const first = { kyu: "9", kyuu: "9", kyū: "9", shi: "し", si: "し", ji: "じ", go: "ご", koo: "こ", kaki: "か", gimonfu: "?" };
+  for (const [query, found] of Object.entries(first)) {
+    await page.locator("#search").fill(query);
+    expect((await shown(page))[0], query).toBe(found);
+    await expect(page.getByTestId("chosen-char"), query).toHaveText(found);
   }
   await page.locator("[data-choice=group] [data-value=hiragana]").click();
   await page.locator("#search").fill("a");
   expect((await shown(page)).join("")).toBe("あぁ");
   await expect(page.getByTestId("chosen-char")).toHaveText("あ");
+});
+
+test("a slip is answered with the nearest words, and choosing one searches for it", async ({ page }) => {
+  await open(page);
+  for (const [query, meant] of Object.entries({ koo: "ko", arow: "arrow", questoin: "question", hah: "ha" })) {
+    await page.locator("#search").fill(query);
+    await expect(page.getByTestId("near").getByRole("button").first(), query).toHaveText(meant);
+  }
+  await page.locator("#search").fill("arow");
+  await page.getByTestId("near").getByRole("button", { name: "arrow" }).click();
+  await expect(page.locator("#search")).toHaveValue("arrow");
+  await expect(page.getByTestId("near")).toBeHidden();
+  expect((await shown(page)).join("")).toBe("←↑→↓");
+  for (const right of ["kyuu", "ka", "ヨ", "slash"]) {
+    await page.locator("#search").fill(right);
+    await expect(page.getByTestId("near"), right).toBeHidden();
+  }
 });
 
 test("the map's characters grow with its size", async ({ page }) => {
