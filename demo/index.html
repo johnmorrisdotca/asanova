@@ -72,6 +72,7 @@
             </div>
             <label class="fam-row range"><span class="fam-label" data-say="size"></span><input type="range" id="size" min="24" max="160" step="1" /><output id="size-out"></output></label>
             <label class="fam-row range"><span class="fam-label" data-say="spacing"></span><input type="range" id="spacing" min="-50" max="300" step="5" /><output id="spacing-out"></output></label>
+            <button type="button" class="fam-button" data-full="stage" data-say="full" data-testid="full-type"></button>
             <div class="fam-row">
               <span class="fam-label" data-say="samples"></span>
               <div class="fam-actions" id="samples" role="group" data-say-label="samples"></div>
@@ -97,6 +98,10 @@
               </div>
               <output id="count" class="fam-muted" data-testid="count"></output>
             </div>
+            <div class="fam-row">
+              <label class="fam-row range"><span class="fam-label" data-say="cellSize"></span><input type="range" id="cell-size" min="20" max="120" step="2" value="26" /><output id="cell-size-out"></output></label>
+              <button type="button" class="fam-button" data-full="chars" data-say="full" data-testid="full-characters"></button>
+            </div>
             <div class="grid-box">
               <div class="grid" id="grid" data-testid="grid"></div>
               <p class="fam-empty" id="none" data-say="none" hidden></p>
@@ -104,8 +109,25 @@
           </div>
           <div class="chosen fam-panels" role="group" data-say-label="chosen" data-testid="chosen">
             <div class="fam-panel">
-              <div class="chosen-pair" aria-hidden="true"><span id="chosen-400"></span><span id="chosen-700"></span></div>
-              <p class="chosen-name"><span id="chosen-char" data-testid="chosen-char"></span> <code id="chosen-code" data-testid="chosen-code"></code></p>
+              <div class="fam-seg" role="group" data-say-label="chosen" data-choice="mode">
+                <button type="button" data-value="one" aria-pressed="true" data-say="oneCharacter"></button>
+                <button type="button" data-value="two" aria-pressed="false" data-say="compare"></button>
+              </div>
+              <div class="chosen-pair" aria-hidden="true"><span id="chosen-left" data-testid="chosen-left"></span><span id="chosen-right" data-testid="chosen-right"></span></div>
+              <div class="chosen-about" id="about-one">
+                <p class="chosen-name"><span id="chosen-char" data-testid="chosen-char"></span> <code id="chosen-code" data-testid="chosen-code"></code></p>
+                <p class="fam-fine chosen-name" id="chosen-says" lang="en"></p>
+              </div>
+              <div class="chosen-about" id="about-two" hidden>
+                <div class="fam-seg sides" role="group" data-say-label="side" data-choice="side">
+                  <button type="button" data-value="left" aria-pressed="false" data-testid="side-left"><span data-say="left"></span> <span id="side-left"></span></button>
+                  <button type="button" data-value="right" aria-pressed="true" data-testid="side-right"><span data-say="right"></span> <span id="side-right"></span></button>
+                </div>
+                <div class="fam-seg sides" role="group" data-say-label="weight" data-choice="compareWeight">
+                  <button type="button" data-value="400" aria-pressed="true" data-say="regular"></button>
+                  <button type="button" data-value="700" aria-pressed="false" data-say="bold"></button>
+                </div>
+              </div>
               <div class="fam-actions"><button type="button" class="fam-button" id="copy" data-say="copy"></button><output id="copied"></output></div>
             </div>
           </div>
@@ -125,6 +147,22 @@
           <a class="fam-button" href="OFL.txt" data-say="licenceFile"></a>
           <a class="fam-button" href="{{RELEASE}}" data-say="release"></a>
         </div>
+        <h3 id="install" data-heading="install"></h3>
+        <div class="fam-seg" role="group" data-say-label="install" data-choice="system">
+          <button type="button" data-value="mac" aria-pressed="true">Mac</button>
+          <button type="button" data-value="windows" aria-pressed="false">Windows</button>
+          <button type="button" data-value="linux" aria-pressed="false">Linux</button>
+        </div>
+        <ol class="steps" data-testid="steps">
+          <li><span data-say="stepDownload"></span></li>
+          <li data-system="mac"><span data-say="stepMac"></span></li>
+          <li data-system="windows" hidden><span data-say="stepWindows"></span></li>
+          <li data-system="linux" hidden><span data-say="stepLinux"></span><pre><code>mkdir -p ~/.local/share/fonts
+cp Asanova-*.ttf ~/.local/share/fonts/
+fc-cache -f</code></pre></li>
+          <li><span data-say="stepUse"></span></li>
+        </ol>
+        <p class="fam-fine"><a href="docs/guides/desktop.html" id="install-more" data-say="stepMore"></a></p>
       </section>
 
       <section class="more" id="about" aria-labelledby="about-h">
@@ -149,6 +187,11 @@
         <h2 id="embed-h" class="fam-sr" data-say="pageEmbed"></h2>
         <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" docs-href="docs/" sizes="32 48 72 96" size="48" aspect="0.6"></kazoku-embed-panel>
       </section>
+
+      <dialog class="full" id="full" data-testid="full">
+        <button type="button" class="fam-button" id="full-close" data-say="close"></button>
+        <div id="full-body"></div>
+      </dialog>
 
       <!--frame:credits-->
       <!--family:unreviewed-->

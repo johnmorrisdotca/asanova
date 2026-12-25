@@ -2,7 +2,7 @@
 title: Use it on your computer
 section: how-to
 order: 2
-description: Install Asanova on macOS or Windows and pick it in a design program.
+description: Install Asanova on macOS, Windows or Linux and pick it in a design program.
 ---
 
 Download `Asanova-Regular.ttf` and `Asanova-Bold.ttf` from [Downloads](downloads.md). Install both, so that the Bold button in your programs finds the real Bold.
@@ -16,6 +16,18 @@ Download `Asanova-Regular.ttf` and `Asanova-Bold.ttf` from [Downloads](downloads
 
 1. Select both files in File Explorer.
 2. Right-click them and choose **Install**. On Windows 11 it may be under **Show more options**.
+
+## Linux
+
+Open a terminal in the folder with the two files and run:
+
+```sh
+mkdir -p ~/.local/share/fonts
+cp Asanova-*.ttf ~/.local/share/fonts/
+fc-cache -f
+```
+
+`fc-list | grep Asanova` lists both files when they are installed.
 
 ## In a design program
 

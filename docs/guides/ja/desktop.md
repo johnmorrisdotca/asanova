@@ -2,7 +2,7 @@
 title: パソコンで使う
 section: how-to
 order: 2
-description: macOS や Windows に Asanova をインストールして、デザインソフトで選びます。
+description: macOS、Windows、Linux に Asanova をインストールして、デザインソフトで選びます。
 ---
 
 [ダウンロード](downloads.md)から `Asanova-Regular.ttf` と `Asanova-Bold.ttf` を入手してください。ソフトの太字ボタンで本物の太字が使えるように、両方ともインストールします。
@@ -16,6 +16,18 @@ description: macOS や Windows に Asanova をインストールして、デザ�
 
 1. エクスプローラーで両方のファイルを選びます。
 2. 右クリックして**インストール**を選びます。Windows 11 では**その他のオプションを確認**の中にある場合があります。
+
+## Linux
+
+2 つのファイルがあるフォルダーでターミナルを開き、次のように入力します。
+
+```sh
+mkdir -p ~/.local/share/fonts
+cp Asanova-*.ttf ~/.local/share/fonts/
+fc-cache -f
+```
+
+`fc-list | grep Asanova` を実行して 2 つのファイルが表示されれば、インストールできています。
 
 ## デザインソフトで使う
 

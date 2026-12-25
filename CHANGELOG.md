@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- On the demo page, characters are found by their sound (`ka`, `shi` or `si`) or their name (`arrow`, `small tsu`), as well as by the character or its code.
+- The demo page's character map has a size control, compares any two characters side by side in either weight, and opens on the full screen, as the type tester does.
+- The demo page and the guide say how to install the font on macOS, Windows and Linux.
+- デモのページで、文字を読み（`ka`、`shi`、`si`）や英語の名前（`arrow`、`small tsu`）でも探せるようになりました。
+- デモのページの文字一覧で、文字の大きさを変えたり、好きな2文字を並べて比べたり（標準でも太字でも）できます。一覧も試し打ちも、全画面で見られます。
+- macOS、Windows、Linux へのインストールのしかたを、デモのページとガイドに載せました。
+
 ## [1.2.0] - 2026-12-24
 
 - Redrew the kana of the Regular at the thickness of the Roman letters. Until now they were thinner (most hiragana 112 units and most katakana 126, against 150) and looked light beside them. Small kana, the voicing marks ゛ and ゜, ー and the other kana signs are thicker too. Ten crowded hiragana (あ ぬ ね ほ ま め る ゐ ゑ を) stay a little thinner, and ゑ more so, so that their holes stay open.

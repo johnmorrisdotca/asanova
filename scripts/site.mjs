@@ -29,7 +29,8 @@ const kind = (point) => {
   if ((point >= 0x30a0 && point <= 0x31ff) || (point >= 0xff65 && point <= 0xff9f)) return "katakana";
   return /\p{Script=Latin}/u.test(String.fromCodePoint(point)) ? "latin" : "signs";
 };
-const characters = Object.keys(data.cmap).map(Number).sort((a, b) => a - b).map((point) => [point, kind(point)]);
+const names = JSON.parse(read("demo/names.json"));
+const characters = Object.keys(data.cmap).map(Number).sort((a, b) => a - b).map((point) => [point, kind(point), names[point.toString(16).toUpperCase().padStart(4, "0")]]);
 
 const release = `${REPO}/releases/download/v${pkg.version}`;
 const embedPage = `embed.html?text=${encodeURIComponent(SAMPLE.latin)}&paper=fffdf5`;
