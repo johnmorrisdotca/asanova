@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Opened up 105 kana, small and voiced ones included, whose strokes touched or almost touched, above all in Bold. The top strokes of う and え, the inner stroke of タ and the hook of ヱ now stand clear, and the loops of す, む, ゆ, る, ゐ and ゑ are open. In nearly every full-size kana, separate strokes are now 60 units or more apart in both weights (す and ち are a little tighter), and 45 or more in the small kana. In 1.2.0 some touched.
+- 線どうしが触れていたり、触れそうになっていたりしたかな 105 文字を、すき間が見えるように描き直しました（小書きのかなと、濁点・半濁点付きのかなを含みます）。とくに太字で目立っていたところです。「う」「え」のいちばん上の線、「タ」の内側の線、「ヱ」のかぎは、となりの線から離れました。「す」「む」「ゆ」「る」「ゐ」「ゑ」の輪も広げました。離れている線のすき間は、ふつうの大きさのかなでは標準も太字もほぼすべて 60 ユニット以上（「す」と「ち」は少し狭めです）、小書きのかなでは 45 ユニット以上です。
+- The widths of about 75 kana changed, most by a few units, from 12 narrower (ヤ) to 39 wider (ね), so check the line breaks of text you have already set. Roman letters, figures and signs are unchanged.
+- かな約 75 文字の幅が変わりました。ほとんどは数ユニットの違いで、いちばん狭くなった「ヤ」で 12 ユニット、いちばん広くなった「ね」で 39 ユニットです。すでに組んだ文章は、改行の位置を確かめてください。欧文、数字、記号は変わっていません。
+
 ## [1.2.0] - 2026-12-24
 
 - Redrew the kana of the Regular at the thickness of the Roman letters. Until now they were thinner (most hiragana 112 units and most katakana 126, against 150) and looked light beside them. Small kana, the voicing marks ゛ and ゜, ー and the other kana signs are thicker too. Ten crowded hiragana (あ ぬ ね ほ ま め る ゐ ゑ を) stay a little thinner, and ゑ more so, so that their holes stay open.
