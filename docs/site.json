@@ -5,5 +5,10 @@
   "pitch": {
     "en": "An open-source display typeface in Regular and Bold, for Latin letters, hiragana and katakana. Free for commercial work under the SIL Open Font License.",
     "ja": "欧文、ひらがな、カタカナに対応した、オープンソースの見出し用書体です。標準と太字があります。SIL Open Font License のもとで、商用でも無料で使えます。"
+  },
+  "credits": {
+    "en": "Asanova © 2026 The Asanova Project Authors, SIL Open Font License 1.1. Not affiliated with or endorsed by NASA.",
+    "ja": "Asanova © 2026 The Asanova Project Authors、SIL Open Font License 1.1。NASA とは関係がなく、公認も受けていません。",
+    "href": "OFL.txt"
   }
 }

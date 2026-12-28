@@ -5,8 +5,8 @@ import { join, resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 import { buildFamilyParts } from "@johnmorrisdotca/kazoku-ui/family-style";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
-import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { FAMILY_SCRIPT, withFamilyTabs, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 import { signWords } from "../demo/sign-words.mjs";
 import { CREDITS, EDITOR, NASA_DESIGN, NASA_HISTORY, PAGES, REPO, SAMPLE, SITE, WORDS } from "../demo/words.mjs";
@@ -60,12 +60,12 @@ function page(name, source) {
   const social = `<meta property="og:image" content="${SITE}thumbnail.png" />`;
   return withHeadings(withWords(
     source
+      .replace("<!--frame:header-->", "<!--family:header-->")
+      .replace("<!--frame:credits-->", "<!--family:footer-->")
       .replace("<!--family:head-->", () => `${head}\n    ${social}`)
       .replace("<!--family:header-->", () => familyHeader({ id, links: LINKS, current: name }))
-      .replace("<!--frame:header-->", () => pageHeaderHtml(texts, { meta: true }))
-      .replace("<!--frame:credits-->", () => pageCreditsHtml(CREDITS, { href: "OFL.txt" }))
       .replace("<!--family:unreviewed-->", () => familyUnreviewed({ id }))
-      .replace("<!--family:footer-->", () => familyFooter({ id }))
+      .replace("<!--family:footer-->", () => familyFooter({ id, credits: CREDITS.en, creditsJa: CREDITS.ja, creditsHref: "OFL.txt" }))
       .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`),
   )).replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
 }
@@ -107,7 +107,7 @@ const builder = page("builder", read("demo/builder.html"))
   .replace("<!--builder:main-->", () => `<div class="asa-builder fam-panels"><div class="asa-main">${oneLanguage(family(between("<main>", "</main>")))}</div><p class="fam-fine">Asanova <span id="version"></span></p></div>`)
   .replace("<!--builder:script-->", () => `<script src="type-save.js"></script>\n    <script src="builder-data.js"></script>\n    <script>${script}</script>`);
 
-writeFileSync(at("site/index.html"), page("index", read("demo/index.html")));
+writeFileSync(at("site/index.html"), withFamilyTabs(page("index", read("demo/index.html")), { id }));
 writeFileSync(at("site/builder.html"), builder);
 writeFileSync(at("site/embed.html"), read("demo/embed.html").replace("<!--frame:credits-->", () => pageCreditsHtml(CREDITS, { embed: true, href: REPO })));
 

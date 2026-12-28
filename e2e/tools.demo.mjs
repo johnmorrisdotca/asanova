@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const open = async (page, lang = "en") => {
-  await page.goto(`./?lang=${lang}`);
+const open = async (page, lang = "en", tab = "letters") => {
+  await page.goto(`./?lang=${lang}#${tab}`);
   await page.evaluate(() => document.fonts.ready);
 };
 const shown = (page) => page.locator("#grid button:not([hidden])").allTextContents();
@@ -51,6 +51,7 @@ test("the compare buttons are whole, and full screen opens at its top", async ({
   await page.getByTestId("full-characters").click();
   await page.locator("#full-body").evaluate((body) => { body.scrollTop = 400; });
   await page.locator("#full-close").click();
+  await page.locator('[data-family-tabs] a[href="#type"]').click();
   await page.getByTestId("full-type").click();
   expect(await page.locator("#full-body").evaluate((body) => body.scrollTop)).toBe(0);
 });
@@ -85,7 +86,7 @@ test("any two characters are compared, in either weight", async ({ page }) => {
 
 for (const [button, home] of [["full-characters", "#characters > .chars"], ["full-type", "#stage > .fam-panel"]]) {
   test(`${button}: the part fills the window with its controls, and goes back`, async ({ page }) => {
-    await open(page);
+    await open(page, "en", button === "full-type" ? "type" : "letters");
     await page.getByTestId(button).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
@@ -101,7 +102,7 @@ for (const [button, home] of [["full-characters", "#characters > .chars"], ["ful
 }
 
 test("each system shows its own install steps", async ({ page }) => {
-  await open(page);
+  await open(page, "en", "download");
   for (const [system, words] of [["mac", "Font Book"], ["windows", "right-click"], ["linux", "fc-cache"]]) {
     await page.locator(`[data-choice=system] [data-value=${system}]`).click();
     await expect(page.getByTestId("steps")).toContainText(words, { useInnerText: true });

@@ -90,7 +90,13 @@ test("the file breaks its lines where the box does", async ({ page }) => {
 test("dark paper and no paper reach the file, in Japanese, and nothing moves", async ({ page }) => {
   await open(page, "ja");
   await page.getByTestId("type-bold").fill(WORDS);
-  const places = () => page.evaluate(() => ["#type-bold", "#type-regular", "#characters", "[data-choice=paper]"].map((one) => { const box = document.querySelector(one).getBoundingClientRect(); return [box.x, box.y + scrollY, box.width, box.height].map(Math.round).join(" "); }));
+  const places = () => page.evaluate(() => {
+    const positions = ["#type-bold", "#type-regular", "[data-choice=paper]"].map((one) => {
+      const box = document.querySelector(one).getBoundingClientRect();
+      return [box.x, box.y + scrollY, box.width, box.height].map(Math.round).join(" ");
+    });
+    return [...positions, document.querySelector("#characters").offsetTop];
+  });
   const before = await places();
   const paper = (name) => page.locator("[data-choice=paper]").getByRole("button", { name, exact: true }).click();
 
@@ -138,6 +144,7 @@ test("the save buttons fit, are off for an empty box, and a missing character is
 
 test("a combining mark is shown on a blank", async ({ page }) => {
   await open(page);
+  await page.locator('[data-family-tabs] a[href="#letters"]').click();
   for (const [code, text] of [["U+3099", "\u3000\u3099"], ["U+309A", "\u3000\u309a"], ["U+0301", "\u00a0\u0301"]]) {
     await page.locator("#search").fill(code);
     expect(await page.getByTestId("chosen-char").textContent()).toBe(text);

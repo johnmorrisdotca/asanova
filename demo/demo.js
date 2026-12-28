@@ -27,14 +27,14 @@ const choice = (name, chosen) => {
 const boxes = [byId("type-bold"), byId("type-regular")];
 const size = byId("size");
 const spacing = byId("spacing");
-const startSize = window.matchMedia("(max-width: 640px)").matches ? 40 : 80;
+const startSize = window.matchMedia("(max-width: 640px)").matches ? 40 : 64;
 let touched = false;
 
 function settings() {
   byId("size-out").textContent = `${size.value} px`;
   byId("spacing-out").textContent = `${spacing.value}/1000 em`;
-  byId("type").style.setProperty("--size", `${size.value}px`);
-  byId("type").style.setProperty("--spacing", `${spacing.value / 1000}em`);
+  byId("specimen").style.setProperty("--size", `${size.value}px`);
+  byId("specimen").style.setProperty("--spacing", `${spacing.value / 1000}em`);
   byId("reset").disabled = !touched;
   for (const status of document.querySelectorAll(".saved")) status.textContent = "";
 }
@@ -58,8 +58,8 @@ const themeIsDark = () => (document.documentElement.dataset.theme ? document.doc
 let paper = "";
 const paperGroup = choice("paper", (value) => { paper = value; touched = true; drawPaper(); settings(); });
 function drawPaper() {
-  byId("type").dataset.paper = paper || (themeIsDark() ? "dark" : "light");
-  pressed(paperGroup, byId("type").dataset.paper);
+  byId("specimen").dataset.paper = paper || (themeIsDark() ? "dark" : "light");
+  pressed(paperGroup, byId("specimen").dataset.paper);
 }
 dark.addEventListener("change", drawPaper);
 new MutationObserver(drawPaper).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -121,7 +121,7 @@ const fetchOutlines = () =>
   }));
 async function saveLine(box, kind, status) {
   const words = box.value;
-  const paperNow = byId("type").dataset.paper;
+  const paperNow = byId("specimen").dataset.paper;
   const look = {
     text: screenLines(box),
     weight: box.dataset.weight,
@@ -176,7 +176,7 @@ const sides = { left: 65, right: 0x3042 };
 const rank = finder(characters);
 const says = new Map(characters.map(([point, , names]) => [point, names[0]]));
 const cells = characters.map(([point, kind]) => {
-  const button = element("button", { type: "button", textContent: shown(point), tabIndex: -1 });
+  const button = element("button", { type: "button", className: "fam-chip", textContent: shown(point), tabIndex: -1 });
   button.dataset.point = String(point);
   button.dataset.group = kind;
   button.setAttribute("aria-label", `${shown(point)} ${code(point)}`);
