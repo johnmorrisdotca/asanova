@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [1.3.0] - 2026-12-28
 
 - On the demo page, characters are found by their sound (`ka`, `shi` or `si`), their name (`arrow`, `small tsu`) or what they are called in Japanese (`kyuu` for 9, `yajirushi` for the arrows), as well as by the character or its code. After a slip the search offers the nearest words: `arow` gives `arrow`.

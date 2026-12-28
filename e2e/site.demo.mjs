@@ -47,6 +47,7 @@ test("the first screen has the download button and type a visitor can edit", asy
 
 test("a character is found by its code and shown large", async ({ page }) => {
   await open(page, "./", "en");
+  await page.locator('[data-family-tabs] a[href="#letters"]').click();
   await page.locator("#search").fill("U+30E8");
   await expect(page.getByTestId("chosen-code")).toHaveText("U+30E8");
   await expect(page.getByTestId("chosen-char")).toHaveText("ヨ");
@@ -81,6 +82,7 @@ test("the embed page draws what its address says", async ({ page }) => {
 
 test("the embed panel writes the font's code for every way a page is made", async ({ page }) => {
   await open(page, "./", "en");
+  await page.locator('[data-family-tabs] a[href="#download"]').click();
   const panel = page.locator("kazoku-embed-panel");
   for (const tab of ["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe"]) {
     await panel.getByRole("tab", { name: tab }).click();
